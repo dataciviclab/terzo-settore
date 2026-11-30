@@ -1,8 +1,74 @@
 {
   "fonte": "info-cooperazione.it",
-  "scraped_at": "2026-11-23T20:03:00.442480",
+  "scraped_at": "2026-11-30T21:08:17.869803",
   "totale": 29,
   "bandi": [
+    {
+      "titolo": "Bando AICS per i migranti di ritorno in Senegal e Guinea",
+      "url": "https://www.info-cooperazione.it/2026/11/bando-aics-per-i-migranti-di-ritorno-in-senegal",
+      "descrizione": "La sede regionale di Dakar dell'Agenzia Italiana per la Cooperazione allo Sviluppo (AICS) ha pubblicato due avvisi per affidare a organizzazioni della società civile l'iniziativa \"ARISE – Attività per la ReIntegrazione Socio-Economica delle persone migranti nel loro paese di origine\" (AID 013452). In tutto ci sono 4,35 milioni di euro per tre progetti di tre",
+      "scadenza": "22 gennaio 2027",
+      "scaduto": false,
+      "donatore": "AICS",
+      "img": "https://www.info-cooperazione.it/public/Immagini/2026/11/trasporti_senegal-120x120.png",
+      "territorio": [
+        "nazionale",
+        "regionale",
+        "locale",
+        "Europa"
+      ],
+      "tags": [
+        "disabilità",
+        "ambiente",
+        "giovani",
+        "donne",
+        "migranti",
+        "lavoro",
+        "inclusione"
+      ]
+    },
+    {
+      "titolo": "Cooperazione austriaca, 9 milioni per progetti in Etiopia, Uganda e Africa subsahariana",
+      "url": "https://www.info-cooperazione.it/2026/11/cooperazione-austriaca-9-milioni-per-progetti-in-etiopia-uganda-e-africa-subsahariana",
+      "descrizione": "L'Agenzia austriaca per lo sviluppo (ADA) ha pubblicato la call for proposals \"Implementation of ADA's Country and Regional Strategies 2027\", con una dotazione complessiva di 9 milioni di euro. Il bando finanzia cinque progetti su acqua, ambiente e governance locale in Armenia, Etiopia, Uganda e nell'Africa subsahariana. I contributi vanno da 1,2 a 2,5 milioni",
+      "scadenza": "01 marzo 2027",
+      "scaduto": false,
+      "donatore": "ADA",
+      "img": "https://www.info-cooperazione.it/public/Immagini/2026/11/ada-120x120.png",
+      "territorio": [
+        "nazionale",
+        "locale",
+        "Europa"
+      ],
+      "tags": [
+        "cultura",
+        "ambiente",
+        "giovani",
+        "donne",
+        "lavoro",
+        "ricerca"
+      ]
+    },
+    {
+      "titolo": "UNICEF cerca partner contro i matrimoni precoci in Mozambico",
+      "url": "https://www.info-cooperazione.it/2026/11/unicef-cerca-partner-contro-i-matrimoni-precoci-in-mozambico",
+      "descrizione": "UNICEF Mozambico ha aperto una call for expression of interest (codice CEF/MOZ/2026/009) per selezionare organizzazioni della società civile che realizzino un programma di trasformazione delle norme sociali. L'obiettivo è prevenire ed eliminare le unioni precoci e la violenza di genere nelle province di Nampula, Zambezia, Sofala e Cabo Delgado. Il programma partirà il 17 gennaio",
+      "scadenza": "11 dicembre 2026",
+      "scaduto": false,
+      "donatore": "UNICEF",
+      "img": "https://www.info-cooperazione.it/public/Immagini/2026/11/mozambique-ragazze-120x120.png",
+      "territorio": [
+        "nazionale",
+        "locale",
+        "Europa"
+      ],
+      "tags": [
+        "giovani",
+        "donne",
+        "salute",
+        "lavoro"
+      ]
+    },
     {
       "titolo": "Bando 2027 dell'Otto per Mille Valdese",
       "url": "https://www.info-cooperazione.it/2026/11/bando-2027-dellotto-per-mille-valdese",
@@ -62,8 +128,9 @@
       ],
       "tags": [
         "cultura",
-        "giovani",
-        "lavoro"
+        "migranti",
+        "lavoro",
+        "ricerca"
       ]
     },
     {
@@ -99,34 +166,11 @@
         "Europa"
       ],
       "tags": [
-        "disabilità",
         "cultura",
         "minori",
         "lavoro",
         "educazione",
-        "ricerca",
-        "inclusione"
-      ]
-    },
-    {
-      "titolo": "UNICEF cerca partner della società civile in Burkina Faso",
-      "url": "https://www.info-cooperazione.it/2026/11/unicef-cerca-partner-della-societa-civile-in-burkina-faso",
-      "descrizione": "L’UNICEF Burkina Faso ha pubblicato una Manifestazione d’Interesse per selezionare organizzazioni della società civile nazionali e internazionali con cui concludere accordi-quadro di partenariato per la realizzazione del nuovo Programma di Cooperazione 2027-2030 che ha l’obiettivo di garantire entro il 2030 a tutti i bambini e le bambine del paese un accesso equo e continuo ai",
-      "scadenza": "28 novembre 2026",
-      "scaduto": false,
-      "donatore": "UNICEF",
-      "img": "https://www.info-cooperazione.it/public/Immagini/2025/03/burkina-120x120.png",
-      "territorio": [
-        "nazionale",
-        "Europa"
-      ],
-      "tags": [
-        "ambiente",
-        "minori",
-        "donne",
-        "salute",
-        "lavoro",
-        "educazione"
+        "ricerca"
       ]
     },
     {
@@ -143,7 +187,6 @@
         "Europa"
       ],
       "tags": [
-        "disabilità",
         "ambiente",
         "giovani",
         "salute",
@@ -167,7 +210,6 @@
       "tags": [
         "cultura",
         "giovani",
-        "minori",
         "migranti",
         "lavoro",
         "educazione",
@@ -223,12 +265,9 @@
         "Europa"
       ],
       "tags": [
-        "cultura",
         "ambiente",
-        "giovani",
         "salute",
-        "lavoro",
-        "educazione"
+        "lavoro"
       ]
     },
     {
@@ -248,7 +287,8 @@
         "salute",
         "lavoro",
         "educazione",
-        "ricerca"
+        "ricerca",
+        "volontariato"
       ]
     },
     {
@@ -268,7 +308,8 @@
         "disabilità",
         "donne",
         "salute",
-        "lavoro"
+        "lavoro",
+        "ricerca"
       ]
     },
     {
@@ -285,30 +326,9 @@
       ],
       "tags": [
         "cultura",
-        "minori",
-        "lavoro",
-        "ricerca"
-      ]
-    },
-    {
-      "titolo": "Educazione alla Cittadinanza Globale in Piemonte",
-      "url": "https://www.info-cooperazione.it/2026/10/educazione-alla-cittadinanza-globale-in-piemonte",
-      "descrizione": "La Regione Piemonte, in collaborazione con la Fondazione Compagnia di San Paolo, ha pubblicato il Bando Educazione alla Cittadinanza Globale per la sostenibilità e la solidarietà internazionale – Anno 2026. Il bando nasce dall'esigenza di rafforzare le reti territoriali tra autorità locali, scuole, organizzazioni della società civile ed enti pubblici e privati, costruendo comunità educanti",
-      "scadenza": "23 novembre 2026",
-      "scaduto": false,
-      "donatore": "Regione Piemonte",
-      "img": "https://www.info-cooperazione.it/public/Immagini/2019/02/ecg-bando-120x120.jpg",
-      "territorio": [
-        "nazionale",
-        "regionale",
-        "locale",
-        "Europa"
-      ],
-      "tags": [
-        "cultura",
         "giovani",
-        "lavoro",
-        "educazione"
+        "minori",
+        "lavoro"
       ]
     },
     {
@@ -324,8 +344,9 @@
         "Europa"
       ],
       "tags": [
-        "cultura",
+        "minori",
         "donne",
+        "migranti",
         "lavoro",
         "digitale"
       ]
@@ -369,23 +390,6 @@
       ]
     },
     {
-      "titolo": "Nuovo bando CoPower per il contrasto della violenza di genere",
-      "url": "https://www.info-cooperazione.it/2026/9/nuovo-bando-copower-per-il-contrasto-della-violenza-di-genere",
-      "descrizione": "Oxfam Italia ha recentemente aperto un nuovo bando nell’ambito del Connecting Power, un’azione finalizzata a rafforzare e supportare le Organizzazioni della Società Civile impegnate a fornire servizi di supporto sicuri e inclusivi per donne, ragazze e bambine, in tutta la loro soggettività, vittime e/o sopravvissute, al fine di contrastare la violenza di genere adottando un approccio intersezionale e transfemminista.\r\n \r\nL’iniziativa è finanziata dal programma CERV-2025-DAPHNE, è coordinata da",
-      "scadenza": "23 novembre 2026",
-      "scaduto": false,
-      "donatore": "Commissione Europea",
-      "img": "https://www.info-cooperazione.it/public/Immagini/2026/08/connecting_power-120x120.png",
-      "territorio": [
-        "nazionale",
-        "Europa"
-      ],
-      "tags": [
-        "donne",
-        "lavoro"
-      ]
-    },
-    {
       "titolo": "Tre nuovi bandi della Migration Partnership Facility",
       "url": "https://www.info-cooperazione.it/2026/8/tre-nuovi-bandi-della-migration-partnership-facility",
       "descrizione": "La Migration Partnership Facility (MPF) — il programma dell'Unione Europea gestito dall'ICMPD su mandato della Direzione Generale per la Migrazione e gli Affari Interni (DG HOME) — ha aperto tre nuovi bandi per il 2026, con una dotazione complessiva di 14 milioni di euro distribuiti su altrettanti ambiti tematici. I bandi, aperti nel mese di",
@@ -399,8 +403,10 @@
       ],
       "tags": [
         "sport",
+        "giovani",
         "migranti",
-        "lavoro"
+        "lavoro",
+        "ricerca"
       ]
     },
     {
@@ -420,9 +426,11 @@
         "disabilità",
         "cultura",
         "donne",
+        "migranti",
         "lavoro",
         "educazione",
-        "ricerca"
+        "ricerca",
+        "inclusione"
       ]
     },
     {
@@ -479,9 +487,11 @@
       "img": "https://www.info-cooperazione.it/public/Immagini/2022/02/Repubblica-Digitale-720x283-120x120.jpg",
       "territorio": [
         "nazionale",
+        "locale",
         "Europa"
       ],
       "tags": [
+        "cultura",
         "lavoro",
         "digitale",
         "inclusione"
@@ -519,11 +529,8 @@
         "Europa"
       ],
       "tags": [
-        "disabilità",
-        "giovani",
         "minori",
-        "lavoro",
-        "inclusione"
+        "lavoro"
       ]
     },
     {
@@ -539,6 +546,7 @@
         "Europa"
       ],
       "tags": [
+        "disabilità",
         "lavoro",
         "educazione",
         "digitale",
@@ -559,6 +567,7 @@
         "Europa"
       ],
       "tags": [
+        "salute",
         "lavoro"
       ]
     },
