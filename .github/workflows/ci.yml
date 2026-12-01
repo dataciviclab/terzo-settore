@@ -40,3 +40,6 @@ jobs:
 
       - name: Validate dataset configs
         run: make check
+
+      - name: Run tests
+        run: pytest tests/ -q
