@@ -13,7 +13,11 @@ anagrafe AS (
 
 -- ── 1. Aggiudicazioni (CF + importo + dettagli) ─────────────────────
 bandi_gara AS (
-    SELECT cig, oggetto_lotto, oggetto_gara,
+    -- `oggetto_gara` della fonte e' ridondante: `oggetto_lotto` e' non-null
+    -- su 5.748.510/5.748.522 righe (12 null in 2024-2025), quindi il
+    -- COALESCE storico cadeva sempre su oggetto_lotto. Evitiamo di leggere
+    -- una colonna da ~191 MB.
+    SELECT cig, oggetto_lotto,
            denominazione_amministrazione_appaltante,
            TIPO_APPALTO_RISERVATO, flag_pnrr,
            descrizione_cpv, settore
@@ -52,7 +56,7 @@ aggiudicazioni AS (
     SELECT p.codice_fiscale,
            EXTRACT(YEAR FROM p.data_max) as anno,
            p.importo,
-           COALESCE(bg.oggetto_lotto, bg.oggetto_gara) as oggetto_gara,
+           bg.oggetto_lotto as oggetto_gara,
            bg.denominazione_amministrazione_appaltante as stazione_appaltante,
            bg.TIPO_APPALTO_RISERVATO as appalto_riservato,
            bg.flag_pnrr,
