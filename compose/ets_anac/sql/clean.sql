@@ -36,7 +36,11 @@ aggiudicazioni AS (
                MAX(ag.data_aggiudicazione_definitiva) as data_max
         FROM '{support.anac_aggiudicatari.path}' a
         JOIN '{support.anac_aggiudicazioni.path}' ag
+          -- Chiave ufficiale ANAC (Manuale §4): (cig, id_aggiudicazione).
+          -- Il solo id_aggiudicazione non e' univoco: il sentinel -1 ricorre
+          -- su centinaia di migliaia di righe e genera un prodotto cartesiano.
           ON a.id_aggiudicazione = ag.id_aggiudicazione
+         AND a.cig = ag.cig
         LEFT JOIN tutti_partecipanti tp ON a.cig = tp.cig
         WHERE a.codice_fiscale IS NOT NULL AND a.codice_fiscale != ''
           AND a.codice_fiscale IN (SELECT codice_fiscale FROM anagrafe)
