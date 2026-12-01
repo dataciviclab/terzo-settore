@@ -61,7 +61,7 @@ all: run bandi
 
 .PHONY: test
 test: check
-	@echo "✅ All tests passed"
+	pytest tests/ -q
 
 # --- Registry ----------------------------------------------------------------
 
