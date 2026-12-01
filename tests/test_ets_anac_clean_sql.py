@@ -12,6 +12,8 @@ from pathlib import Path
 import duckdb
 import pytest
 
+pytestmark = pytest.mark.regression
+
 SQL_PATH = Path(__file__).resolve().parents[1] / "compose" / "ets_anac" / "sql" / "clean.sql"
 
 
