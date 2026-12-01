@@ -13,10 +13,13 @@ anagrafe AS (
 
 -- ── 1. Aggiudicazioni (CF + importo + dettagli) ─────────────────────
 bandi_gara AS (
-    -- `oggetto_gara` della fonte e' ridondante: `oggetto_lotto` e' non-null
-    -- su 5.748.510/5.748.522 righe (12 null in 2024-2025), quindi il
-    -- COALESCE storico cadeva sempre su oggetto_lotto. Evitiamo di leggere
-    -- una colonna da ~191 MB.
+    -- `oggetto_gara` della fonte e' ridondante per questo snapshot:
+    -- `oggetto_lotto` e' non-null su 5.748.510/5.748.522 righe. Delle 12
+    -- righe con lotto NULL, 3 hanno `oggetto_gara` valorizzato, ma nessuno
+    -- dei loro CIG ha vincitori ETS: l'output resta identico (EXCEPT ALL 0/0).
+    -- Se in futuro un ETS vincesse uno di quei CIG, `oggetto_gara` sarebbe
+    -- NULL invece del fallback. Accettato per non leggere una colonna da
+    -- ~191 MB; il campo e' descrittivo e non e' usato dai mart.
     SELECT cig, oggetto_lotto,
            denominazione_amministrazione_appaltante,
            TIPO_APPALTO_RISERVATO, flag_pnrr,
