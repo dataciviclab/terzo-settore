@@ -13,7 +13,14 @@ anagrafe AS (
 
 -- ── 1. Aggiudicazioni (CF + importo + dettagli) ─────────────────────
 bandi_gara AS (
-    SELECT cig, oggetto_lotto, oggetto_gara,
+    -- `oggetto_gara` della fonte e' ridondante per questo snapshot:
+    -- `oggetto_lotto` e' non-null su 5.748.510/5.748.522 righe. Delle 12
+    -- righe con lotto NULL, 3 hanno `oggetto_gara` valorizzato, ma nessuno
+    -- dei loro CIG ha vincitori ETS: l'output resta identico (EXCEPT ALL 0/0).
+    -- Se in futuro un ETS vincesse uno di quei CIG, `oggetto_gara` sarebbe
+    -- NULL invece del fallback. Accettato per non leggere una colonna da
+    -- ~191 MB; il campo e' descrittivo e non e' usato dai mart.
+    SELECT cig, oggetto_lotto,
            denominazione_amministrazione_appaltante,
            TIPO_APPALTO_RISERVATO, flag_pnrr,
            descrizione_cpv, settore
@@ -36,7 +43,11 @@ aggiudicazioni AS (
                MAX(ag.data_aggiudicazione_definitiva) as data_max
         FROM '{support.anac_aggiudicatari.path}' a
         JOIN '{support.anac_aggiudicazioni.path}' ag
+          -- Chiave ufficiale ANAC (Manuale §4): (cig, id_aggiudicazione).
+          -- Il solo id_aggiudicazione non e' univoco: il sentinel -1 ricorre
+          -- su centinaia di migliaia di righe e genera un prodotto cartesiano.
           ON a.id_aggiudicazione = ag.id_aggiudicazione
+         AND a.cig = ag.cig
         LEFT JOIN tutti_partecipanti tp ON a.cig = tp.cig
         WHERE a.codice_fiscale IS NOT NULL AND a.codice_fiscale != ''
           AND a.codice_fiscale IN (SELECT codice_fiscale FROM anagrafe)
@@ -48,7 +59,7 @@ aggiudicazioni AS (
     SELECT p.codice_fiscale,
            EXTRACT(YEAR FROM p.data_max) as anno,
            p.importo,
-           COALESCE(bg.oggetto_lotto, bg.oggetto_gara) as oggetto_gara,
+           bg.oggetto_lotto as oggetto_gara,
            bg.denominazione_amministrazione_appaltante as stazione_appaltante,
            bg.TIPO_APPALTO_RISERVATO as appalto_riservato,
            bg.flag_pnrr,
