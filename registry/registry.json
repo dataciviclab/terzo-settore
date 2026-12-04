@@ -149,7 +149,7 @@
       "slug": "ets_5xmille",
       "name": "Ets 5Xmille",
       "description": "Compose RUNTS + 5x1000 (ADE): profilo ETS con donazioni 5 per mille.",
-      "source_id": "terzo_settore_intelligence",
+      "source_id": "dataciviclab_composite",
       "tags": [
         "terzo-settore",
         "5xmille",
@@ -252,7 +252,7 @@
       "slug": "ets_anac",
       "name": "Ets Anac",
       "description": "Compose RUNTS + ANAC: aggiudicazioni, partecipazioni e subappalti.",
-      "source_id": "terzo_settore_intelligence",
+      "source_id": "dataciviclab_composite",
       "tags": [
         "terzo-settore",
         "anac",
@@ -351,7 +351,7 @@
       "slug": "ets_fts",
       "name": "Ets Fts",
       "description": "Compose RUNTS + FTS: grant europei.",
-      "source_id": "terzo_settore_intelligence",
+      "source_id": "dataciviclab_composite",
       "tags": [
         "terzo-settore",
         "grant-ue",
@@ -417,7 +417,7 @@
       "slug": "ets_mef",
       "name": "Ets Mef",
       "description": "Compose RUNTS + MEF: patrimonio immobiliare pubblico in uso.",
-      "source_id": "terzo_settore_intelligence",
+      "source_id": "dataciviclab_composite",
       "tags": [
         "terzo-settore",
         "patrimonio",
@@ -479,7 +479,7 @@
       "slug": "ets_opencoesione",
       "name": "Ets Opencoesione",
       "description": "Compose RUNTS + OpenCoesione: quali ETS hanno partecipato a progetti di fondi coesione. Conteggio progetti (non importo per beneficiario).",
-      "source_id": "terzo_settore_intelligence",
+      "source_id": "dataciviclab_composite",
       "tags": [
         "terzo-settore",
         "opencoesione",
@@ -578,7 +578,7 @@
       "slug": "ets_pnrr",
       "name": "Ets Pnrr",
       "description": "Compose RUNTS + PNRR: progetti finanziati.",
-      "source_id": "terzo_settore_intelligence",
+      "source_id": "dataciviclab_composite",
       "tags": [
         "terzo-settore",
         "pnrr",
@@ -647,7 +647,7 @@
       "slug": "ets_rna",
       "name": "Ets Rna",
       "description": "Compose RUNTS + RNA: aiuti di stato.",
-      "source_id": "terzo_settore_intelligence",
+      "source_id": "dataciviclab_composite",
       "tags": [
         "terzo-settore",
         "rna",
@@ -714,7 +714,7 @@
       "slug": "ets_unified",
       "name": "Ets Unified",
       "description": "Fatti ETS (long) + profilo unificato (pivottato) + aggregato comunale. Legge i clean locali dei compose.",
-      "source_id": "terzo_settore_intelligence",
+      "source_id": "dataciviclab_composite",
       "tags": [
         "terzo-settore",
         "ets",

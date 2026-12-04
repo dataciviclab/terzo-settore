@@ -3,7 +3,7 @@ schema_version: 1
 
 dataset:
   name: "ets_fts"
-  source_id: "terzo_settore_intelligence"
+  source_id: "dataciviclab_composite"
   tags: [terzo-settore, grant-ue, compose]
   category: terzo-settore
   description: "Compose RUNTS + FTS: grant europei."
