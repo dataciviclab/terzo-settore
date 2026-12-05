@@ -3,7 +3,7 @@ schema_version: 1
 
 dataset:
   name: "ets_5xmille"
-  source_id: "terzo_settore_intelligence"
+  source_id: "dataciviclab_composite"
   tags: [terzo-settore, 5xmille, compose]
   category: terzo-settore
   description: "Compose RUNTS + 5x1000 (ADE): profilo ETS con donazioni 5 per mille."

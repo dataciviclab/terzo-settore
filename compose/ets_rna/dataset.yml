@@ -3,7 +3,7 @@ schema_version: 1
 
 dataset:
   name: "ets_rna"
-  source_id: "terzo_settore_intelligence"
+  source_id: "dataciviclab_composite"
   tags: [terzo-settore, rna, aiuti-stato, compose]
   category: terzo-settore
   description: "Compose RUNTS + RNA: aiuti di stato."

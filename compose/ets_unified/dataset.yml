@@ -3,7 +3,7 @@ schema_version: 1
 
 dataset:
   name: "ets_unified"
-  source_id: "terzo_settore_intelligence"
+  source_id: "dataciviclab_composite"
   tags: [terzo-settore, ets, anagrafe, capacita, territorio]
   category: terzo-settore
   description: "Fatti ETS (long) + profilo unificato (pivottato) + aggregato comunale. Legge i clean locali dei compose."
