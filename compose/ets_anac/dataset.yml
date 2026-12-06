@@ -24,6 +24,12 @@ raw:
       primary: true
 
 support:
+  # Input del raw local_file (runts clean): l'ensure lo costruisce prima del
+  # compose, così il compose è eseguibile anche da solo (batch/dispatch).
+  - name: runts
+    type: dataset
+    config: ../../datasets/runts/dataset.yml
+    years: [2026]
   - name: anac_bandi_gara
     type: external
     uri: "https://storage.googleapis.com/dataciviclab-clean/appalti_pubblici/anac_bandi_gara/{year}/anac_bandi_gara_{year}_clean.parquet"

@@ -6,14 +6,12 @@ on:
     paths:
       - "datasets/**"
       - "compose/**"
-      - "bandi/**"
-      - ".github/workflows/pipeline.yml"
   schedule:
     - cron: "0 6 1 * *"
   workflow_dispatch:
     inputs:
-      years:
-        description: "Anni (es. 2026 o all) — default: dalla config dei dataset"
+      datasets:
+        description: "Uno o più slug separati da virgola (o path del dataset.yml). Vuoto = tutti. Vedi ADR-002."
         required: false
         default: ""
 
@@ -32,6 +30,9 @@ jobs:
     with:
       repo-slug: "terzo_settore"
       run-command: "make run"
+      detect-paths: "datasets compose"
+      run-batch-command: "toolkit run --batch batch.txt"
+      datasets: ${{ inputs.datasets }}
       verify-command: "make test"
       sync-pattern: "per-dataset"
       python-extra-packages: "-e .[pipeline]"
