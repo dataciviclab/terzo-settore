@@ -20,6 +20,7 @@ SQL_PATH = Path(__file__).resolve().parents[1] / "compose" / "ets_anac" / "sql" 
 def _render_sql() -> str:
     sql = SQL_PATH.read_text(encoding="utf-8")
     replacements = {
+        "read_parquet('{support.runts.clean}')": "runts",
         "read_parquet({support.anac_bandi_gara.clean}, union_by_name=true)": "bandi_gara",
         "'{support.anac_aggiudicatari.path}'": "aggiudicatari",
         "'{support.anac_aggiudicazioni.path}'": "aggiudicazioni",
@@ -34,7 +35,7 @@ def _render_sql() -> str:
 @pytest.fixture()
 def con() -> duckdb.DuckDBPyConnection:
     con = duckdb.connect(":memory:")
-    con.execute("CREATE TABLE raw_input(codice_fiscale VARCHAR)")
+    con.execute("CREATE TABLE runts(codice_fiscale VARCHAR)")
     con.execute(
         "CREATE TABLE bandi_gara(cig VARCHAR, oggetto_lotto VARCHAR, oggetto_gara VARCHAR, "
         "denominazione_amministrazione_appaltante VARCHAR, TIPO_APPALTO_RISERVATO VARCHAR, "
@@ -51,7 +52,7 @@ def con() -> duckdb.DuckDBPyConnection:
     con.execute("CREATE TABLE partecipanti(cig VARCHAR, codice_fiscale VARCHAR, tipo_soggetto VARCHAR)")
     con.execute("CREATE TABLE subappalti(cf_subappaltante VARCHAR, data_autorizzazione DATE)")
 
-    con.execute("INSERT INTO raw_input VALUES ('CF_ETS')")
+    con.execute("INSERT INTO runts VALUES ('CF_ETS')")
     con.execute(
         "INSERT INTO aggiudicatari VALUES "
         "('CIG_MIO', -1, 'CF_ETS', 'Aggiudicatario', 'ETS di prova', 'IMPRESA')"

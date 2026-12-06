@@ -12,15 +12,15 @@ dataset:
     mode: snapshot
 
 raw:
-  output_policy: overwrite
-  sources:
-    - name: "runts_clean"
-      type: local_file
-      args:
-        path: "../../out/data/clean/runts/2026/runts_2026_clean.parquet"
-      primary: true
+  enabled: false
 
 support:
+  # Input del compose: l'ensure lo costruisce prima del clean, così il compose
+  # è eseguibile anche da solo (batch/dispatch).
+  - name: runts
+    type: dataset
+    config: ../../datasets/runts/dataset.yml
+    years: [2026]
   - name: pnrr_progetti
     type: external
     uri: "https://storage.googleapis.com/dataciviclab-clean/open-pnrr/pnrr_progetti/{year}/pnrr_progetti_{year}_clean.parquet"
@@ -28,9 +28,6 @@ support:
 
 clean:
   sql: "sql/clean.sql"
-  read:
-    source: auto
-    mode: latest
   required_columns:
     - codice_fiscale
     - fonte

@@ -15,15 +15,15 @@ duckdb:
   memory_limit: "4GB"
 
 raw:
-  output_policy: overwrite
-  sources:
-    - name: "runts_clean"
-      type: local_file
-      args:
-        path: "../../out/data/clean/runts/2026/runts_2026_clean.parquet"
-      primary: true
+  enabled: false
 
 support:
+  # Input del compose: l'ensure lo costruisce prima del clean, così il compose
+  # è eseguibile anche da solo (batch/dispatch).
+  - name: runts
+    type: dataset
+    config: ../../datasets/runts/dataset.yml
+    years: [2026]
   - name: anac_bandi_gara
     type: external
     uri: "https://storage.googleapis.com/dataciviclab-clean/appalti_pubblici/anac_bandi_gara/{year}/anac_bandi_gara_{year}_clean.parquet"
@@ -47,9 +47,6 @@ support:
 
 clean:
   sql: "sql/clean.sql"
-  read:
-    source: auto
-    mode: latest
   required_columns:
     - codice_fiscale
     - fonte
