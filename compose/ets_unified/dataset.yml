@@ -12,13 +12,7 @@ dataset:
     mode: snapshot
 
 raw:
-  output_policy: overwrite
-  sources:
-    - name: "runts_clean"
-      type: local_file
-      args:
-        path: "../../out/data/clean/runts/2026/runts_2026_clean.parquet"
-      primary: true
+  enabled: false
 
 support:
   - name: runts
@@ -60,9 +54,6 @@ support:
 
 clean:
   sql: "sql/clean.sql"
-  read:
-    source: auto
-    mode: latest
   required_columns:
     - fonte
     - cf

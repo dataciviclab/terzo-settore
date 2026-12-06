@@ -5,7 +5,7 @@
 WITH
 anagrafe AS (
     SELECT codice_fiscale, denominazione, sezione, comune, provincia
-    FROM raw_input
+    FROM read_parquet('{support.runts.clean}')
     WHERE codice_fiscale IS NOT NULL
       AND trim(codice_fiscale) != ''
 ),

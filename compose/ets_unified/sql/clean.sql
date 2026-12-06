@@ -6,7 +6,7 @@ WITH
 -- ── Driver: RUNTS (anagrafe ETS) ──────────────────────────────────
 runts_driver AS (
     SELECT DISTINCT TRIM(UPPER(codice_fiscale)) as cf
-    FROM raw_input
+    FROM read_parquet('{support.runts.clean}')
 ),
 
 -- ── Lettura clean locali dei compose ───────────────────────────────
