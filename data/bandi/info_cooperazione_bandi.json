@@ -1,8 +1,97 @@
 {
   "fonte": "info-cooperazione.it",
-  "scraped_at": "2026-11-30T21:08:17.869803",
-  "totale": 29,
+  "scraped_at": "2026-12-07T21:40:50.681734",
+  "totale": 26,
   "bandi": [
+    {
+      "titolo": "Regione Toscana a sostegno della popolazione palestinese",
+      "url": "https://www.info-cooperazione.it/2026/12/regione-toscana-a-sostegno-della-popolazione-palestinese",
+      "descrizione": "La Regione Toscana ha pubblicato un avviso per finanziare progetti di cooperazione internazionale in risposta alla crisi in Palestina e a sostegno dei percorsi di pace. Il bando, rivolto a partenariati toscani, ha una dotazione di 100.000 euro per il 2027, che è anche il contributo massimo per un singolo progetto. \r\nIl contesto\r\nIl bando attua la",
+      "scadenza": "17 dicembre 2026",
+      "scaduto": false,
+      "donatore": "Regione Toscana",
+      "img": "https://www.info-cooperazione.it/public/Immagini/2026/02/vista_gaza-120x120.png",
+      "territorio": [
+        "nazionale",
+        "regionale",
+        "locale",
+        "Europa"
+      ],
+      "tags": [
+        "disabilità",
+        "giovani",
+        "minori",
+        "donne",
+        "migranti",
+        "lavoro",
+        "educazione",
+        "inclusione"
+      ]
+    },
+    {
+      "titolo": "4,2 milioni dall'AICS per il caffè di qualità in Kenya",
+      "url": "https://www.info-cooperazione.it/2026/12/42-milioni-dallaics-per-il-caffe-di-qualita-in-kenya",
+      "descrizione": "La sede regionale di Nairobi dell'Agenzia Italiana per la Cooperazione allo Sviluppo ha pubblicato un avviso per affidare a organizzazioni della società civile la seconda fase di \"Rilancio della Produzione di Caffè Gourmet in Kenya – ARABIKA II\" (AID 011767/01/03). Il bando mette a disposizione 4,2 milioni di euro divisi in due lotti geografici da",
+      "scadenza": "26 febbraio 2027",
+      "scaduto": false,
+      "donatore": "AICS",
+      "img": "https://www.info-cooperazione.it/public/Immagini/2026/12/caffe_kenya-120x120.png",
+      "territorio": [
+        "nazionale",
+        "regionale",
+        "locale",
+        "Europa"
+      ],
+      "tags": [
+        "disabilità",
+        "ambiente",
+        "giovani",
+        "donne",
+        "lavoro",
+        "ricerca",
+        "volontariato",
+        "inclusione"
+      ]
+    },
+    {
+      "titolo": "Bando OIM per progetti delle organizzazioni della diaspora",
+      "url": "https://www.info-cooperazione.it/2026/12/bando-oim-per-progetti-delle-organizzazioni-della-diaspora",
+      "descrizione": "L'Organizzazione Internazionale per le Migrazioni (OIM) ha aperto l'edizione 2027 di A.MI.CO. Grants, il bando che finanzia progetti di cooperazione allo sviluppo delle organizzazioni della diaspora con sede in Italia. Saranno sostenuti fino a cinque progetti, con un contributo massimo di 30.000 euro ciascuno. Ogni progetto deve prevedere attività sia in Italia sia in un",
+      "scadenza": "10 gennaio 2027",
+      "scaduto": false,
+      "donatore": "OIM",
+      "img": "https://www.info-cooperazione.it/public/Immagini/2026/09/training_amico_2026-120x120.png",
+      "territorio": [
+        "nazionale",
+        "locale",
+        "Europa"
+      ],
+      "tags": [
+        "cultura",
+        "salute",
+        "lavoro",
+        "digitale",
+        "ricerca"
+      ]
+    },
+    {
+      "titolo": "Grant di Compagnia di San Paolo per progetti di ricerca e previsione strategica",
+      "url": "https://www.info-cooperazione.it/2026/12/grant-di-compagnia-di-san-paolo-per-progetti-di-ricerca-e-previsione-strategica",
+      "descrizione": "La Fondazione Compagnia di San Paolo ha aperto un bando per progetti di ricerca e previsione strategica. L'obiettivo è capire in anticipo come le trasformazioni geopolitiche, demografiche e tecnologiche si faranno sentire sui territori, con particolare attenzione a Piemonte, Liguria e Valle d'Aosta. Possono candidarsi partenariati di enti non profit, italiani o esteri.\r\nIl contesto\r\nLe tensioni",
+      "scadenza": "01 marzo 2027",
+      "scaduto": false,
+      "donatore": "Fondazione Compagnia di San Paolo",
+      "img": "https://www.info-cooperazione.it/public/Immagini/2026/12/csp_bando-per-lanticipazione-degli-effetti-120x120.png",
+      "territorio": [
+        "nazionale",
+        "Europa"
+      ],
+      "tags": [
+        "ambiente",
+        "lavoro",
+        "ricerca"
+      ]
+    },
     {
       "titolo": "Bando AICS per i migranti di ritorno in Senegal e Guinea",
       "url": "https://www.info-cooperazione.it/2026/11/bando-aics-per-i-migranti-di-ritorno-in-senegal",
@@ -24,6 +113,7 @@
         "donne",
         "migranti",
         "lavoro",
+        "educazione",
         "inclusione"
       ]
     },
@@ -41,9 +131,7 @@
         "Europa"
       ],
       "tags": [
-        "cultura",
         "ambiente",
-        "giovani",
         "donne",
         "lavoro",
         "ricerca"
@@ -115,25 +203,6 @@
       ]
     },
     {
-      "titolo": "Grant del Consiglio d’Europa per progetti della società civile",
-      "url": "https://www.info-cooperazione.it/2026/11/grant-del-consiglio-deuropa-per-progetti-della-societa-civile",
-      "descrizione": "Il Consiglio d’Europa lancia una nuova call per le organizzazioni della società civile con l’obiettivo di rafforzare la cultura democratica e il coinvolgimento civico in Europa. I progetti selezionati riceveranno fino a 20.000 euro ciascuno e dovranno svolgersi tra febbraio e ottobre 2027. Il bando si inserisce nel solco dei Principi di Reykjavik per la",
-      "scadenza": "02 dicembre 2026",
-      "scaduto": false,
-      "donatore": "Consiglio d'Europa",
-      "img": "https://www.info-cooperazione.it/public/Immagini/2026/11/puzzle_civil-society-120x120.jpg",
-      "territorio": [
-        "nazionale",
-        "Europa"
-      ],
-      "tags": [
-        "cultura",
-        "migranti",
-        "lavoro",
-        "ricerca"
-      ]
-    },
-    {
       "titolo": "Africa Youth Climate Fund per iniziative guidate dai giovani africani",
       "url": "https://www.info-cooperazione.it/2026/11/africa-youth-climate-fund-per-iniziative-guidate-dai-giovani-africani",
       "descrizione": "L’Africa Youth Climate Fund (AYCF) lancia la sua prima Call for Proposals, aperta a margine della COP31 ad Antalya. Il fondo mette a disposizione grant da 5.000, 10.000 e 20.000 dollari per organizzazioni e gruppi giovanili africani che lavorano su clima, transizione verde e leadership comunitaria. L’AYCF nasce da una constatazione scomoda: i giovani africani sono",
@@ -150,6 +219,7 @@
         "giovani",
         "donne",
         "lavoro",
+        "educazione",
         "ricerca"
       ]
     },
@@ -188,33 +258,9 @@
       ],
       "tags": [
         "ambiente",
-        "giovani",
         "salute",
         "lavoro",
         "inclusione"
-      ]
-    },
-    {
-      "titolo": "I Corpi Civili di Pace cercano 82 giovani",
-      "url": "https://www.info-cooperazione.it/2026/10/i-corpi-civili-di-pace-cercano-82-giovani",
-      "descrizione": "Ottantadue posti, diciassette progetti all’estero, quindici paesi in quattro continenti. È aperto il bando 2026 per i Corpi Civili di Pace, il programma del Dipartimento per le Politiche Giovanili che porta giovani italiani ed europei a operare in zone di conflitto, contesti post-bellici e aree di emergenza ambientale.\r\nUn’idea nata dieci anni fa, che prende sempre",
-      "scadenza": "04 dicembre 2026",
-      "scaduto": false,
-      "donatore": "Dipartimento per le Politiche Giovanili",
-      "img": "https://www.info-cooperazione.it/public/Immagini/2024/11/corpi-civili-pace-bando-2024-120x120.jpg",
-      "territorio": [
-        "nazionale",
-        "locale",
-        "Europa"
-      ],
-      "tags": [
-        "cultura",
-        "giovani",
-        "migranti",
-        "lavoro",
-        "educazione",
-        "ricerca",
-        "volontariato"
       ]
     },
     {
@@ -232,24 +278,8 @@
       "tags": [
         "cultura",
         "lavoro",
+        "educazione",
         "ricerca"
-      ]
-    },
-    {
-      "titolo": "1,8 milioni per la formazione degli insegnanti in Africa",
-      "url": "https://www.info-cooperazione.it/2026/10/18-milioni-per-la-formazione-degli-insegnanti-in-africa",
-      "descrizione": "Enabel, l’agenzia belga per la cooperazione allo sviluppo, ha aperto un bando da 1,8 milioni di euro rivolto a organizzazioni che hanno sviluppato e testato soluzioni innovative per la formazione degli insegnanti in Africa sub-sahariana. L’obiettivo non è finanziare nuovi progetti da zero, ma accelerare la scalabilità, l’apprendimento e la sostenibilità di interventi già dimostratisi",
-      "scadenza": "06 dicembre 2026",
-      "scaduto": false,
-      "donatore": "Enabel",
-      "img": "https://www.info-cooperazione.it/public/Immagini/2026/11/insegnate_africa-120x120.png",
-      "territorio": [
-        "nazionale",
-        "regionale",
-        "Europa"
-      ],
-      "tags": [
-        "lavoro"
       ]
     },
     {
@@ -267,28 +297,8 @@
       "tags": [
         "ambiente",
         "salute",
-        "lavoro"
-      ]
-    },
-    {
-      "titolo": "Programma contro la violenza sui minori in Italia e Senegal",
-      "url": "https://www.info-cooperazione.it/2026/10/programma-contro-la-violenza-sui-minori-in-italia-e-senegal",
-      "descrizione": "La Fondazione AXA for Human Progress ha aperto la seconda edizione del programma internazionale “Tackling Violence Against Children”, un’iniziativa pluriennale destinata a organizzazioni non profit impegnate nella prevenzione, nel rilevamento e nel sostegno alle vittime di violenza minorile. \r\nI dati dell’Organizzazione Mondiale della Sanità sono allarmanti: un bambino su due nel mondo — circa un miliardo",
-      "scadenza": "30 novembre 2026",
-      "scaduto": false,
-      "donatore": "Fondazione AXA for Human Progress",
-      "img": "https://www.info-cooperazione.it/public/Immagini/2026/10/bando_axa-120x120.png",
-      "territorio": [
-        "nazionale",
-        "Europa"
-      ],
-      "tags": [
-        "minori",
-        "salute",
         "lavoro",
-        "educazione",
-        "ricerca",
-        "volontariato"
+        "ricerca"
       ]
     },
     {
@@ -306,28 +316,9 @@
       ],
       "tags": [
         "disabilità",
+        "giovani",
         "donne",
         "salute",
-        "lavoro",
-        "ricerca"
-      ]
-    },
-    {
-      "titolo": "Bando straordinario dell'8x1000 statale per cultura e scienza",
-      "url": "https://www.info-cooperazione.it/2026/10/bando-straordinario-dell8x1000-statale-per-cultura-e-scienza",
-      "descrizione": "La Presidenza del Consiglio dei Ministri ha pubblicato un bando straordinario 2026 legato all’Otto per mille dell’IRPEF a gestione statale, dedicato a interventi nel campo della cultura e della scienza. Il provvedimento è contenuto nel Decreto del Segretario generale della Presidenza del Consiglio dei Ministri del 30 settembre 2026. Si tratta quindi di una nuova",
-      "scadenza": "30 novembre 2026",
-      "scaduto": false,
-      "donatore": "Presidenza del Consiglio dei Ministri",
-      "img": "https://www.info-cooperazione.it/public/Immagini/2019/01/Agenzia_Fotogramma_FGR397893-kgaF-835x437@IlSole24Ore-Web-120x120.jpg",
-      "territorio": [
-        "nazionale",
-        "Europa"
-      ],
-      "tags": [
-        "cultura",
-        "giovani",
-        "minori",
         "lavoro"
       ]
     },
@@ -344,27 +335,10 @@
         "Europa"
       ],
       "tags": [
-        "minori",
+        "cultura",
         "donne",
-        "migranti",
         "lavoro",
         "digitale"
-      ]
-    },
-    {
-      "titolo": "Aggiornamento bandi EuropeAid (ottobre 2026)",
-      "url": "https://www.info-cooperazione.it/2026/9/aggiornamento-bandi-europeaid-ottobre-2026",
-      "descrizione": "Torna l’aggiornamento sui bandi paese aperti presso EuropeAid a livello globale e paese. Si tratta di bandi appartenenti a diversi programmi tematici dello strumento NDICI-Europa Globale come quelli relativi alle Organizzazioni della società civile e alle Autorità locali, lo European Instrument for Democracy and Human Rights (EIDHR) e il programma sul Vicinato Europeo. Vediamo nel dettaglio quali sono i",
-      "scadenza": "30 novembre 2026",
-      "scaduto": false,
-      "donatore": "Commissione Europea",
-      "img": "https://www.info-cooperazione.it/public/Immagini/2013/07/GettyImages-479639674-714x420-120x120.jpg",
-      "territorio": [
-        "nazionale",
-        "Europa"
-      ],
-      "tags": [
-        "lavoro"
       ]
     },
     {
@@ -403,10 +377,9 @@
       ],
       "tags": [
         "sport",
-        "giovani",
+        "donne",
         "migranti",
-        "lavoro",
-        "ricerca"
+        "lavoro"
       ]
     },
     {
@@ -425,6 +398,7 @@
       "tags": [
         "disabilità",
         "cultura",
+        "giovani",
         "donne",
         "migranti",
         "lavoro",
@@ -448,7 +422,9 @@
       "tags": [
         "cultura",
         "ambiente",
+        "giovani",
         "lavoro",
+        "educazione",
         "digitale",
         "ricerca",
         "inclusione"
@@ -487,11 +463,9 @@
       "img": "https://www.info-cooperazione.it/public/Immagini/2022/02/Repubblica-Digitale-720x283-120x120.jpg",
       "territorio": [
         "nazionale",
-        "locale",
         "Europa"
       ],
       "tags": [
-        "cultura",
         "lavoro",
         "digitale",
         "inclusione"
@@ -511,6 +485,7 @@
       ],
       "tags": [
         "cultura",
+        "minori",
         "lavoro",
         "digitale"
       ]
@@ -529,6 +504,7 @@
         "Europa"
       ],
       "tags": [
+        "giovani",
         "minori",
         "lavoro"
       ]
@@ -546,7 +522,7 @@
         "Europa"
       ],
       "tags": [
-        "disabilità",
+        "giovani",
         "lavoro",
         "educazione",
         "digitale",
@@ -567,26 +543,9 @@
         "Europa"
       ],
       "tags": [
-        "salute",
-        "lavoro"
-      ]
-    },
-    {
-      "titolo": "Cinque progetti approvati dal bando AICS in Costa d'Avorio",
-      "url": "https://www.info-cooperazione.it/2025/4/cinque-progetti-approvati-dal-bando-aics-in-costa-davorio",
-      "descrizione": "L’Agenzia Italiana per la Cooperazione allo Sviluppo (AICS) ha pubblicato gli esiti del bando da 30 milioni di euro per sostenere iniziative promosse da Organizzazioni della Società Civile (OSC) in Costa d’Avorio. Il bando era suddiviso in due Lotti, ciascuno dedicato a un diverso ambito d’intervento:\r\n\r\n \tLotto 1 – Istruzione: Focus sul miglioramento delle infrastrutture scolastiche, sulla",
-      "scadenza": "",
-      "scaduto": false,
-      "donatore": "",
-      "img": "https://www.info-cooperazione.it/public/Immagini/2024/11/mattarella-costa-avorio-120x120.png",
-      "territorio": [
-        "nazionale",
-        "Europa"
-      ],
-      "tags": [
-        "minori",
+        "disabilità",
         "lavoro",
-        "educazione"
+        "inclusione"
       ]
     }
   ]
