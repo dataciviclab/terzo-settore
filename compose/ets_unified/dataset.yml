@@ -47,10 +47,6 @@ support:
     type: dataset
     config: "../ets_rna/dataset.yml"
     years: [2026]
-  - name: ets_opencoesione
-    type: dataset
-    config: "../ets_opencoesione/dataset.yml"
-    years: [2026]
 
 clean:
   sql: "sql/clean.sql"

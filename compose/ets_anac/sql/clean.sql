@@ -13,17 +13,11 @@ anagrafe AS (
 
 -- ── 1. Aggiudicazioni (CF + importo + dettagli) ─────────────────────
 bandi_gara AS (
-    -- `oggetto_gara` della fonte e' ridondante per questo snapshot:
-    -- `oggetto_lotto` e' non-null su 5.748.510/5.748.522 righe. Delle 12
-    -- righe con lotto NULL, 3 hanno `oggetto_gara` valorizzato, ma nessuno
-    -- dei loro CIG ha vincitori ETS: l'output resta identico (EXCEPT ALL 0/0).
-    -- Se in futuro un ETS vincesse uno di quei CIG, `oggetto_gara` sarebbe
-    -- NULL invece del fallback. Accettato per non leggere una colonna da
-    -- ~191 MB; il campo e' descrittivo e non e' usato dai mart.
-    SELECT cig, oggetto_lotto,
-           denominazione_amministrazione_appaltante,
-           TIPO_APPALTO_RISERVATO, flag_pnrr,
-           descrizione_cpv, settore
+    -- Servono solo i campi usati da mart e dashboard: cig, stazione e i due
+    -- flag. `oggetto_lotto` (188 MB), `descrizione_cpv` e `settore` non sono
+    -- letti da nessun consumer: prima erano ~199 MB di scan per campi scartati.
+    SELECT cig, denominazione_amministrazione_appaltante,
+           TIPO_APPALTO_RISERVATO, flag_pnrr
     FROM read_parquet({support.anac_bandi_gara.clean}, union_by_name=true)
 ),
 
@@ -59,13 +53,9 @@ aggiudicazioni AS (
     SELECT p.codice_fiscale,
            EXTRACT(YEAR FROM p.data_max) as anno,
            p.importo,
-           bg.oggetto_lotto as oggetto_gara,
            bg.denominazione_amministrazione_appaltante as stazione_appaltante,
            bg.TIPO_APPALTO_RISERVATO as appalto_riservato,
            bg.flag_pnrr,
-           bg.descrizione_cpv,
-           bg.settore,
-           COALESCE(tp.n_part, 1) as n_part,
            CASE WHEN COALESCE(tp.n_part, 1) > 1 THEN TRUE ELSE FALSE END as appalto_multiplo
     FROM per_cig p
     LEFT JOIN bandi_gara bg ON p.cig = bg.cig
@@ -94,6 +84,6 @@ subappalti AS (
 )
 
 -- Output: long format con fonte per distinguere i 3 pezzi
-SELECT 'anac_aggiudicazione' as fonte, codice_fiscale, anno, importo, oggetto_gara, stazione_appaltante, appalto_riservato, flag_pnrr, NULL as n_gare, descrizione_cpv, settore, n_part, appalto_multiplo FROM aggiudicazioni
-UNION ALL SELECT 'anac_partecipazione', codice_fiscale, 2026, NULL, NULL, NULL, NULL, NULL, n_gare, NULL, NULL, NULL, FALSE FROM partecipazioni
-UNION ALL SELECT 'anac_subappalto', codice_fiscale, anno, importo, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, FALSE FROM subappalti
+SELECT 'anac_aggiudicazione' as fonte, codice_fiscale, anno, importo, stazione_appaltante, appalto_riservato, flag_pnrr, NULL as n_gare, appalto_multiplo FROM aggiudicazioni
+UNION ALL SELECT 'anac_partecipazione', codice_fiscale, 2026, NULL, NULL, NULL, NULL, n_gare, FALSE FROM partecipazioni
+UNION ALL SELECT 'anac_subappalto', codice_fiscale, anno, importo, NULL, NULL, NULL, NULL, FALSE FROM subappalti

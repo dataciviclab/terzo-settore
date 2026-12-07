@@ -12,7 +12,7 @@ fts AS (
         WHEN upper(TRIM(beneficiario_partita_iva)) LIKE 'IT%' THEN SUBSTRING(TRIM(beneficiario_partita_iva), 3)
         ELSE TRIM(beneficiario_partita_iva)
     END as codice_fiscale, anno, importo_contrattato as importo,
-    nome_programma, flag_no_profit, flag_ong
+    nome_programma
     FROM read_parquet({support.fts_eu_grants.clean}, union_by_name=true)
     WHERE TRIM(beneficiario_partita_iva) != '-'
 )
@@ -21,8 +21,6 @@ SELECT
     'grant_ue' as fonte,
     f.anno,
     f.importo,
-    f.nome_programma,
-    f.flag_no_profit,
-    f.flag_ong
+    f.nome_programma
 FROM anagrafe a
 JOIN fts f ON a.codice_fiscale = f.codice_fiscale
