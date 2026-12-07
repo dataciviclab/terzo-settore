@@ -105,5 +105,10 @@ SELECT
 
 FROM anagrafe a
 LEFT JOIN fatti_pivot f ON a.codice_fiscale = f.cf
-LEFT JOIN geo cm ON lower(a.comune) = cm.comune_norm
+-- Il nome del comune non è una chiave: SAMONE esiste in TO e TN, LIVO in TN
+-- e CO, CASTRO in BG e LE. Senza la provincia lo stesso ETS finisce su due
+-- comuni e la grana (un ETS = una riga) si rompe (42 casi nel 2026).
+LEFT JOIN geo cm
+    ON lower(a.comune) = cm.comune_norm
+   AND upper(trim(a.provincia)) = upper(cm.sigla_provincia)
 ORDER BY cm.nome_provincia, a.comune, a.denominazione

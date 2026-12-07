@@ -73,6 +73,8 @@ mart:
   validate:
     table_rules:
       ets_unified:
+        primary_key: [codice_fiscale]
+        not_null: [codice_fiscale]
         required_columns:
           [
             codice_fiscale,
