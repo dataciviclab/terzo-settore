@@ -8,6 +8,13 @@ anagrafe AS (
     FROM '{support.runts.clean}'
 ),
 
+coesione AS (
+    SELECT codice_fiscale,
+           COALESCE(ha_progetti_coesione, FALSE) as ha_progetti_coesione,
+           COALESCE(n_progetti_coesione, 0) as n_progetti_coesione
+    FROM '{support.ets_opencoesione.mart.ets_coesione}'
+),
+
 fatti_pivot AS (
     SELECT cf,
         COUNT(CASE WHEN fonte = 'anac_aggiudicazione' THEN 1 END) as numero_appalti,
@@ -30,17 +37,22 @@ unificato AS (
         COALESCE(f.ha_finanziamenti_ue, FALSE) as ha_finanziamenti_ue,
         COALESCE(f.ha_progetti_pnrr, FALSE) as ha_progetti_pnrr,
         COALESCE(f.ha_5x1000, FALSE) as ha_5x1000,
+        COALESCE(c.ha_progetti_coesione, FALSE) as ha_progetti_coesione,
+        COALESCE(c.n_progetti_coesione, 0) as n_progetti_coesione,
         CASE
             WHEN COALESCE(f.ha_finanziamenti_ue, FALSE) THEN 'alta'
             WHEN COALESCE(f.numero_appalti, 0) >= 10 THEN 'alta'
             WHEN COALESCE(f.numero_appalti, 0) >= 3 THEN 'medio-alta'
+            WHEN COALESCE(c.n_progetti_coesione, 0) >= 3 THEN 'medio-alta'
             WHEN COALESCE(f.numero_appalti, 0) >= 1 THEN 'media'
+            WHEN COALESCE(c.n_progetti_coesione, 0) >= 1 THEN 'media'
             WHEN COALESCE(f.ha_5x1000, FALSE) THEN 'base'
             WHEN a.sezione = 'IMPRESE SOCIALI' THEN 'base'
             ELSE 'sconosciuta'
         END as capacita_progettuale
     FROM anagrafe a
     LEFT JOIN fatti_pivot f ON a.codice_fiscale = f.cf
+    LEFT JOIN coesione c ON a.codice_fiscale = c.codice_fiscale
 )
 
 SELECT
@@ -54,6 +66,7 @@ SELECT
     count(*) FILTER (WHERE sezione = 'IMPRESE SOCIALI') as imprese_sociali,
     count(*) FILTER (WHERE ha_finanziamenti_ue) as con_grant_ue,
     count(*) FILTER (WHERE ha_progetti_pnrr) as con_pnrr,
+    count(*) FILTER (WHERE ha_progetti_coesione) as con_coesione,
     count(*) FILTER (WHERE numero_appalti > 0) as con_appalti,
     sum(CASE WHEN numero_appalti > 0 THEN importo_appalti ELSE 0 END) as importo_appalti_totale,
     count(*) FILTER (WHERE capacita_progettuale = 'sconosciuta') as ets_sconosciuti

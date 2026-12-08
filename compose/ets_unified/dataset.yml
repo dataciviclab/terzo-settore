@@ -47,6 +47,10 @@ support:
     type: dataset
     config: "../ets_rna/dataset.yml"
     years: [2026]
+  - name: ets_opencoesione
+    type: dataset
+    config: "../ets_opencoesione/dataset.yml"
+    years: [2026]
 
 clean:
   sql: "sql/clean.sql"
@@ -83,10 +87,12 @@ mart:
             comune,
             provincia,
             capacita_progettuale,
+            n_progetti_coesione,
+            fascia_coesione,
           ]
         min_rows: 100000
       ets_comuni:
-        required_columns: [comune, provincia, ets_tot, capacita_alta]
+        required_columns: [comune, provincia, ets_tot, capacita_alta, con_coesione]
         primary_key: [comune, provincia]
         min_rows: 1000
 

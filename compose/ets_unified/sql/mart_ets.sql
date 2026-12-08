@@ -49,6 +49,20 @@ geo AS (
     SELECT lower(denominazione) as comune_norm, codice_istat, sigla_provincia,
            provincia as nome_provincia, regione
     FROM '{support.comuni_master.path}'
+),
+
+-- Coesione non entra nel fatto lungo (il suo dato non è un importo:
+-- `importo` sarebbe 0 e si perderebbero progetti e temi). Si legge il profilo
+-- gia' aggregato, 1 riga per CF, e si join-a direttamente sull'anagrafe.
+coesione AS (
+    SELECT codice_fiscale,
+           COALESCE(ha_progetti_coesione, FALSE) as ha_progetti_coesione,
+           COALESCE(n_progetti_coesione, 0) as n_progetti_coesione,
+           COALESCE(n_temi_coesione, 0) as n_temi_coesione,
+           COALESCE(max_progetto_coesione, 0) as max_progetto_coesione,
+           COALESCE(temi_coesione, '') as temi_coesione,
+           COALESCE(fascia_coesione, 'nessuno') as fascia_coesione
+    FROM '{support.ets_opencoesione.mart.ets_coesione}'
 )
 
 SELECT
@@ -89,15 +103,24 @@ SELECT
     CASE WHEN COALESCE(gare_partecipate, 0) > 0 THEN TRUE ELSE FALSE END as ha_partecipato_gare,
     COALESCE(gare_partecipate, 0) as gare_partecipate,
 
+    COALESCE(co.ha_progetti_coesione, FALSE) as ha_progetti_coesione,
+    COALESCE(co.n_progetti_coesione, 0) as n_progetti_coesione,
+    COALESCE(co.n_temi_coesione, 0) as n_temi_coesione,
+    COALESCE(co.max_progetto_coesione, 0) as max_progetto_coesione,
+    COALESCE(co.temi_coesione, '') as temi_coesione,
+    COALESCE(co.fascia_coesione, 'nessuno') as fascia_coesione,
+
     CASE
         WHEN COALESCE(importo_ue, 0) > 0 THEN 'alta'
         WHEN COALESCE(numero_appalti, 0) >= 10 THEN 'alta'
         WHEN COALESCE(importo_aiuti_stato, 0) > 0 THEN 'medio-alta'
         WHEN COALESCE(importo_pnrr, 0) > 0 THEN 'medio-alta'
+        WHEN COALESCE(co.n_progetti_coesione, 0) >= 3 THEN 'medio-alta'
         WHEN COALESCE(numero_appalti, 0) >= 3 THEN 'medio-alta'
         WHEN COALESCE(importo_5x1000_2025, 0) > 10000 THEN 'media'
         WHEN COALESCE(anni_5x1000, 0) >= 3 AND COALESCE(importo_5x1000_2025, 0) > 0 THEN 'media'
         WHEN COALESCE(numero_appalti, 0) >= 1 THEN 'media'
+        WHEN COALESCE(co.n_progetti_coesione, 0) >= 1 THEN 'media'
         WHEN COALESCE(importo_5x1000_2025, 0) > 0 THEN 'base'
         WHEN a.sezione = 'IMPRESE SOCIALI' THEN 'base'
         ELSE 'sconosciuta'
@@ -105,6 +128,7 @@ SELECT
 
 FROM anagrafe a
 LEFT JOIN fatti_pivot f ON a.codice_fiscale = f.cf
+LEFT JOIN coesione co ON a.codice_fiscale = co.codice_fiscale
 -- Il nome del comune non è una chiave: SAMONE esiste in TO e TN, LIVO in TN
 -- e CO, CASTRO in BG e LE. Senza la provincia lo stesso ETS finisce su due
 -- comuni e la grana (un ETS = una riga) si rompe (42 casi nel 2026).
