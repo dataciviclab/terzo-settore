@@ -1,7 +1,7 @@
 {
   "fonte": "info-cooperazione.it",
-  "scraped_at": "2026-12-07T21:40:50.681734",
-  "totale": 26,
+  "scraped_at": "2026-12-15T04:53:04.269280",
+  "totale": 25,
   "bandi": [
     {
       "titolo": "Regione Toscana a sostegno della popolazione palestinese",
@@ -22,10 +22,8 @@
         "giovani",
         "minori",
         "donne",
-        "migranti",
         "lavoro",
-        "educazione",
-        "inclusione"
+        "educazione"
       ]
     },
     {
@@ -49,7 +47,6 @@
         "donne",
         "lavoro",
         "ricerca",
-        "volontariato",
         "inclusione"
       ]
     },
@@ -68,10 +65,10 @@
       ],
       "tags": [
         "cultura",
+        "migranti",
         "salute",
         "lavoro",
-        "digitale",
-        "ricerca"
+        "digitale"
       ]
     },
     {
@@ -87,7 +84,9 @@
         "Europa"
       ],
       "tags": [
+        "cultura",
         "ambiente",
+        "minori",
         "lavoro",
         "ricerca"
       ]
@@ -113,7 +112,6 @@
         "donne",
         "migranti",
         "lavoro",
-        "educazione",
         "inclusione"
       ]
     },
@@ -132,29 +130,10 @@
       ],
       "tags": [
         "ambiente",
+        "minori",
         "donne",
         "lavoro",
         "ricerca"
-      ]
-    },
-    {
-      "titolo": "UNICEF cerca partner contro i matrimoni precoci in Mozambico",
-      "url": "https://www.info-cooperazione.it/2026/11/unicef-cerca-partner-contro-i-matrimoni-precoci-in-mozambico",
-      "descrizione": "UNICEF Mozambico ha aperto una call for expression of interest (codice CEF/MOZ/2026/009) per selezionare organizzazioni della società civile che realizzino un programma di trasformazione delle norme sociali. L'obiettivo è prevenire ed eliminare le unioni precoci e la violenza di genere nelle province di Nampula, Zambezia, Sofala e Cabo Delgado. Il programma partirà il 17 gennaio",
-      "scadenza": "11 dicembre 2026",
-      "scaduto": false,
-      "donatore": "UNICEF",
-      "img": "https://www.info-cooperazione.it/public/Immagini/2026/11/mozambique-ragazze-120x120.png",
-      "territorio": [
-        "nazionale",
-        "locale",
-        "Europa"
-      ],
-      "tags": [
-        "giovani",
-        "donne",
-        "salute",
-        "lavoro"
       ]
     },
     {
@@ -218,8 +197,8 @@
       "tags": [
         "giovani",
         "donne",
+        "migranti",
         "lavoro",
-        "educazione",
         "ricerca"
       ]
     },
@@ -258,8 +237,11 @@
       ],
       "tags": [
         "ambiente",
+        "donne",
+        "migranti",
         "salute",
         "lavoro",
+        "educazione",
         "inclusione"
       ]
     },
@@ -277,8 +259,8 @@
       ],
       "tags": [
         "cultura",
+        "minori",
         "lavoro",
-        "educazione",
         "ricerca"
       ]
     },
@@ -297,8 +279,7 @@
       "tags": [
         "ambiente",
         "salute",
-        "lavoro",
-        "ricerca"
+        "lavoro"
       ]
     },
     {
@@ -316,7 +297,6 @@
       ],
       "tags": [
         "disabilità",
-        "giovani",
         "donne",
         "salute",
         "lavoro"
@@ -335,10 +315,10 @@
         "Europa"
       ],
       "tags": [
-        "cultura",
         "donne",
         "lavoro",
-        "digitale"
+        "digitale",
+        "ricerca"
       ]
     },
     {
@@ -377,7 +357,7 @@
       ],
       "tags": [
         "sport",
-        "donne",
+        "giovani",
         "migranti",
         "lavoro"
       ]
@@ -400,11 +380,9 @@
         "cultura",
         "giovani",
         "donne",
-        "migranti",
         "lavoro",
         "educazione",
-        "ricerca",
-        "inclusione"
+        "ricerca"
       ]
     },
     {
@@ -422,9 +400,7 @@
       "tags": [
         "cultura",
         "ambiente",
-        "giovani",
         "lavoro",
-        "educazione",
         "digitale",
         "ricerca",
         "inclusione"
@@ -485,9 +461,9 @@
       ],
       "tags": [
         "cultura",
-        "minori",
         "lavoro",
-        "digitale"
+        "digitale",
+        "ricerca"
       ]
     },
     {
@@ -504,9 +480,10 @@
         "Europa"
       ],
       "tags": [
-        "giovani",
+        "disabilità",
         "minori",
-        "lavoro"
+        "lavoro",
+        "inclusione"
       ]
     },
     {
@@ -522,7 +499,6 @@
         "Europa"
       ],
       "tags": [
-        "giovani",
         "lavoro",
         "educazione",
         "digitale",
@@ -543,9 +519,7 @@
         "Europa"
       ],
       "tags": [
-        "disabilità",
-        "lavoro",
-        "inclusione"
+        "lavoro"
       ]
     }
   ]
