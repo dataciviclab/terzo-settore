@@ -1,29 +1,29 @@
 {
   "fonte": "info-cooperazione.it",
-  "scraped_at": "2026-12-15T04:53:04.269280",
-  "totale": 25,
+  "scraped_at": "2026-12-21T17:47:34.586244",
+  "totale": 24,
   "bandi": [
     {
-      "titolo": "Regione Toscana a sostegno della popolazione palestinese",
-      "url": "https://www.info-cooperazione.it/2026/12/regione-toscana-a-sostegno-della-popolazione-palestinese",
-      "descrizione": "La Regione Toscana ha pubblicato un avviso per finanziare progetti di cooperazione internazionale in risposta alla crisi in Palestina e a sostegno dei percorsi di pace. Il bando, rivolto a partenariati toscani, ha una dotazione di 100.000 euro per il 2027, che è anche il contributo massimo per un singolo progetto. \r\nIl contesto\r\nIl bando attua la",
-      "scadenza": "17 dicembre 2026",
+      "titolo": "41 milioni da AICS per imprese innovative nei Paesi partner",
+      "url": "https://www.info-cooperazione.it/2026/12/41-milioni-da-aics-per-imprese-innovative-nei-paesi-partner",
+      "descrizione": "L'Agenzia Italiana per la Cooperazione allo Sviluppo ha pubblicato la gara della \"Misura Imprese Impatto\", il nuovo strumento per coinvolgere le imprese nella cooperazione internazionale. Prende il posto del Bando Profit, che ha avuto tre edizioni tra il 2017 e il 2021. Il valore complessivo della gara è di 41 milioni di euro, divisi in",
+      "scadenza": "04 marzo 2027",
       "scaduto": false,
-      "donatore": "Regione Toscana",
-      "img": "https://www.info-cooperazione.it/public/Immagini/2026/02/vista_gaza-120x120.png",
+      "donatore": "AICS",
+      "img": "https://www.info-cooperazione.it/public/Immagini/2026/12/18_kenya-energia-luce-alessandro_grassani-e1797259711735-120x120.jpg",
       "territorio": [
         "nazionale",
-        "regionale",
         "locale",
         "Europa"
       ],
       "tags": [
-        "disabilità",
-        "giovani",
-        "minori",
-        "donne",
+        "sport",
+        "cultura",
+        "ambiente",
+        "salute",
         "lavoro",
-        "educazione"
+        "digitale",
+        "ricerca"
       ]
     },
     {
@@ -45,6 +45,7 @@
         "ambiente",
         "giovani",
         "donne",
+        "salute",
         "lavoro",
         "ricerca",
         "inclusione"
@@ -65,10 +66,12 @@
       ],
       "tags": [
         "cultura",
+        "donne",
         "migranti",
         "salute",
         "lavoro",
-        "digitale"
+        "digitale",
+        "inclusione"
       ]
     },
     {
@@ -84,10 +87,13 @@
         "Europa"
       ],
       "tags": [
-        "cultura",
         "ambiente",
-        "minori",
+        "giovani",
+        "donne",
+        "migranti",
+        "salute",
         "lavoro",
+        "educazione",
         "ricerca"
       ]
     },
@@ -111,7 +117,9 @@
         "giovani",
         "donne",
         "migranti",
+        "salute",
         "lavoro",
+        "volontariato",
         "inclusione"
       ]
     },
@@ -130,8 +138,8 @@
       ],
       "tags": [
         "ambiente",
-        "minori",
         "donne",
+        "salute",
         "lavoro",
         "ricerca"
       ]
@@ -175,6 +183,7 @@
       "tags": [
         "sport",
         "giovani",
+        "salute",
         "lavoro",
         "educazione",
         "ricerca",
@@ -197,7 +206,7 @@
       "tags": [
         "giovani",
         "donne",
-        "migranti",
+        "salute",
         "lavoro",
         "ricerca"
       ]
@@ -217,6 +226,7 @@
       "tags": [
         "cultura",
         "minori",
+        "salute",
         "lavoro",
         "educazione",
         "ricerca"
@@ -237,11 +247,9 @@
       ],
       "tags": [
         "ambiente",
-        "donne",
-        "migranti",
+        "giovani",
         "salute",
         "lavoro",
-        "educazione",
         "inclusione"
       ]
     },
@@ -260,6 +268,8 @@
       "tags": [
         "cultura",
         "minori",
+        "migranti",
+        "salute",
         "lavoro",
         "ricerca"
       ]
@@ -297,6 +307,7 @@
       ],
       "tags": [
         "disabilità",
+        "cultura",
         "donne",
         "salute",
         "lavoro"
@@ -315,32 +326,12 @@
         "Europa"
       ],
       "tags": [
-        "donne",
-        "lavoro",
-        "digitale",
-        "ricerca"
-      ]
-    },
-    {
-      "titolo": "Filiere agroecologiche in Ghana e Costa d'Avorio",
-      "url": "https://www.info-cooperazione.it/2026/9/filiere-agroecologiche-in-ghana-e-costa-davorio",
-      "descrizione": "L'Agenzia Italiana per la Cooperazione allo Sviluppo (AICS), nell'ambito del programma AgrEcoNUS+ — finanziato dall'Unione Europea (DG INTPA) e implementato congiuntamente con l'IFAD — ha pubblicato la call for proposals AgrEcoNUS+/LEAP, dedicata allo sviluppo delle filiere di specie agricole neglette e sottoutilizzate (NUS — Neglected and Underutilized Species) in Ghana e Costa d'Avorio. \r\nLa call si",
-      "scadenza": "16 dicembre 2026",
-      "scaduto": false,
-      "donatore": "AICS",
-      "img": "https://www.info-cooperazione.it/public/Immagini/2026/09/econus-120x120.png",
-      "territorio": [
-        "nazionale",
-        "locale",
-        "Europa"
-      ],
-      "tags": [
-        "cultura",
         "giovani",
         "donne",
+        "salute",
         "lavoro",
-        "ricerca",
-        "inclusione"
+        "educazione",
+        "digitale"
       ]
     },
     {
@@ -357,9 +348,11 @@
       ],
       "tags": [
         "sport",
-        "giovani",
         "migranti",
-        "lavoro"
+        "salute",
+        "lavoro",
+        "educazione",
+        "ricerca"
       ]
     },
     {
@@ -378,8 +371,8 @@
       "tags": [
         "disabilità",
         "cultura",
-        "giovani",
         "donne",
+        "salute",
         "lavoro",
         "educazione",
         "ricerca"
@@ -400,6 +393,7 @@
       "tags": [
         "cultura",
         "ambiente",
+        "salute",
         "lavoro",
         "digitale",
         "ricerca",
@@ -442,8 +436,11 @@
         "Europa"
       ],
       "tags": [
+        "migranti",
+        "salute",
         "lavoro",
         "digitale",
+        "ricerca",
         "inclusione"
       ]
     },
@@ -461,9 +458,9 @@
       ],
       "tags": [
         "cultura",
+        "salute",
         "lavoro",
-        "digitale",
-        "ricerca"
+        "digitale"
       ]
     },
     {
@@ -480,10 +477,11 @@
         "Europa"
       ],
       "tags": [
-        "disabilità",
         "minori",
+        "migranti",
+        "salute",
         "lavoro",
-        "inclusione"
+        "volontariato"
       ]
     },
     {
@@ -499,6 +497,7 @@
         "Europa"
       ],
       "tags": [
+        "salute",
         "lavoro",
         "educazione",
         "digitale",
@@ -519,6 +518,9 @@
         "Europa"
       ],
       "tags": [
+        "cultura",
+        "minori",
+        "salute",
         "lavoro"
       ]
     }
