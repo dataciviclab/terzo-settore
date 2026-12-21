@@ -63,16 +63,22 @@ mart:
   validate:
     table_rules:
       ade_cinque_per_mille:
-        min_rows: 1
+        required_columns: [anno, regione, num_enti, importo_totale_erogabile]
+        primary_key: [anno, regione]
+        min_rows: 20
       five_per_mille_trend:
         min_rows: 1
-        required_columns: [anno, enti_totali, importo_totale]
+        required_columns: [anno, enti_totali, enti_ets, enti_asd, importo_totale, importo_medio, importo_mediano]
+        primary_key: [anno]
       five_per_mille_per_provincia:
         min_rows: 100
-        required_columns: [anno, sigla_provincia, enti, importo_totale]
+        required_columns: [anno, regione, sigla_provincia, comune, enti, importo_totale]
+        primary_key: [anno, regione, sigla_provincia, comune]
       five_per_mille_top_enti:
         min_rows: 50
-        required_columns: [anno, codice_fiscale, importo, ranking]
+        required_columns: [anno, codice_fiscale, denominazione, importo, ranking]
+        primary_key: [anno, codice_fiscale]
       five_per_mille_per_categoria:
         min_rows: 7
         required_columns: [anno, categoria, enti, importo]
+        primary_key: [anno, categoria]
