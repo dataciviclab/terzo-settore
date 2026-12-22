@@ -16,6 +16,8 @@ pytestmark = pytest.mark.regression
 REPO = Path(__file__).resolve().parents[1]
 MART_ETS = REPO / "compose" / "ets_unified" / "sql" / "mart_ets.sql"
 MART_COMUNI = REPO / "compose" / "ets_unified" / "sql" / "mart_comuni.sql"
+MART_CAPACITA = REPO / "compose" / "ets_unified" / "sql" / "mart_capacita.sql"
+MART_TERRITORIO = REPO / "compose" / "ets_unified" / "sql" / "mart_territorio.sql"
 
 
 def _render(path: Path) -> str:
@@ -95,3 +97,20 @@ def test_mart_comuni_capacita_coerente(con: duckdb.DuckDBPyConnection) -> None:
         f"FROM ({_render(MART_COMUNI)})"
     ).fetchone()
     assert row == (1, 1, 0, 1, 0)
+
+
+def test_mart_capacita_e_territorio(con: duckdb.DuckDBPyConnection) -> None:
+    cap = con.execute(
+        f"SELECT capacita_progettuale, ets_tot, con_5x1000, con_coesione "
+        f"FROM ({_render(MART_CAPACITA)})"
+    ).fetchone()
+    assert cap == ("media", 1, 1, 1)
+
+    terr = con.execute(
+        f"SELECT livello, regione, provincia, ets_tot, con_5x1000, con_coesione "
+        f"FROM ({_render(MART_TERRITORIO)}) ORDER BY livello"
+    ).fetchall()
+    assert terr == [
+        ("provincia", "Emilia-Romagna", "FC", 1, 1, 1),
+        ("regione", "Emilia-Romagna", None, 1, 1, 1),
+    ]

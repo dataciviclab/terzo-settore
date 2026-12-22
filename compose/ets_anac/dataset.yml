@@ -72,10 +72,19 @@ mart:
       sql: "sql/mart_partecipazioni.sql"
     - name: "ets_anac_subappalti"
       sql: "sql/mart_subappalti.sql"
+    - name: "ets_anac_procedure"
+      sql: "sql/mart_procedure.sql"
+    - name: "ets_anac_serie"
+      sql: "sql/mart_serie.sql"
+    - name: "ets_anac_stazioni"
+      sql: "sql/mart_stazioni.sql"
   required_tables:
     - ets_anac_aggiudicazioni
     - ets_anac_partecipazioni
     - ets_anac_subappalti
+    - ets_anac_procedure
+    - ets_anac_serie
+    - ets_anac_stazioni
   validate:
     table_rules:
       ets_anac_aggiudicazioni:
@@ -94,6 +103,28 @@ mart:
         required_columns: [codice_fiscale, n_subappalti]
         primary_key: [codice_fiscale]
         not_null: [codice_fiscale, n_subappalti]
+        min_rows: 100
+      ets_anac_procedure:
+        required_columns:
+          [procedura_id, anno, importo_procedura_eur, stazione_appaltante,
+           ha_appalto_riservato, flag_pnrr, n_ets, n_part_max, appalto_multiplo, multi_lotto]
+        primary_key: [procedura_id]
+        not_null: [procedura_id, anno, n_ets, n_part_max]
+        min_rows: 50000
+      ets_anac_serie:
+        required_columns:
+          [anno, n_procedure, n_ets, importo_procedure_eur,
+           importo_medio_procedura_eur, n_procedure_senza_importo,
+           n_procedure_pnrr, n_procedure_riservate, n_procedure_multi_lotto,
+           n_procedure_multi_ets]
+        primary_key: [anno]
+        not_null: [anno, n_procedure, n_ets]
+        min_rows: 5
+      ets_anac_stazioni:
+        required_columns:
+          [stazione_appaltante, n_ets, n_procedure, importo_procedure_eur, quota_importo_pct]
+        primary_key: [stazione_appaltante]
+        not_null: [stazione_appaltante, n_ets, n_procedure]
         min_rows: 100
 
 validation:

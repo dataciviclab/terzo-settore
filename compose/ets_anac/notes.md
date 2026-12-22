@@ -56,6 +56,12 @@ e `anac_subappalto` restano gli snapshot ANAC correnti (dichiarati sotto).
 | `ets_anac_aggiudicazioni` | `codice_fiscale` | `n_appalti` (procedure), `importo_totale` (somma importi procedura), `ha_appalti_riservati`, `ha_appalti_pnrr`, `appalti_multiparti` |
 | `ets_anac_partecipazioni` | `codice_fiscale` | `gare_partecipate` = somma `n_gare` |
 | `ets_anac_subappalti` | `codice_fiscale` | `n_subappalti` = righe di autorizzazione |
+| `ets_anac_procedure` | `procedura_id` | una riga per procedura: `anno`, `importo_procedura_eur`, `stazione_appaltante`, `ha_appalto_riservato`, `flag_pnrr`, `n_ets`, `n_part_max`, `appalto_multiplo`, `multi_lotto` |
+| `ets_anac_serie` | `anno` | `n_procedure`, `n_ets`, `importo_procedure_eur` (procedure distinte), `importo_medio_procedura_eur`, `n_procedure_senza_importo`, `n_procedure_pnrr`, `n_procedure_riservate`, `n_procedure_multi_lotto`, `n_procedure_multi_ets` |
+| `ets_anac_stazioni` | `stazione_appaltante` | `n_ets`, `n_procedure`, `importo_procedure_eur` (dedup per procedura), `quota_importo_pct` |
+
+Per serie, stazioni e composizioni usare `ets_anac_serie`/`ets_anac_stazioni`/`ets_anac_procedure`: il mart per CF
+(`ets_anac_aggiudicazioni`) somma la procedura su ogni ETS vincitore e non va sommato tra CF.
 
 Snapshot locale 2026-12-22 (RUNTS 155.979): 189.146 righe clean (172.943
 aggiudicazioni-procedura 2017-2026, 15.749 partecipazioni, 454 subappalti);

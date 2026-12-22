@@ -69,8 +69,17 @@ mart:
   tables:
     - name: runts_sezione
       sql: "sql/mart_runts_sezione.sql"
+    - name: runts_province
+      sql: "sql/mart_runts_province.sql"
+    - name: runts_regioni
+      sql: "sql/mart_runts_regioni.sql"
+    - name: runts_serie_iscrizioni
+      sql: "sql/mart_runts_serie_iscrizioni.sql"
   required_tables:
     - runts_sezione
+    - runts_province
+    - runts_regioni
+    - runts_serie_iscrizioni
   validate:
     table_rules:
       runts_sezione:
@@ -78,6 +87,21 @@ mart:
         primary_key: [sezione]
         not_null: [enti]
         min_rows: 5
+      runts_province:
+        required_columns: [provincia, provincia_nome, regione, enti, ets_5x1000, quota_pct]
+        primary_key: [provincia]
+        not_null: [provincia, enti]
+        min_rows: 100
+      runts_regioni:
+        required_columns: [regione, province, enti, ets_5x1000, quota_pct]
+        primary_key: [regione]
+        not_null: [regione, enti]
+        min_rows: 20
+      runts_serie_iscrizioni:
+        required_columns: [anno, enti, quota_pct]
+        primary_key: [anno]
+        not_null: [anno, enti]
+        min_rows: 4
 
 validation:
   fail_on_error: true

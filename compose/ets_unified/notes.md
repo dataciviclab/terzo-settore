@@ -35,6 +35,9 @@
 |---|---|---|
 | `ets_unified` | `codice_fiscale` | profilo ETS con tutti gli indicatori; una riga per CF RUNTS |
 | `ets_comuni` | `(comune, provincia)` | aggregato comunale dei profili (somma nazionale = somma comuni) |
+| `ets_unified_capacita` | `capacita_progettuale` | composizione per classe: `ets_tot`, `quota_pct`, `con_5x1000` (almeno un anno), `con_grant_ue`, `con_aiuti_stato`, `con_pnrr`, `con_appalti`, `con_coesione` |
+| `ets_unified_territorio` | `livello` × `regione` × `provincia` | livelli `regione` e `provincia` in righe separate: filtrare `livello`, non sommare i livelli; stesse misure di `ets_comuni` + `con_5x1000`; `quota_pct` calcolata dentro il livello |
+- Nei due nuovi mart `con_*` indica la **presenza** di almeno una riga nella fonte (per il 5x1000: almeno un anno con righe), non importo > 0; `ets_unified` usa invece i flag `ha_*` descritti sotto.
 
 - `capacita_progettuale` è un'**euristica dichiarata** (alta / medio-alta /
   media / base / sconosciuta), usata sia in `ets_unified` sia in

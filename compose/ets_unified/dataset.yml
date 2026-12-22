@@ -71,9 +71,15 @@ mart:
       sql: "sql/mart_ets.sql"
     - name: "ets_comuni"
       sql: "sql/mart_comuni.sql"
+    - name: "ets_unified_capacita"
+      sql: "sql/mart_capacita.sql"
+    - name: "ets_unified_territorio"
+      sql: "sql/mart_territorio.sql"
   required_tables:
     - ets_unified
     - ets_comuni
+    - ets_unified_capacita
+    - ets_unified_territorio
   validate:
     table_rules:
       ets_unified:
@@ -127,6 +133,21 @@ mart:
         primary_key: [comune, provincia]
         not_null: [comune, ets_tot]
         min_rows: 1000
+      ets_unified_capacita:
+        required_columns:
+          [capacita_progettuale, ets_tot, quota_pct, con_5x1000, con_grant_ue,
+           con_aiuti_stato, con_pnrr, con_appalti, con_coesione]
+        primary_key: [capacita_progettuale]
+        not_null: [capacita_progettuale, ets_tot]
+        min_rows: 3
+      ets_unified_territorio:
+        required_columns:
+          [livello, regione, provincia, provincia_nome, ets_tot, ets_matchabili,
+           capacita_alta, ets_sconosciuti, con_5x1000, con_grant_ue,
+           con_aiuti_stato, con_pnrr, con_appalti, con_coesione, quota_pct]
+        primary_key: [livello, regione, provincia]
+        not_null: [livello, regione, ets_tot]
+        min_rows: 100
 
 validation:
   fail_on_error: true

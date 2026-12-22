@@ -40,6 +40,9 @@
 | Mart | Grano | Note |
 |---|---|---|
 | `runts_sezione` | `sezione` | conteggi enti e province distinte, min/max data iscrizione; include la riga `sezione` NULL |
+| `runts_province` | `provincia` (sigla) | `provincia_nome`, `regione` (da `comuni_master`), `enti`, `ets_5x1000`, `quota_pct`; i codici storici sardi VS/OG/CI/OT sono attribuiti a Sardegna |
+| `runts_regioni` | `regione` | `province` distinte, `enti`, `ets_5x1000`, `quota_pct` |
+| `runts_serie_iscrizioni` | `anno` iscrizione (≥2022) | `enti`, `quota_pct`; 2026 è parziale; è lo snapshot attuale, non un saldo |
 
 - I conteggi per sezione sono descrittivi dello snapshot, non serie storica.
 - Usi tipici: anagrafe di join per CF con le altre fonti (ANAC, 5x1000, RNA,
