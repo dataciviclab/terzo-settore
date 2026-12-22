@@ -6,7 +6,7 @@ dataset:
   source_id: "dataciviclab_composite"
   tags: [terzo-settore, anac, appalti, compose]
   category: terzo-settore
-  description: "Compose RUNTS + ANAC: aggiudicazioni, partecipazioni e subappalti."
+  description: "Compose RUNTS + ANAC (perimetro aggiudicazioni 2017-2026): aggiudicazioni per procedura, partecipazioni e subappalti."
   years: [2026]
   time_coverage:
     mode: snapshot
@@ -27,14 +27,22 @@ support:
   - name: anac_bandi_gara
     type: external
     uri: "https://storage.googleapis.com/dataciviclab-clean/appalti_pubblici/anac_bandi_gara/{year}/anac_bandi_gara_{year}_clean.parquet"
-    years: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025]
+    # 2017-2026: dieci anni recenti. Il 2026 copre il buco del vecchio
+    # perimetro (2017-2025); le aggiudicazioni ETS precedenti al 2017 sono
+    # escluse dal clean (stesso perimetro del valore di procedura).
+    years: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
   - name: anac_aggiudicatari
     type: external
     uri: "https://storage.googleapis.com/dataciviclab-clean/appalti_pubblici/anac_aggiudicatari/{year}/anac_aggiudicatari_{year}_clean.parquet"
     years: [2026]
   - name: anac_aggiudicazioni
     type: external
-    uri: "https://storage.googleapis.com/dataciviclab-clean/appalti_pubblici/anac_aggiudicazioni/{year}/anac_aggiudicazioni_{year}_clean.parquet"
+    # Mart di riuso di appalti-pubblici: stesso grano per (cig, id_aggiudicazione)
+    # della clean, ma 15 colonne e contratto stabile per i consumer cross-repo.
+    repo: appalti-pubblici
+    slug: anac_aggiudicazioni
+    layer: mart
+    table: mart_dettaglio
     years: [2026]
   - name: anac_partecipanti
     type: external
@@ -50,6 +58,8 @@ clean:
   required_columns:
     - codice_fiscale
     - fonte
+    - anno
+    - importo
   validate:
     not_null: [codice_fiscale, fonte]
     min_rows: 50000
@@ -62,16 +72,60 @@ mart:
       sql: "sql/mart_partecipazioni.sql"
     - name: "ets_anac_subappalti"
       sql: "sql/mart_subappalti.sql"
+    - name: "ets_anac_procedure"
+      sql: "sql/mart_procedure.sql"
+    - name: "ets_anac_serie"
+      sql: "sql/mart_serie.sql"
+    - name: "ets_anac_stazioni"
+      sql: "sql/mart_stazioni.sql"
   required_tables:
     - ets_anac_aggiudicazioni
     - ets_anac_partecipazioni
     - ets_anac_subappalti
+    - ets_anac_procedure
+    - ets_anac_serie
+    - ets_anac_stazioni
   validate:
     table_rules:
       ets_anac_aggiudicazioni:
+        required_columns:
+          [codice_fiscale, n_appalti, importo_totale, ha_appalti_riservati,
+           ha_appalti_pnrr, appalti_multiparti]
+        primary_key: [codice_fiscale]
+        not_null: [codice_fiscale, n_appalti]
         min_rows: 10000
       ets_anac_partecipazioni:
+        required_columns: [codice_fiscale, gare_partecipate]
+        primary_key: [codice_fiscale]
+        not_null: [codice_fiscale, gare_partecipate]
         min_rows: 10000
+      ets_anac_subappalti:
+        required_columns: [codice_fiscale, n_subappalti]
+        primary_key: [codice_fiscale]
+        not_null: [codice_fiscale, n_subappalti]
+        min_rows: 100
+      ets_anac_procedure:
+        required_columns:
+          [procedura_id, anno, importo_procedura_eur, stazione_appaltante,
+           ha_appalto_riservato, flag_pnrr, n_ets, n_part_max, appalto_multiplo, multi_lotto]
+        primary_key: [procedura_id]
+        not_null: [procedura_id, anno, n_ets, n_part_max]
+        min_rows: 50000
+      ets_anac_serie:
+        required_columns:
+          [anno, n_procedure, n_ets, importo_procedure_eur,
+           importo_medio_procedura_eur, n_procedure_senza_importo,
+           n_procedure_pnrr, n_procedure_riservate, n_procedure_multi_lotto,
+           n_procedure_multi_ets]
+        primary_key: [anno]
+        not_null: [anno, n_procedure, n_ets]
+        min_rows: 5
+      ets_anac_stazioni:
+        required_columns:
+          [stazione_appaltante, n_ets, n_procedure, importo_procedure_eur, quota_importo_pct]
+        primary_key: [stazione_appaltante]
+        not_null: [stazione_appaltante, n_ets, n_procedure]
+        min_rows: 100
 
 validation:
   fail_on_error: true

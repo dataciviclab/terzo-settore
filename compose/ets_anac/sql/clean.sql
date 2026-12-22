@@ -1,99 +1,177 @@
 -- clean.sql — Compose RUNTS + ANAC (3 pezzi)
--- 1. Aggiudicazioni: CF + importo + oggetto + stazione
+-- 1. Aggiudicazioni: CF + importo + stazione
 -- 2. Partecipazioni: CF + conteggio gare
 -- 3. Subappalti: CF + boolean
+--
+-- GRANO: una riga per (codice_fiscale, PROCEDURA).
+--
+-- `numero_gara` non è 1:1 col CIG: la stessa procedura può avere più CIG.
+-- L'importo è `importo_complessivo_gara` (valore della procedura), esclusi gli
+-- importi sospetti dei bandi. È un upper bound per le procedure multi-lotto
+-- (`multi_lotto = true`), non "importo vinto dall'ETS".
+-- `importo_aggiudicazione` resta come colonna di audit, mai sommata.
+-- CF normalizzato (maiuscolo, senza punteggiatura, lettere conservate): la
+-- stessa regola del join registry (`docs/join-registry.md`).
+-- Perimetro 2017-2026 (dataset.yml + filtro anno in ets_eventi): le
+-- aggiudicazioni ETS precedenti al 2017 sono escluse dal clean/mart.
 
 WITH
 anagrafe AS (
-    SELECT codice_fiscale
+    SELECT DISTINCT regexp_replace(upper(trim(codice_fiscale)), '[^0-9A-Z]', '', 'g') AS cf
     FROM read_parquet('{support.runts.clean}')
     WHERE codice_fiscale IS NOT NULL
-      AND trim(codice_fiscale) != ''
+      AND regexp_replace(upper(trim(codice_fiscale)), '[^0-9A-Z]', '', 'g') != ''
 ),
 
 -- ── 1. Aggiudicazioni (CF + importo + dettagli) ─────────────────────
-bandi_gara AS (
-    -- `oggetto_gara` della fonte e' ridondante per questo snapshot:
-    -- `oggetto_lotto` e' non-null su 5.748.510/5.748.522 righe. Delle 12
-    -- righe con lotto NULL, 3 hanno `oggetto_gara` valorizzato, ma nessuno
-    -- dei loro CIG ha vincitori ETS: l'output resta identico (EXCEPT ALL 0/0).
-    -- Se in futuro un ETS vincesse uno di quei CIG, `oggetto_gara` sarebbe
-    -- NULL invece del fallback. Accettato per non leggere una colonna da
-    -- ~191 MB; il campo e' descrittivo e non e' usato dai mart.
-    SELECT cig, oggetto_lotto,
+-- Colonne minime usate da mart/dashboard: `oggetto_lotto`, `descrizione_cpv`
+-- e `settore` non sono letti da nessun consumer (a5d9612).
+-- `MATERIALIZED`: una sola lettura remota di bandi (procedura, cig_procedura)
+-- e di aggiudicatari (vincitori, ets_eventi).
+bandi AS MATERIALIZED (
+    SELECT cig,
+           COALESCE(NULLIF(TRIM(numero_gara), ''), 'cig:' || cig) AS procedura_id,
+           n_lotti_componenti,
+           importo_complessivo_gara,
+           COALESCE(flag_importo_sospetto, FALSE) AS importo_sospetto,
            denominazione_amministrazione_appaltante,
-           TIPO_APPALTO_RISERVATO, flag_pnrr,
-           descrizione_cpv, settore
+           TIPO_APPALTO_RISERVATO,
+           flag_pnrr
     FROM read_parquet({support.anac_bandi_gara.clean}, union_by_name=true)
 ),
 
--- Conteggio partecipanti per CIG — solo i CIG con aggiudicatari ETS
-tutti_partecipanti AS (
-    SELECT cig, count(DISTINCT codice_fiscale) as n_part
-    FROM '{support.anac_aggiudicatari.path}'
-    WHERE codice_fiscale IS NOT NULL AND codice_fiscale != ''
-      AND codice_fiscale IN (SELECT codice_fiscale FROM anagrafe)
-    GROUP BY cig
+-- Valore della procedura UNA volta. Gli importi sospetti dei bandi sono
+-- esclusi (stessa regola dei mart ANAC): restano NULL, non zero.
+-- Gli attributi del bando sono scelti in modo deterministico (cig minimo
+-- della procedura), come il vecchio DISTINCT ON.
+procedura AS (
+    SELECT procedura_id,
+           max(importo_complessivo_gara) FILTER (WHERE NOT importo_sospetto) AS importo_procedura,
+           max(n_lotti_componenti) AS n_lotti_max,
+           count(*) AS n_cig_procedura,
+           first(denominazione_amministrazione_appaltante ORDER BY cig) AS stazione_appaltante,
+           first(TIPO_APPALTO_RISERVATO ORDER BY cig) AS appalto_riservato,
+           first(flag_pnrr ORDER BY cig) AS flag_pnrr
+    FROM bandi
+    GROUP BY 1
+),
+
+cig_procedura AS (
+    SELECT DISTINCT cig, procedura_id
+    FROM bandi
+),
+
+aggiudicatari AS MATERIALIZED (
+    SELECT cig,
+           id_aggiudicazione,
+           codice_fiscale,
+           regexp_replace(upper(trim(codice_fiscale)), '[^0-9A-Z]', '', 'g') AS cf
+    FROM read_parquet('{support.anac_aggiudicatari.path}')
+    WHERE codice_fiscale IS NOT NULL AND trim(codice_fiscale) <> ''
+),
+
+-- Tutti i vincitori dell'evento di aggiudicazione: il divisore non può contare
+-- solo gli ETS.
+vincitori AS (
+    SELECT cig,
+           id_aggiudicazione,
+           count(DISTINCT codice_fiscale) AS n_vincitori
+    FROM aggiudicatari
+    GROUP BY 1, 2
+),
+
+-- Eventi di aggiudicazione con almeno un vincitore ETS, CF normalizzato.
+ets_eventi AS (
+    SELECT a.cf,
+           a.cig,
+           a.id_aggiudicazione,
+           max(ag.data_aggiudicazione_definitiva) AS data_aggiudicazione,
+           -- Importo di aggiudicazione: tenuto per audit, MAI sommato.
+           max(ag.importo_aggiudicazione) FILTER (
+               WHERE ag.importo_aggiudicazione > 0
+                 AND ag.importo_aggiudicazione < 1000000000
+           ) AS importo_aggiudicazione
+    FROM aggiudicatari a
+    JOIN read_parquet('{support.anac_aggiudicazioni.mart.mart_dettaglio}') ag
+      -- Chiave ufficiale ANAC (Manuale §4): (cig, id_aggiudicazione).
+      -- Il solo id non è univoco (sentinel -1 su centinaia di migliaia di righe).
+      ON a.cig = ag.cig
+     AND a.id_aggiudicazione = ag.id_aggiudicazione
+    WHERE a.cf IN (SELECT cf FROM anagrafe)
+      AND ag.importo_aggiudicazione > 0
+      AND EXTRACT(YEAR FROM ag.data_aggiudicazione_definitiva) BETWEEN 2017 AND 2026
+    GROUP BY 1, 2, 3
+),
+
+-- Attribuzione: una riga per (CF, procedura).
+attribuzioni AS (
+    SELECT e.cf AS codice_fiscale,
+           COALESCE(p.procedura_id, 'cig:' || e.cig) AS procedura_id,
+           count(DISTINCT e.cig) AS n_cig_vinti,
+           max(e.data_aggiudicazione) AS data_max,
+           max(e.importo_aggiudicazione) AS importo_aggiudicazione,
+           max(v.n_vincitori) AS n_vincitori
+    FROM ets_eventi e
+    LEFT JOIN cig_procedura p USING (cig)
+    LEFT JOIN vincitori v USING (cig, id_aggiudicazione)
+    GROUP BY 1, 2
 ),
 
 aggiudicazioni AS (
-    WITH per_cig AS (
-        SELECT a.codice_fiscale, a.cig,
-               MAX(ag.importo_aggiudicazione) / GREATEST(MAX(COALESCE(tp.n_part, 1)), 1) as importo,
-               MAX(ag.data_aggiudicazione_definitiva) as data_max
-        FROM '{support.anac_aggiudicatari.path}' a
-        JOIN '{support.anac_aggiudicazioni.path}' ag
-          -- Chiave ufficiale ANAC (Manuale §4): (cig, id_aggiudicazione).
-          -- Il solo id_aggiudicazione non e' univoco: il sentinel -1 ricorre
-          -- su centinaia di migliaia di righe e genera un prodotto cartesiano.
-          ON a.id_aggiudicazione = ag.id_aggiudicazione
-         AND a.cig = ag.cig
-        LEFT JOIN tutti_partecipanti tp ON a.cig = tp.cig
-        WHERE a.codice_fiscale IS NOT NULL AND a.codice_fiscale != ''
-          AND a.codice_fiscale IN (SELECT codice_fiscale FROM anagrafe)
-          AND ag.importo_aggiudicazione > 0
-          AND ag.importo_aggiudicazione < 100000000000
-          AND EXTRACT(YEAR FROM ag.data_aggiudicazione_definitiva) BETWEEN 2000 AND 2026
-        GROUP BY a.codice_fiscale, a.cig
-    )
-    SELECT p.codice_fiscale,
-           EXTRACT(YEAR FROM p.data_max) as anno,
-           p.importo,
-           bg.oggetto_lotto as oggetto_gara,
-           bg.denominazione_amministrazione_appaltante as stazione_appaltante,
-           bg.TIPO_APPALTO_RISERVATO as appalto_riservato,
-           bg.flag_pnrr,
-           bg.descrizione_cpv,
-           bg.settore,
-           COALESCE(tp.n_part, 1) as n_part,
-           CASE WHEN COALESCE(tp.n_part, 1) > 1 THEN TRUE ELSE FALSE END as appalto_multiplo
-    FROM per_cig p
-    LEFT JOIN bandi_gara bg ON p.cig = bg.cig
-    LEFT JOIN tutti_partecipanti tp ON p.cig = tp.cig
+    SELECT a.codice_fiscale,
+           EXTRACT(YEAR FROM a.data_max) AS anno,
+           pr.importo_procedura AS importo,
+           pr.stazione_appaltante,
+           pr.appalto_riservato,
+           pr.flag_pnrr,
+           -- Compatibilità: `n_part` resta ma vale i vincitori dell'evento.
+           COALESCE(a.n_vincitori, 1) AS n_part,
+           COALESCE(a.n_vincitori, 1) > 1 AS appalto_multiplo,
+           a.procedura_id,
+           a.n_cig_vinti,
+           a.importo_aggiudicazione,
+           COALESCE(pr.n_lotti_max, 1) > 1 OR COALESCE(pr.n_cig_procedura, 1) > 1 AS multi_lotto
+    FROM attribuzioni a
+    LEFT JOIN procedura pr USING (procedura_id)
 ),
 
 -- ── 2. Partecipazioni (CF + conteggio gare) ────────────────────────
 partecipazioni AS (
-    SELECT TRIM(codice_fiscale) as codice_fiscale, count(DISTINCT cig) as n_gare
+    SELECT regexp_replace(upper(trim(codice_fiscale)), '[^0-9A-Z]', '', 'g') AS codice_fiscale,
+           count(DISTINCT cig) AS n_gare
     FROM '{support.anac_partecipanti.path}'
-    WHERE codice_fiscale IS NOT NULL AND codice_fiscale != ''
-      AND codice_fiscale IN (SELECT codice_fiscale FROM anagrafe)
+    WHERE codice_fiscale IS NOT NULL AND trim(codice_fiscale) <> ''
       AND tipo_soggetto NOT ILIKE '%STAZIONE APPALTANTE%'
-    GROUP BY TRIM(codice_fiscale)
+      AND regexp_replace(upper(trim(codice_fiscale)), '[^0-9A-Z]', '', 'g')
+          IN (SELECT cf FROM anagrafe)
+    GROUP BY 1
 ),
 
 -- ── 3. Subappalti (CF + boolean) ───────────────────────────────────
 subappalti AS (
-    SELECT cf_subappaltante as codice_fiscale,
-           EXTRACT(YEAR FROM data_autorizzazione) as anno,
-           0 as importo
+    SELECT regexp_replace(upper(trim(cf_subappaltante)), '[^0-9A-Z]', '', 'g') AS codice_fiscale,
+           EXTRACT(YEAR FROM data_autorizzazione) AS anno,
+           0 AS importo
     FROM '{support.anac_subappalti.path}'
-    WHERE cf_subappaltante IS NOT NULL AND cf_subappaltante != ''
-      AND cf_subappaltante IN (SELECT codice_fiscale FROM anagrafe)
+    WHERE cf_subappaltante IS NOT NULL AND trim(cf_subappaltante) <> ''
       AND EXTRACT(YEAR FROM data_autorizzazione) BETWEEN 2000 AND 2026
+      AND regexp_replace(upper(trim(cf_subappaltante)), '[^0-9A-Z]', '', 'g')
+          IN (SELECT cf FROM anagrafe)
 )
 
 -- Output: long format con fonte per distinguere i 3 pezzi
-SELECT 'anac_aggiudicazione' as fonte, codice_fiscale, anno, importo, oggetto_gara, stazione_appaltante, appalto_riservato, flag_pnrr, NULL as n_gare, descrizione_cpv, settore, n_part, appalto_multiplo FROM aggiudicazioni
-UNION ALL SELECT 'anac_partecipazione', codice_fiscale, 2026, NULL, NULL, NULL, NULL, NULL, n_gare, NULL, NULL, NULL, FALSE FROM partecipazioni
-UNION ALL SELECT 'anac_subappalto', codice_fiscale, anno, importo, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, FALSE FROM subappalti
+SELECT 'anac_aggiudicazione' AS fonte, codice_fiscale, anno, importo,
+       stazione_appaltante, appalto_riservato, flag_pnrr,
+       CAST(NULL AS BIGINT) AS n_gare, appalto_multiplo,
+       n_part, procedura_id, n_cig_vinti, importo_aggiudicazione, multi_lotto
+FROM aggiudicazioni
+UNION ALL
+SELECT 'anac_partecipazione', codice_fiscale, 2026, CAST(NULL AS DOUBLE), NULL, NULL, NULL,
+       n_gare, FALSE, CAST(NULL AS BIGINT), CAST(NULL AS VARCHAR),
+       CAST(NULL AS BIGINT), CAST(NULL AS DOUBLE), FALSE
+FROM partecipazioni
+UNION ALL
+SELECT 'anac_subappalto', codice_fiscale, anno, importo, NULL, NULL, NULL,
+       CAST(NULL AS BIGINT), FALSE, CAST(NULL AS BIGINT), CAST(NULL AS VARCHAR),
+       CAST(NULL AS BIGINT), CAST(NULL AS DOUBLE), FALSE
+FROM subappalti

@@ -29,6 +29,10 @@ support:
     type: external
     uri: "https://storage.googleapis.com/dataciviclab-clean/open-coesione/opencoesione_soggetti/{year}/opencoesione_soggetti_{year}_clean.parquet"
     years: [2026]
+  - name: comuni_master
+    type: external
+    uri: "https://storage.googleapis.com/dataciviclab-clean/comuni_master/{year}/comuni_master_{year}_clean.parquet"
+    years: [2026]
 
 clean:
   sql: "sql/clean.sql"
@@ -45,12 +49,39 @@ mart:
   tables:
     - name: "ets_coesione"
       sql: "sql/mart.sql"
+    - name: "ets_coesione_territorio"
+      sql: "sql/mart_territorio.sql"
+    - name: "ets_coesione_sezione"
+      sql: "sql/mart_sezione.sql"
   required_tables:
     - ets_coesione
+    - ets_coesione_territorio
+    - ets_coesione_sezione
   validate:
     table_rules:
       ets_coesione:
+        required_columns:
+          [codice_fiscale, denominazione, sezione, comune, provincia,
+           ha_progetti_coesione, n_progetti_coesione, n_temi_coesione,
+           max_progetto_coesione, temi_coesione, fascia_coesione]
+        primary_key: [codice_fiscale]
+        not_null: [codice_fiscale, ha_progetti_coesione, n_progetti_coesione]
         min_rows: 100000
+      ets_coesione_territorio:
+        required_columns:
+          [livello, regione, provincia, provincia_nome, ets_tot, ets_con_progetti,
+           n_progetti, n_temi, ets_fascia_alto, ets_fascia_medio, ets_fascia_basso,
+           quota_progetti_pct]
+        primary_key: [livello, regione, provincia]
+        not_null: [livello, regione, ets_tot]
+        min_rows: 100
+      ets_coesione_sezione:
+        required_columns:
+          [sezione, ets_tot, ets_con_progetti, n_progetti, n_temi,
+           ets_fascia_alto, ets_fascia_medio, ets_fascia_basso, quota_progetti_pct]
+        primary_key: [sezione]
+        not_null: [sezione, ets_tot]
+        min_rows: 5
 
 validation:
   fail_on_error: true

@@ -111,6 +111,13 @@ def download_part(year: int, parte: int, tot_parti: int) -> str:
             raise RuntimeError(f"parte {parte} non è testo UTF-8")
 
 
+def _csv_line(row: list[str]) -> str:
+    """Serializza una riga CSV quotando i campi che contengono ';', '"' o newline."""
+    buf = io.StringIO()
+    csv.writer(buf, delimiter=";", lineterminator="").writerow(row)
+    return buf.getvalue()
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Download 5x1000 dataset")
     parser.add_argument("--year", type=int, required=True, help="Anno (es. 2024)")
@@ -128,6 +135,8 @@ def main() -> None:
     print(f"Download 5x1000 anno {year} — {tot_parti} parti", file=sys.stderr)
 
     header: str | None = None
+    ncols: int | None = None
+    righe_ricomposte = 0
     rows: list[str] = []
     falliti: list[int] = []
 
@@ -148,7 +157,8 @@ def main() -> None:
         if header is None:
             for i, row in enumerate(lines):
                 if row and row[0].strip().startswith("Prog"):
-                    header = ";".join(row)
+                    header = _csv_line(row)
+                    ncols = len(row)
                     lines = lines[i + 1 :]
                     break
             else:
@@ -174,7 +184,17 @@ def main() -> None:
                 continue
             if len(row) < 2 or not row[1].strip():
                 continue
-            rows.append(";".join(row))
+            # La fonte ha rare denominazioni con ';' non quotato (colonna 2):
+            # ricompone le colonne in eccesso nella denominazione invece di
+            # lasciare che il reader scarti la riga.
+            if ncols and len(row) > ncols:
+                while len(row) > ncols and len(row) > 3:
+                    row[2] = f"{row[2]};{row[3]}"
+                    del row[3]
+                righe_ricomposte += 1
+            if ncols and len(row) != ncols:
+                continue
+            rows.append(_csv_line(row))
 
     if falliti:
         print(f"\n❌ ERRORE: {len(falliti)} parti non scaricate: {falliti}", file=sys.stderr)
@@ -192,6 +212,11 @@ def main() -> None:
         f.write("\n".join(rows) + "\n")
 
     print(f"\n✅ Scritti {len(rows):,} records in {args.output}", file=sys.stderr)
+    if righe_ricomposte:
+        print(
+            f"   ({righe_ricomposte} righe con ';' nella denominazione ricomposte)",
+            file=sys.stderr,
+        )
     print(f"   (tutte le {tot_parti} parti scaricate)", file=sys.stderr)
 
 

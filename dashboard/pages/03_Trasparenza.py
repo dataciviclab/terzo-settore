@@ -70,8 +70,11 @@ if not proc.empty:
 st.markdown("---")
 
 # -- Stazioni appaltanti (ANAC)
-st.subheader("🏢 Top stazioni appaltanti — Appalti Pubblici")
-st.caption("Quali PA lavorano di piu' con gli ETS?")
+st.subheader("🏢 Top stazioni appaltanti — Procedure ANAC con ETS vincitori")
+st.caption(
+    "Valore delle procedure con almeno un ETS vincitore (perimetro 2017-2026; "
+    "upper bound del valore di procedura, non importo vinto dall'ETS)."
+)
 
 sa = top_stazioni_appaltanti(20)
 if sa.empty:
@@ -82,7 +85,7 @@ else:
         .mark_bar(color="#f97316")
         .encode(
             y=alt.Y("stazione_appaltante:N", title=None, sort="-x"),
-            x=alt.X("importo_totale:Q", title="Importo totale (€)", axis=alt.Axis(format="~s")),
+            x=alt.X("importo_totale:Q", title="Valore procedure (€)", axis=alt.Axis(format="~s")),
             tooltip=["stazione_appaltante", "n_ets", "n_appalti", "importo_totale"],
         )
         .properties(height=400)
@@ -92,6 +95,6 @@ else:
     st.dataframe(sa, column_config={
         "stazione_appaltante": "Stazione appaltante",
         "n_ets": st.column_config.NumberColumn("ETS coinvolti", format="%d"),
-        "n_appalti": st.column_config.NumberColumn("Appalti", format="%d"),
-        "importo_totale": st.column_config.NumberColumn("Importo totale", format="€%.0f"),
+        "n_appalti": st.column_config.NumberColumn("Procedure", format="%d"),
+        "importo_totale": st.column_config.NumberColumn("Valore procedure (€)", format="€%.0f"),
     }, hide_index=True, width="stretch")

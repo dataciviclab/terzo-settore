@@ -36,8 +36,8 @@ toolkit run --config datasets/open-cooperazione/dataset.yml
 Output:
 
 - `out/data/clean/open_cooperazione/2026/open_cooperazione_2026_clean.parquet` — panel multi-anno
-- `out/data/mart/open_cooperazione/2026/open_cooperazione_2026_mart.parquet` — stesso panel
-- `out/data/mart/open_cooperazione/2026/open_cooperazione_profilo_2026_mart.parquet` — profilo per ente (ultimi dati)
+- `out/data/mart/open_cooperazione/2026/open_cooperazione.parquet` — stesso panel, colonne esplicite
+- `out/data/mart/open_cooperazione/2026/open_cooperazione_profilo.parquet` — profilo per ente (ultimi dati)
 
 ## Preprocessing (perché serve)
 

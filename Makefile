@@ -61,7 +61,7 @@ all: run bandi
 
 .PHONY: test
 test: check
-	pytest tests/ -q
+	pytest tests/ dashboard/tests -q
 
 # --- Registry ----------------------------------------------------------------
 

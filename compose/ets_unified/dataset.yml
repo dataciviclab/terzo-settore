@@ -71,26 +71,83 @@ mart:
       sql: "sql/mart_ets.sql"
     - name: "ets_comuni"
       sql: "sql/mart_comuni.sql"
+    - name: "ets_unified_capacita"
+      sql: "sql/mart_capacita.sql"
+    - name: "ets_unified_territorio"
+      sql: "sql/mart_territorio.sql"
   required_tables:
     - ets_unified
     - ets_comuni
+    - ets_unified_capacita
+    - ets_unified_territorio
   validate:
     table_rules:
       ets_unified:
+        primary_key: [codice_fiscale]
+        not_null: [codice_fiscale]
         required_columns:
           [
             codice_fiscale,
             denominazione,
             sezione,
             comune,
+            codice_istat,
             provincia,
+            regione,
+            data_iscrizione,
+            ha_5x1000,
+            importo_5x1000_2025,
+            importo_5x1000_totale,
+            anni_5x1000,
+            ha_finanziamenti_ue,
+            progetti_ue,
+            importo_ue,
+            ha_aiuti_stato,
+            progetti_aiuti_stato,
+            importo_aiuti_stato,
+            ha_progetti_pnrr,
+            progetti_pnrr,
+            importo_pnrr,
+            ha_appalti_pubblici,
+            numero_appalti,
+            importo_appalti,
+            subappalti,
+            patrimonio_immobili,
+            canone_totale,
+            ha_partecipato_gare,
+            gare_partecipate,
+            ha_progetti_coesione,
+            n_progetti_coesione,
+            n_temi_coesione,
+            max_progetto_coesione,
+            temi_coesione,
+            fascia_coesione,
             capacita_progettuale,
           ]
         min_rows: 100000
       ets_comuni:
-        required_columns: [comune, provincia, ets_tot, capacita_alta]
+        required_columns:
+          [comune, provincia, ets_tot, ets_matchabili, capacita_alta, odv, aps,
+           imprese_sociali, con_grant_ue, con_pnrr, con_coesione, con_appalti,
+           importo_appalti_totale, ets_sconosciuti]
         primary_key: [comune, provincia]
+        not_null: [comune, ets_tot]
         min_rows: 1000
+      ets_unified_capacita:
+        required_columns:
+          [capacita_progettuale, ets_tot, quota_pct, con_5x1000, con_grant_ue,
+           con_aiuti_stato, con_pnrr, con_appalti, con_coesione]
+        primary_key: [capacita_progettuale]
+        not_null: [capacita_progettuale, ets_tot]
+        min_rows: 3
+      ets_unified_territorio:
+        required_columns:
+          [livello, regione, provincia, provincia_nome, ets_tot, ets_matchabili,
+           capacita_alta, ets_sconosciuti, con_5x1000, con_grant_ue,
+           con_aiuti_stato, con_pnrr, con_appalti, con_coesione, quota_pct]
+        primary_key: [livello, regione, provincia]
+        not_null: [livello, regione, ets_tot]
+        min_rows: 100
 
 validation:
   fail_on_error: true

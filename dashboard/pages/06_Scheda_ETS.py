@@ -69,9 +69,16 @@ try:
     anac = scheda_ente_anac(cf)
     if anac["aggiudicazioni"] is not None and not anac["aggiudicazioni"].empty:
         st.markdown("---")
-        st.subheader("Appalti pubblici (ANAC)")
+        st.subheader("Procedure ANAC con almeno un ETS vincitore")
+        st.caption(
+            "Valore della procedura (upper bound, perimetro 2017-2026), "
+            "non l'importo vinto dall'ETS."
+        )
         st.dataframe(anac["aggiudicazioni"][['n_appalti', 'importo_totale', 'ha_appalti_riservati', 'ha_appalti_pnrr', 'appalti_multiparti']],
-                     column_config={"importo_totale": st.column_config.NumberColumn("Importo", format="€%.0f")},
+                     column_config={
+                         "n_appalti": st.column_config.NumberColumn("Procedure", format="%d"),
+                         "importo_totale": st.column_config.NumberColumn("Valore procedure (€)", format="€%.0f"),
+                     },
                      hide_index=True, width="stretch")
 except Exception:
     pass

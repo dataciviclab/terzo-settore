@@ -1,5 +1,6 @@
--- mart_per_provincia.sql — 5x1000 per provincia x anno
--- Grain: sigla_provincia x anno
+-- mart_per_provincia.sql — 5x1000 per comune x anno
+-- Nonostante il nome storico, il GROUP BY include comune:
+-- Grain reale: (anno, regione, sigla_provincia, comune)
 -- Output: enti, importo, split per categoria
 
 SELECT

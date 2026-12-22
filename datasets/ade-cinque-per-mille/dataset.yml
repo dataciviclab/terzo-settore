@@ -6,17 +6,28 @@ dataset:
   source_id: "ade"
   tags: [terzo-settore, ade, cinque, per, mille]
   category: terzo-settore
+  description: "Destinatari del 5x1000 dell'Agenzia delle Entrate: enti beneficiari, flag categoria e importi erogabili per anno (2022-2025)."
   years: [2022, 2023, 2024, 2025]
 
 raw:
   output_policy: overwrite
   sources:
     - type: script
+      purpose: split_parts_join
+      reason: "Scarica 6-7 CSV annuali dal portale ADE (pattern URL diversi per anno) e li concatena in un unico raw_input.csv"
       args:
         command: "python scripts/download_5x1000.py --year {year} --output raw_input.csv"
         output: "raw_input.csv"
         filename: "raw_input.csv"
       primary: true
+
+support:
+  # Fallback regione per righe con regione vuota (es. province Marche nel 2024):
+  # provincia (sigla) -> regione da comuni_master.
+  - name: comuni_master
+    type: external
+    uri: "https://storage.googleapis.com/dataciviclab-clean/comuni_master/{year}/comuni_master_{year}_clean.parquet"
+    years: [2026]
 
 clean:
   read:
@@ -25,7 +36,6 @@ clean:
     decimal: ","
     header: true
     skip: 0
-    ignore_errors: true
   read_mode: strict
   sql: "sql/clean.sql"
   required_columns:
@@ -36,6 +46,7 @@ clean:
     - importo_totale_erogabile
   validate:
     min_rows: 10000
+    primary_key: [anno, progressivo]
     not_null:
       - progressivo
       - codice_fiscale
@@ -63,16 +74,25 @@ mart:
   validate:
     table_rules:
       ade_cinque_per_mille:
-        min_rows: 1
+        required_columns: [anno, regione, num_enti, importo_totale_erogabile]
+        primary_key: [anno, regione]
+        min_rows: 20
       five_per_mille_trend:
         min_rows: 1
-        required_columns: [anno, enti_totali, importo_totale]
+        required_columns: [anno, enti_totali, enti_ets, enti_asd, importo_totale, importo_medio, importo_mediano]
+        primary_key: [anno]
       five_per_mille_per_provincia:
         min_rows: 100
-        required_columns: [anno, sigla_provincia, enti, importo_totale]
+        required_columns: [anno, regione, sigla_provincia, comune, enti, importo_totale]
+        primary_key: [anno, regione, sigla_provincia, comune]
       five_per_mille_top_enti:
         min_rows: 50
-        required_columns: [anno, codice_fiscale, importo, ranking]
+        required_columns: [anno, codice_fiscale, denominazione, importo, ranking]
+        primary_key: [anno, codice_fiscale]
       five_per_mille_per_categoria:
         min_rows: 7
         required_columns: [anno, categoria, enti, importo]
+        primary_key: [anno, categoria]
+
+validation:
+  fail_on_error: true

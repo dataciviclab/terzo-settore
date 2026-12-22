@@ -4,6 +4,7 @@ __pycache__/
 
 # Output toolkit — non versionare (raw/clean/mart/_runs rigenerabili)
 out/
+datasets/*/raw_input.csv
 
 # Output operativi interni — non versionati
 _local/

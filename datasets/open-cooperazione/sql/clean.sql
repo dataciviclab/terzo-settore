@@ -12,10 +12,10 @@
 -- Caveat: dati autodichiarati, campione OSC (~150-160 orgs/anno), non tutto
 --   il terzo settore. CF nullable per org senza scheda scrapata.
 --
--- Qualità: flag is_bilancio_outlier per entrate > 1 mld € (fuori scala per
---   questo settore; es. S. Egidio 2025 = 3.4 mld su serie 20-32 mln → errore
---   di inserimento alla fonte, non del parser). Il dato raw resta nel clean;
---   i totali analitici devono filtrare il flag.
+-- Qualità: flag is_bilancio_outlier per entrate > 1 mld € (guardia fuori scala
+--   per questo settore; storicamente il caso S. Egidio 2025 era 3.4 mld, poi
+--   corretto dalla fonte). Il dato raw resta nel clean; i totali analitici
+--   devono filtrare il flag.
 
 SELECT
     normalize_string(codice_fiscale) AS codice_fiscale,

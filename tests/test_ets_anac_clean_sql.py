@@ -22,8 +22,8 @@ def _render_sql() -> str:
     replacements = {
         "read_parquet('{support.runts.clean}')": "runts",
         "read_parquet({support.anac_bandi_gara.clean}, union_by_name=true)": "bandi_gara",
-        "'{support.anac_aggiudicatari.path}'": "aggiudicatari",
-        "'{support.anac_aggiudicazioni.path}'": "aggiudicazioni",
+        "read_parquet('{support.anac_aggiudicatari.path}')": "aggiudicatari",
+        "read_parquet('{support.anac_aggiudicazioni.mart.mart_dettaglio}')": "aggiudicazioni",
         "'{support.anac_partecipanti.path}'": "partecipanti",
         "'{support.anac_subappalti.path}'": "subappalti",
     }
@@ -37,9 +37,10 @@ def con() -> duckdb.DuckDBPyConnection:
     con = duckdb.connect(":memory:")
     con.execute("CREATE TABLE runts(codice_fiscale VARCHAR)")
     con.execute(
-        "CREATE TABLE bandi_gara(cig VARCHAR, oggetto_lotto VARCHAR, oggetto_gara VARCHAR, "
-        "denominazione_amministrazione_appaltante VARCHAR, TIPO_APPALTO_RISERVATO VARCHAR, "
-        "flag_pnrr BOOLEAN, descrizione_cpv VARCHAR, settore VARCHAR)"
+        "CREATE TABLE bandi_gara(cig VARCHAR, numero_gara VARCHAR, n_lotti_componenti INTEGER, "
+        "importo_complessivo_gara DOUBLE, importo_lotto DOUBLE, flag_importo_sospetto BOOLEAN, "
+        "oggetto_lotto VARCHAR, denominazione_amministrazione_appaltante VARCHAR, "
+        "TIPO_APPALTO_RISERVATO VARCHAR, flag_pnrr BOOLEAN, descrizione_cpv VARCHAR, settore VARCHAR)"
     )
     con.execute(
         "CREATE TABLE aggiudicatari(cig VARCHAR, id_aggiudicazione BIGINT, codice_fiscale VARCHAR, "
@@ -52,10 +53,10 @@ def con() -> duckdb.DuckDBPyConnection:
     con.execute("CREATE TABLE partecipanti(cig VARCHAR, codice_fiscale VARCHAR, tipo_soggetto VARCHAR)")
     con.execute("CREATE TABLE subappalti(cf_subappaltante VARCHAR, data_autorizzazione DATE)")
 
-    con.execute("INSERT INTO runts VALUES ('CF_ETS')")
+    con.execute("INSERT INTO runts VALUES ('11111111111')")
     con.execute(
         "INSERT INTO aggiudicatari VALUES "
-        "('CIG_MIO', -1, 'CF_ETS', 'Aggiudicatario', 'ETS di prova', 'IMPRESA')"
+        "('CIG_MIO', -1, '11111111111', 'Aggiudicatario', 'ETS di prova', 'IMPRESA')"
     )
     con.execute(
         "INSERT INTO aggiudicazioni VALUES "
@@ -67,8 +68,11 @@ def con() -> duckdb.DuckDBPyConnection:
 
 
 def test_importo_non_attribuito_a_cig_diverso(con: duckdb.DuckDBPyConnection) -> None:
+    # Con il grano per procedura l'importo aggregato viene dal bando (`importo`),
+    # che qui manca: la verifica della chiave si fa sulla colonna di audit, che
+    # conserva l'importo dell'evento.
     rows = con.execute(
-        f"SELECT importo FROM ({_render_sql()}) WHERE fonte = 'anac_aggiudicazione'"
+        f"SELECT importo_aggiudicazione FROM ({_render_sql()}) WHERE fonte = 'anac_aggiudicazione'"
     ).fetchall()
 
     assert rows == [(10.0,)], (
