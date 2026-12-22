@@ -43,7 +43,7 @@ if not riepilogo.empty:
     col1.metric("📋 ETS totali", f"{int(r['ets_totali']):,}")
     col2.metric("🎯 Capacità alta/media-alta", f"{int(r['capacita_media_alta']):,}")
     col3.metric("💰 Con 5×1000", f"{int(r['con_5xmille']):,}")
-    col4.metric("🏛️ Con coesione", f"{int(r.get('con_anac', 0)):,}")
+    col4.metric("🏛️ Con coesione", f"{int(r.get('con_coesione', 0)):,}")
 
     col5, col6, col7, col8 = st.columns(4)
     col5.metric("ODV", fmt_num(int(r['odv'])))

@@ -418,6 +418,7 @@ def territorio_riepilogo(prov=None, reg=None):
         "con_rna": int(df["ha_aiuti_stato"].sum()),
         "con_pnrr": int(df["ha_progetti_pnrr"].sum()),
         "con_anac": int(df["ha_appalti_pubblici"].sum()),
+        "con_coesione": int(df["ha_progetti_coesione"].sum()),
         "media_5xmille": float(df.loc[df["importo_5x1000_2025"] > 0, "importo_5x1000_2025"].mean() or 0),
         "capacita_alta": int((df["capacita_progettuale"] == "alta").sum()),
         "capacita_media_alta": int(df["capacita_progettuale"].isin(["alta", "medio-alta"]).sum()),
@@ -459,8 +460,13 @@ def confronto_territorio(prov):
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def istat_2023_kpi():
-    df = query("SELECT SUM(CASE WHEN categoria_tipo = 'forma_giuridica' THEN istituzioni END) as istituzioni_totali, SUM(CASE WHEN categoria_tipo = 'forma_giuridica' THEN dipendenti END) as dipendenti_totali FROM clean_input WHERE livello = 'regione' AND regione = 'ITALIA'", years=[2023], slug="istat_non_profit_2023")
-    return df
+    df = load_mart("nonprofit_by_regione", year=2023, slug="istat_non_profit_2023")
+    return pd.DataFrame([
+        {
+            "istituzioni_totali": int(df["istituzioni_totali"].sum()),
+            "dipendenti_totali": int(df["dipendenti_totali"].sum()),
+        }
+    ])
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def istat_2023_regioni():
