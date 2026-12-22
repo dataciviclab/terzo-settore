@@ -11,7 +11,12 @@
 
 ## Clean
 
-- 521 righe (snapshot 2023), tutte con `istituzioni > 0` e senza NULL su
+- Raw CSV: 521 righe; comprende anche la riga aggregata `ITALIA` e
+  l'aggregato `Trentino-Alto Adige / Südtirol` (che duplica `Bolzano/Bozen` +
+  `Trento`). Il clean le esclude, perché altrimenti il totale regionale
+  risulterebbe 380.103 invece di 368.367 (doppio conteggio di 11.736).
+- Clean: **485 righe** (107 province + 84 regione/forma_giuridica +
+  294 regione/settore), tutte con `istituzioni > 0` e senza NULL su
   `anno, regione, livello, categoria_tipo, categoria, istituzioni`.
 - Grano: `(livello, regione, categoria_tipo, categoria)` (chiave unica
   dichiarata in `clean.validate.primary_key`).
@@ -19,10 +24,11 @@
   - `livello = 'provincia'`, `categoria_tipo = 'totale'` (107 province):
     `regione` contiene il **nome della provincia** e `codice_provincia` il
     codice ISTAT; è un quirk del raw, non un errore di join.
-  - `livello = 'regione'`, `categoria_tipo = 'forma_giuridica'` (92 righe).
-  - `livello = 'regione'`, `categoria_tipo = 'settore'` (322 righe).
-- Nel 2023 non c'è una riga nazionale `ITALIA`: i mart regionali comunque la
-  escludono per difesa.
+  - `livello = 'regione'`, `categoria_tipo = 'forma_giuridica'` (21 territori:
+    19 regioni + `Bolzano / Bozen` + `Trento`).
+  - `livello = 'regione'`, `categoria_tipo = 'settore'` (294 righe = 21 × 14).
+- `categoria_tipo` e `categoria` non devono essere sommati tra loro; i mart
+  usano solo `forma_giuridica` per i totali regionali.
 - `codice_provincia` è NULL sulle righe regionali (atteso).
 
 ## Mart
@@ -40,15 +46,15 @@
 - `validation.fail_on_error: true`: eventuali regressioni di schema o chiave
   bloccano la pipeline.
 
-## Caveat di quadratura (fonte)
+## Quadratura dopo il fix
 
-Nello snapshot 2023 le tre tabelle non quadrano tra loro:
-- `nonprofit_by_regione` (forma giuridica) e `nonprofit_by_settore` sommano
-  entrambe **380.103** istituzioni;
-- `nonprofit_by_provincia` somma **368.367** istituzioni (−11.736, −3,1%);
-- dipendenti: 975.255 (regione/forma) vs 949.200 (province) vs 969.640
-  (settore).
-
-La causa non è ancora verificata (tavola 22 originale vs parser): prima di
-usare `nonprofit_by_provincia` in una scheda o in un totale nazionale va
-controllata la tavola 22 alla fonte. Non sommare province e regioni insieme.
+- Istituzioni: `nonprofit_by_regione` (forma giuridica),
+  `nonprofit_by_settore` e `nonprofit_by_provincia` sommano tutte **368.367**
+  (era 380.103 nelle regioni per il doppio conteggio Trentino).
+- Dipendenti: regione/forma e province = **949.200**; settore = **943.961**
+  (−5.239). La differenza tra la tavola forme giuridiche e la tavola settori
+  resta nella fonte ISTAT (le istituzioni quadrano, i dipendenti no): non
+  usare i dipendenti per un totale misto tra i due mart.
+- Il mart `nonprofit_by_regione` ha 21 righe: include `Bolzano / Bozen` e
+  `Trento` separati (come nel raw); per una mappa a 20 regioni vanno uniti a
+  `Trentino-Alto Adige` a valle o in un mart dedicato.

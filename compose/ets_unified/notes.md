@@ -44,6 +44,9 @@
   Non è un giudizio di merito né una previsione di successo.
 - `importo_aiuti_stato`/`importo_pnrr`/`importo_ue` ecc. sono somme dei fatti
   per CF della rispettiva fonte, con i caveat di fonte descritti nei compose.
+  Attenzione ad ANAC: `importo_appalti` di un CF include l’intero valore della
+  procedura (upper bound); sommarlo tra CF conta più volte le procedure con più
+  ETS vincitori (per totali usare il futuro mart a grano procedura).
 - Join geografico su **comune + provincia** con nome normalizzato
   (`strip_accents` + rimozione apici) e sigla provincia: evita omonimie
   (SAMONE TO/TN, LIVO TN/CO, CASTRO BG/LE) che duplicavano 42 CF. Nel run
@@ -56,7 +59,9 @@
   con `ets_unified` è esatta: 155.979 ETS, 71.794 matchabili, 3.707 alta,
   70.208 sconosciuta; 1.012 ETS con progetti di coesione.
 - Definizioni flag: `ha_5x1000` = importo 5x1000 **2025** > 0 (non “almeno un
-  anno”: `anni_5x1000` conta gli anni); `ha_finanziamenti_ue`/`ha_aiuti_stato`/
-  `ha_progetti_pnrr`/`ha_appalti_pubblici` = importo della fonte > 0; possono
-  differire dal conteggio righe per importi zero o NULL (es. 124 ETS hanno
-  `numero_appalti > 0` ma importo appalti 0/NULL).
+  anno”: `anni_5x1000` conta gli anni); `ha_appalti_pubblici` = almeno una
+  procedura nel perimetro (`numero_appalti > 0`), anche se `importo_appalti`
+  può essere 0/NULL per importo sospetto; `ha_finanziamenti_ue`/`ha_aiuti_stato`/
+  `ha_progetti_pnrr` = importo della fonte > 0 (possono differire dal conteggio
+  righe per importi zero: 7 ETS UE, 90 ETS RNA, 17.970 ETS con 5x1000 in anni
+  precedenti al 2025).

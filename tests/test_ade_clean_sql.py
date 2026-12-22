@@ -51,12 +51,19 @@ def _load_macros(con: duckdb.DuckDBPyConnection) -> None:
 
 @pytest.fixture()
 def rendered_sql() -> str:
-    return SQL_PATH.read_text(encoding="utf-8").replace("{year}", "2022")
+    sql = SQL_PATH.read_text(encoding="utf-8").replace("{year}", "2022")
+    return sql.replace("read_parquet('{support.comuni_master.path}')", "comuni_master")
 
 
 def test_dedup_e_regione_anomala(rendered_sql: str) -> None:
     con = duckdb.connect(":memory:")
     _load_macros(con)
+    con.execute(
+        "CREATE TABLE comuni_master(sigla_provincia VARCHAR, regione VARCHAR)"
+    )
+    con.execute(
+        "INSERT INTO comuni_master VALUES ('LI','Toscana'), ('RM','Lazio'), ('MI','Lombardia')"
+    )
     con.execute(
         """
         CREATE TABLE raw_input(
@@ -89,7 +96,7 @@ def test_dedup_e_regione_anomala(rendered_sql: str) -> None:
     rows = con.execute(
         f"SELECT progressivo, regione FROM ({rendered_sql}) ORDER BY progressivo"
     ).fetchall()
-    assert rows == [(1, "TOSCANA"), (3, None), (4, "LOMBARDIA")]
+    assert rows == [(1, "TOSCANA"), (3, "LAZIO"), (4, "LOMBARDIA")]
     cols = [d[0] for d in con.execute(f"SELECT * FROM ({rendered_sql}) LIMIT 0").description]
     assert cols == EXPECTED_COLUMNS
     con.close()

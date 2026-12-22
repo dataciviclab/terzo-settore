@@ -62,7 +62,20 @@ def fondi_per_fonte():
     ]:
         try:
             df = load_mart(table, year=2026, slug=slug)
-            rows.append({"fonte": label, "enti": len(df), "importo": float(df["importo_totale"].sum() or 0)})
+            if label == "ANAC":
+                # importo_totale è per ETS: sommarlo tra CF conta più volte le
+                # procedure con più vincitori ETS. Il valore va dedupato per procedura.
+                proc = query(
+                    "SELECT ROUND(SUM(importo), 0) AS importo FROM ("
+                    "SELECT procedura_id, MAX(importo) AS importo FROM clean_input "
+                    "WHERE fonte = 'anac_aggiudicazione' GROUP BY procedura_id)",
+                    years=[2026],
+                    slug="ets_anac",
+                )
+                importo = float(proc["importo"].iloc[0] or 0) if not proc.empty else 0.0
+            else:
+                importo = float(df["importo_totale"].sum() or 0)
+            rows.append({"fonte": label, "enti": len(df), "importo": importo})
         except Exception:
             pass
     try:
@@ -154,7 +167,43 @@ def rna_per_procedimento():
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def top_stazioni_appaltanti(top_n=20):
-    return query("SELECT stazione_appaltante, COUNT(DISTINCT codice_fiscale) as n_ets, COUNT(*) as n_appalti, ROUND(SUM(importo), 0) as importo_totale FROM clean_input WHERE fonte = 'anac_aggiudicazione' AND stazione_appaltante IS NOT NULL AND stazione_appaltante != '' GROUP BY stazione_appaltante ORDER BY importo_totale DESC", years=[2026], slug="ets_anac").head(top_n)
+    # Una procedura può avere più ETS vincitori: il valore si conta una volta
+    # per procedura, non una volta per riga CF-procedura.
+    sql = """
+    WITH procedure AS (
+        SELECT procedura_id,
+               MAX(stazione_appaltante) AS stazione_appaltante,
+               MAX(importo) AS importo
+        FROM clean_input
+        WHERE fonte = 'anac_aggiudicazione'
+          AND stazione_appaltante IS NOT NULL
+          AND stazione_appaltante != ''
+        GROUP BY procedura_id
+    ),
+    ets AS (
+        SELECT DISTINCT procedura_id, codice_fiscale
+        FROM clean_input
+        WHERE fonte = 'anac_aggiudicazione'
+    ),
+    station_ets AS (
+        SELECT p.stazione_appaltante, COUNT(DISTINCT e.codice_fiscale) AS n_ets
+        FROM procedure p
+        JOIN ets e USING (procedura_id)
+        GROUP BY 1
+    ),
+    station_agg AS (
+        SELECT stazione_appaltante,
+               COUNT(*) AS n_appalti,
+               ROUND(SUM(importo), 0) AS importo_totale
+        FROM procedure
+        GROUP BY 1
+    )
+    SELECT s.stazione_appaltante, e.n_ets, s.n_appalti, s.importo_totale
+    FROM station_agg s
+    JOIN station_ets e USING (stazione_appaltante)
+    ORDER BY s.importo_totale DESC
+    """
+    return query(sql, years=[2026], slug="ets_anac").head(top_n)
 
 
 # -- Programmi ----------------------------------------------------------

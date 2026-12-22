@@ -65,7 +65,11 @@ subappalti). I conteggi variano con gli snapshot ANAC/RUNTS.
 ## Caveat
 
 - Non usare `importo_totale` come “importi vinti dagli ETS”: è il valore delle
-  procedure con almeno un ETS vincitore (upper bound).
+  procedure con almeno un ETS vincitore (upper bound). **Non sommare
+  `importo_totale` tra più CF**: una procedura con più ETS vincitori è ripetuta
+  su ogni CF (9.298 procedure multi-ETS nel run 2026-12-22). La somma per CF è
+  200,1 mld €, quella delle procedure distinte è **75,4 mld €** (145.282
+  procedure): per totali e composizioni serve un mart a grano `procedura_id`.
 - Le aggiudicazioni pre-2017 sono fuori perimetro (escluse); il valore somma
   solo procedure 2017-2026 (3.886 righe hanno `importo` NULL per bando assente
   o importo sospetto).

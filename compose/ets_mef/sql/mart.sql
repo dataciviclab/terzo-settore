@@ -2,6 +2,6 @@
 SELECT
     codice_fiscale,
     COUNT(*) as n_immobili,
-    ROUND(SUM(importo), 0) as canone_totale
+    COALESCE(ROUND(SUM(importo), 0), 0) as canone_totale
 FROM clean_input
 GROUP BY codice_fiscale

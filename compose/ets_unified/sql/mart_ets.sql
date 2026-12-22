@@ -95,7 +95,7 @@ SELECT
     COALESCE(progetti_pnrr, 0) as progetti_pnrr,
     COALESCE(importo_pnrr, 0) as importo_pnrr,
 
-    CASE WHEN COALESCE(importo_appalti, 0) > 0 THEN TRUE ELSE FALSE END as ha_appalti_pubblici,
+    CASE WHEN COALESCE(numero_appalti, 0) > 0 THEN TRUE ELSE FALSE END as ha_appalti_pubblici,
     COALESCE(numero_appalti, 0) as numero_appalti,
     COALESCE(importo_appalti, 0) as importo_appalti,
     COALESCE(subappalti, 0) as subappalti,

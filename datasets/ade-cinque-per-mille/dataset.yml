@@ -21,6 +21,14 @@ raw:
         filename: "raw_input.csv"
       primary: true
 
+support:
+  # Fallback regione per righe con regione vuota (es. province Marche nel 2024):
+  # provincia (sigla) -> regione da comuni_master.
+  - name: comuni_master
+    type: external
+    uri: "https://storage.googleapis.com/dataciviclab-clean/comuni_master/{year}/comuni_master_{year}_clean.parquet"
+    years: [2026]
+
 clean:
   read:
     delim: ";"

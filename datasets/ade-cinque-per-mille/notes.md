@@ -27,13 +27,16 @@
   NULL (2022 9.603, 2023 13.751, 2024 17.816, 2025 19.340). La fonte lascia
   vuoto il campo: non è zero. I NULL restano nel clean e i `SUM`/`AVG` li
   ignorano (i conteggi righe li includono).
-- **Regione**: 323 righe del 2024 hanno `regione` NULL (53 con importo NULL):
-  sono tutte nelle province marche `AN, AP, FM, MC, PU` (campo regione vuoto
-  nella fonte). Non viene inferita la regione da provincia/comune. Le etichette
-  anomale viste in un vecchio snapshot (`CULTURA, MEMORIA, TERRITORIO`, `IN
-  SIGLA: ARCOBALENO MULTISERVICE S.C.`) erano righe con `;` nella
-  denominazione mal parsate: con il downloader corretto non compaiono più; il
-  `CASE` difensivo in `clean.sql` le mappa comunque a NULL.
+- **Regione**: 323 righe del 2024 avevano `regione` NULL nella fonte: sono
+  tutte nelle province marche `AN, AP, FM, MC, PU`. Ora `clean.sql` colma la
+  regione mancante (o etichetta anomala) tramite `comuni_master` usando la sigla
+  provincia; `MARCHE` viene ripristinata (mart 2024: 2.395 enti, 15,15 M€) e
+  non restano regioni NULL (0 su tutti gli anni). Le
+  etichette anomale viste in un vecchio snapshot (`CULTURA, MEMORIA,
+  TERRITORIO`, `IN SIGLA: ARCOBALENO MULTISERVICE S.C.`) erano righe con `;`
+  nella denominazione mal parsate: con il downloader corretto non compaiono
+  più; il `CASE` difensivo in `clean.sql` le mappa comunque a NULL (poi
+  risolte da provincia).
 - **Nomi regione non stabili tra anni**: il Trentino è diviso in
   `TRENTINO ALTO ADIGE (BOLZANO)` / `TRENTINO ALTO ADIGE (TRENTO)` nel
   2022-2024 e unito in `TRENTINO-ALTO ADIGE/SUEDTIROL` nel 2025. Una serie o

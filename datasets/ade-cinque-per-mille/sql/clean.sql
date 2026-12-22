@@ -3,19 +3,28 @@
 -- progressivo minore) e azzera le etichette regione non geografiche.
 -- Chiave clean: (anno, progressivo), univoca su tutti gli anni pubblicati.
 
-WITH base AS (
+WITH regioni_province AS (
+    SELECT DISTINCT upper(sigla_provincia) AS sigla, upper(regione) AS regione_master
+    FROM read_parquet('{support.comuni_master.path}')
+    WHERE sigla_provincia IS NOT NULL AND trim(sigla_provincia) != ''
+      AND regione IS NOT NULL AND trim(regione) != ''
+),
+base AS (
     SELECT
         {year}::INTEGER AS anno,
         cast_int("Prog") AS progressivo,
         normalize_string("Codice fiscale") AS codice_fiscale,
         normalize_string("Denominazione") AS denominazione,
-        CASE
-            WHEN normalize_string("Regione") IN (
-                'CULTURA, MEMORIA, TERRITORIO',
-                'IN SIGLA: ARCOBALENO MULTISERVICE S.C.'
-            ) THEN NULL
-            ELSE normalize_string("Regione")
-        END AS regione,
+        COALESCE(
+            CASE
+                WHEN normalize_string("Regione") IN (
+                    'CULTURA, MEMORIA, TERRITORIO',
+                    'IN SIGLA: ARCOBALENO MULTISERVICE S.C.'
+                ) THEN NULL
+                ELSE normalize_string("Regione")
+            END,
+            rp.regione_master
+        ) AS regione,
         normalize_string("PR") AS sigla_provincia,
         normalize_string("Comune") AS comune,
         decode_flag("ETS", 'X') AS flag_ets_onlus,
@@ -30,7 +39,9 @@ WITH base AS (
         normalize_italian_number("Importo proporzionale per le scelte generiche") AS importo_scelte_generiche,
         normalize_italian_number("Importo proporzionale per ripartizione importi inferiori a 100 euro") AS importo_ripartizione,
         normalize_italian_number("Importo totale erogabile") AS importo_totale_erogabile
-    FROM raw_input
+    FROM raw_input r
+    LEFT JOIN regioni_province rp
+        ON upper(normalize_string(r."PR")) = rp.sigla
 ),
 dedup AS (
     SELECT

@@ -8,7 +8,7 @@ anagrafe AS (
 ),
 mef AS (
     SELECT REPLACE(REPLACE(soggetto_ricevente_cf, '[', ''), ']', '') as codice_fiscale,
-           anno, COALESCE(canone_annuale, 0) as importo,
+           anno, canone_annuale as importo,
            tipologia_bene
     FROM '{support.mef_patrimonio_detenzioni.path}'
     WHERE soggetto_ricevente_cf IS NOT NULL AND soggetto_ricevente_cf != ''
