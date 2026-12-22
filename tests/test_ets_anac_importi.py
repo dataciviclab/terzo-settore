@@ -7,8 +7,8 @@ Tre casi reali, presi dal clean ANAC:
   non l'importo di aggiudicazione corrotto.
 - due CIG della **stessa** `numero_gara`: l'importo della gara va contato una
   volta, non due.
-- un CIG fuori dal vecchio perimetro (2012): con i support 2007-2026 il bando
-  si trova.
+- un CIG del 2026, prima fuori dal vecchio perimetro (2017-2025): con il
+  support 2017-2026 il bando si trova.
 
 Il test usa la chiave ufficiale ``(cig, id_aggiudicazione)`` (regressione del
 sentinel -1) e verifica che il flag degli importi non riscriva il valore della
@@ -31,7 +31,7 @@ def _render_sql() -> str:
         "read_parquet('{support.runts.clean}')": "runts",
         "read_parquet({support.anac_bandi_gara.clean}, union_by_name=true)": "bandi_gara",
         "read_parquet('{support.anac_aggiudicatari.path}')": "aggiudicatari",
-        "read_parquet('{support.anac_aggiudicazioni.path}')": "aggiudicazioni",
+        "read_parquet('{support.anac_aggiudicazioni.mart.mart_dettaglio}')": "aggiudicazioni",
         "'{support.anac_partecipanti.path}'": "partecipanti",
         "'{support.anac_subappalti.path}'": "subappalti",
     }
@@ -78,10 +78,10 @@ def con() -> duckdb.DuckDBPyConnection:
         "('CIG_B', 'GARA2', 2, 1000000.0, 500000.0, FALSE, 'Lavori B', 'Comune Y', "
         "'', FALSE, 'CPV', 'Lavori')"
     )
-    # bando fuori dal vecchio perimetro (2012)
+    # bando 2026, prima fuori dal vecchio perimetro (2017-2025)
     con.execute(
         "INSERT INTO bandi_gara VALUES "
-        "('CIG_2012', 'GARA3', 1, 1106400.0, 1106400.0, FALSE, 'Lavori 2012', 'Comune Z', "
+        "('CIG_2026', 'GARA3', 1, 1106400.0, 1106400.0, FALSE, 'Lavori 2026', 'Comune Z', "
         "'', FALSE, 'CPV', 'Lavori')"
     )
 
@@ -91,14 +91,14 @@ def con() -> duckdb.DuckDBPyConnection:
         "('CIG_A', 2, '11111111111', 'Aggiudicatario', 'ETS', 'IMPRESA'), "
         "('CIG_B', 3, '11111111111', 'Aggiudicatario', 'ETS', 'IMPRESA'), "
         "('CIG_A', 2, '22222222222', 'Aggiudicatario', 'Altro', 'IMPRESA'), "
-        "('CIG_2012', 4, '11111111111', 'Aggiudicatario', 'ETS', 'IMPRESA')"
+        "('CIG_2026', 4, '11111111111', 'Aggiudicatario', 'ETS', 'IMPRESA')"
     )
     con.execute(
         "INSERT INTO aggiudicazioni VALUES "
         "('9917529BD3', 1, 23021700000.0, DATE '2023-05-10'), "
         "('CIG_A', 2, 500000.0, DATE '2024-03-01'), "
         "('CIG_B', 3, 500000.0, DATE '2024-03-01'), "
-        "('CIG_2012', 4, 1106403.0, DATE '2012-04-01')"
+        "('CIG_2026', 4, 1106403.0, DATE '2026-04-01')"
     )
     yield con
     con.close()
@@ -131,7 +131,7 @@ def test_gara_multi_cig_contata_una_volta(con: duckdb.DuckDBPyConnection) -> Non
     assert gara2[0][5] is True, "procedura multi-lotto/multi-CIG: importo = upper bound"
 
 
-def test_cig_fuori_dal_vecchio_perimetro(con: duckdb.DuckDBPyConnection) -> None:
+def test_cig_2026_nel_perimetro(con: duckdb.DuckDBPyConnection) -> None:
     righe = _righe(con)
     gara3 = next(r for r in righe if r[0] == "GARA3")
 

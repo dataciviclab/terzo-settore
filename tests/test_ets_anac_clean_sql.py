@@ -23,7 +23,7 @@ def _render_sql() -> str:
         "read_parquet('{support.runts.clean}')": "runts",
         "read_parquet({support.anac_bandi_gara.clean}, union_by_name=true)": "bandi_gara",
         "read_parquet('{support.anac_aggiudicatari.path}')": "aggiudicatari",
-        "read_parquet('{support.anac_aggiudicazioni.path}')": "aggiudicazioni",
+        "read_parquet('{support.anac_aggiudicazioni.mart.mart_dettaglio}')": "aggiudicazioni",
         "'{support.anac_partecipanti.path}'": "partecipanti",
         "'{support.anac_subappalti.path}'": "subappalti",
     }

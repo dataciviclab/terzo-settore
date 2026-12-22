@@ -27,18 +27,23 @@ support:
   - name: anac_bandi_gara
     type: external
     uri: "https://storage.googleapis.com/dataciviclab-clean/appalti_pubblici/anac_bandi_gara/{year}/anac_bandi_gara_{year}_clean.parquet"
-    # 2007-2026: un solo campo per tutta la serie (importo_complessivo_gara).
-    # Prima ci si fermava al 2025 e il 2026 (file da 148 MB) era fuori perimetro:
-    # 391 CIG su 13.071 (3%) restavano senza bando. Le partizioni 2007-2016
-    # esistono e hanno lo stesso schema (61 colonne).
-    years: [2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+    # 2017-2026: dieci anni recenti. Il 2026 copre il buco del vecchio
+    # perimetro (2017-2025); le aggiudicazioni ETS precedenti al 2017 restano
+    # nel clean (snapshot cumulativo) ma senza attributi bando ne' importo di
+    # procedura (LEFT JOIN).
+    years: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
   - name: anac_aggiudicatari
     type: external
     uri: "https://storage.googleapis.com/dataciviclab-clean/appalti_pubblici/anac_aggiudicatari/{year}/anac_aggiudicatari_{year}_clean.parquet"
     years: [2026]
   - name: anac_aggiudicazioni
     type: external
-    uri: "https://storage.googleapis.com/dataciviclab-clean/appalti_pubblici/anac_aggiudicazioni/{year}/anac_aggiudicazioni_{year}_clean.parquet"
+    # Mart di riuso di appalti-pubblici: stesso grano per (cig, id_aggiudicazione)
+    # della clean, ma 15 colonne e contratto stabile per i consumer cross-repo.
+    repo: appalti-pubblici
+    slug: anac_aggiudicazioni
+    layer: mart
+    table: mart_dettaglio
     years: [2026]
   - name: anac_partecipanti
     type: external
