@@ -84,6 +84,12 @@ def con() -> duckdb.DuckDBPyConnection:
         "('CIG_2026', 'GARA3', 1, 1106400.0, 1106400.0, FALSE, 'Lavori 2026', 'Comune Z', "
         "'', FALSE, 'CPV', 'Lavori')"
     )
+    # bando 2016: fuori dal perimetro 2017-2026, deve essere escluso
+    con.execute(
+        "INSERT INTO bandi_gara VALUES "
+        "('CIG_2016', 'GARA4', 1, 2200000.0, 2200000.0, FALSE, 'Lavori 2016', 'Comune W', "
+        "'', FALSE, 'CPV', 'Lavori')"
+    )
 
     con.execute(
         "INSERT INTO aggiudicatari VALUES "
@@ -91,14 +97,16 @@ def con() -> duckdb.DuckDBPyConnection:
         "('CIG_A', 2, '11111111111', 'Aggiudicatario', 'ETS', 'IMPRESA'), "
         "('CIG_B', 3, '11111111111', 'Aggiudicatario', 'ETS', 'IMPRESA'), "
         "('CIG_A', 2, '22222222222', 'Aggiudicatario', 'Altro', 'IMPRESA'), "
-        "('CIG_2026', 4, '11111111111', 'Aggiudicatario', 'ETS', 'IMPRESA')"
+        "('CIG_2026', 4, '11111111111', 'Aggiudicatario', 'ETS', 'IMPRESA'), "
+        "('CIG_2016', 5, '11111111111', 'Aggiudicatario', 'ETS', 'IMPRESA')"
     )
     con.execute(
         "INSERT INTO aggiudicazioni VALUES "
         "('9917529BD3', 1, 23021700000.0, DATE '2023-05-10'), "
         "('CIG_A', 2, 500000.0, DATE '2024-03-01'), "
         "('CIG_B', 3, 500000.0, DATE '2024-03-01'), "
-        "('CIG_2026', 4, 1106403.0, DATE '2026-04-01')"
+        "('CIG_2026', 4, 1106403.0, DATE '2026-04-01'), "
+        "('CIG_2016', 5, 2200000.0, DATE '2016-04-01')"
     )
     yield con
     con.close()
@@ -136,6 +144,10 @@ def test_cig_2026_nel_perimetro(con: duckdb.DuckDBPyConnection) -> None:
     gara3 = next(r for r in righe if r[0] == "GARA3")
 
     assert gara3[1] == pytest.approx(1_106_400.0)
+
+
+def test_evento_pre_2017_escluso(con: duckdb.DuckDBPyConnection) -> None:
+    assert all(r[0] != "GARA4" for r in _righe(con))
 
 
 def test_divisore_conta_tutti_i_vincitori(con: duckdb.DuckDBPyConnection) -> None:

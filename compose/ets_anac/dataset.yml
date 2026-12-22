@@ -6,7 +6,7 @@ dataset:
   source_id: "dataciviclab_composite"
   tags: [terzo-settore, anac, appalti, compose]
   category: terzo-settore
-  description: "Compose RUNTS + ANAC: aggiudicazioni, partecipazioni e subappalti."
+  description: "Compose RUNTS + ANAC (perimetro aggiudicazioni 2017-2026): aggiudicazioni per procedura, partecipazioni e subappalti."
   years: [2026]
   time_coverage:
     mode: snapshot
@@ -28,9 +28,8 @@ support:
     type: external
     uri: "https://storage.googleapis.com/dataciviclab-clean/appalti_pubblici/anac_bandi_gara/{year}/anac_bandi_gara_{year}_clean.parquet"
     # 2017-2026: dieci anni recenti. Il 2026 copre il buco del vecchio
-    # perimetro (2017-2025); le aggiudicazioni ETS precedenti al 2017 restano
-    # nel clean (snapshot cumulativo) ma senza attributi bando ne' importo di
-    # procedura (LEFT JOIN).
+    # perimetro (2017-2025); le aggiudicazioni ETS precedenti al 2017 sono
+    # escluse dal clean (stesso perimetro del valore di procedura).
     years: [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
   - name: anac_aggiudicatari
     type: external

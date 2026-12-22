@@ -10,6 +10,8 @@
   `__EVENTTARGET`); `purpose: web_flow`.
 - Il file XLSX locale (`datasets/runts/runts_iscritti.xlsx`) è una cache
   gitignorata; lo snapshot è aggiornato a ogni run.
+- Support `comuni_master` (esterno GCS 2026) per il fallback provincia sui
+  comuni senza provincia nel XLSX.
 
 ## Clean
 
@@ -21,11 +23,14 @@
   - `denominazione`: rimozione apici iniziali/finali, normalizzazione apici
     tipografici;
   - `sezione = '-'` (reti associative senza sezione standard) → NULL;
-  - `provincia` NULL per comuni della città metropolitana di Napoli non mappati
-    nel XLSX → mappatura hardcoded a `NA` (lista in `sql/clean.sql`);
+  - `provincia` NULL (comuni senza provincia nel XLSX, es. città metropolitana
+    di Napoli) → lookup su `comuni_master` per nome normalizzato (accenti e
+    apici rimossi), solo se il nome mappa a una provincia univoca; nel run
+    2026-12-22 tutte le 326 righe senza provincia sono state risolte (0 NULL);
   - `data_iscrizione` da `dd/mm/yyyy` a TIMESTAMP.
-- Valori mancanti legittimi documentati: in GCS snapshot 2026-12-02
-  c'erano 14 `sezione` NULL e 321 `provincia` NULL; lo snapshot varia a ogni
+- Valori mancanti legittimi documentati: in GCS snapshot 2026-12-02 c'erano
+  14 `sezione` NULL e 321 `provincia` NULL; dopo il fix del lookup nel run
+  2026-12-22 restano solo 14 `sezione` NULL. Lo snapshot varia a ogni
   aggiornamento della fonte, quindi non usare i conteggi come costanti.
 - Copertura registrata per data iscrizione: dal 2014-12-06 allo snapshot
   corrente (data massima variabile).

@@ -12,8 +12,8 @@
 -- `importo_aggiudicazione` resta come colonna di audit, mai sommata.
 -- CF normalizzato (maiuscolo, senza punteggiatura, lettere conservate): la
 -- stessa regola del join registry (`docs/join-registry.md`).
--- Perimetro bandi 2017-2026 (dataset.yml): le aggiudicazioni ETS precedenti
--- restano nel clean (snapshot cumulativo) ma senza attributi bando/importo.
+-- Perimetro 2017-2026 (dataset.yml + filtro anno in ets_eventi): le
+-- aggiudicazioni ETS precedenti al 2017 sono escluse dal clean/mart.
 
 WITH
 anagrafe AS (
@@ -99,7 +99,7 @@ ets_eventi AS (
      AND a.id_aggiudicazione = ag.id_aggiudicazione
     WHERE a.cf IN (SELECT cf FROM anagrafe)
       AND ag.importo_aggiudicazione > 0
-      AND EXTRACT(YEAR FROM ag.data_aggiudicazione_definitiva) BETWEEN 2000 AND 2026
+      AND EXTRACT(YEAR FROM ag.data_aggiudicazione_definitiva) BETWEEN 2017 AND 2026
     GROUP BY 1, 2, 3
 ),
 

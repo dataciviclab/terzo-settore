@@ -24,6 +24,14 @@ raw:
         filename: "runts_iscritti.xlsx"
       primary: true
 
+support:
+  # Fallback provincia per i comuni senza provincia nel XLSX (es. comuni
+  # della città metropolitana di Napoli): usiamo comuni_master come lookup.
+  - name: comuni_master
+    type: external
+    uri: "https://storage.googleapis.com/dataciviclab-clean/comuni_master/{year}/comuni_master_{year}_clean.parquet"
+    years: [2026]
+
 clean:
   sql: "sql/clean.sql"
   read:

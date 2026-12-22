@@ -18,10 +18,12 @@
 - **Unità e anno per `fonte`** (non sommare `importo` su fonti diverse):
   - `5x1000`: euro/anno (anno 2022-2025);
   - `anac_aggiudicazione`: euro della **procedura** con almeno un ETS
-    vincitore, upper bound (perimetro bandi 2017-2026; pre-2017 NULL);
-  - `anac_partecipazione`: **conteggio** `n_gare`, non euro; anno costante 2026;
-  - `anac_subappalto`: importo 0 (solo conteggio righe nei mart); anno
-    autorizzazione;
+    vincitore, upper bound (perimetro 2017-2026; aggiudicazioni pre-2017
+    escluse dal compose);
+  - `partecipazione`: **conteggio** `n_gare`, non euro; anno costante 2026
+    (fonte `ets_anac` clean `anac_partecipazione`);
+  - `subappalto`: importo 0 (solo conteggio righe nei mart); anno
+    autorizzazione (fonte `ets_anac` clean `anac_subappalto`);
   - `grant_ue`: euro/anno (FTS 2020-2025);
   - `aiuto_stato`: euro/anno (RNA 2017-2026);
   - `pnrr`: euro, anno costante 2026 (snapshot);
@@ -42,11 +44,19 @@
   Non è un giudizio di merito né una previsione di successo.
 - `importo_aiuti_stato`/`importo_pnrr`/`importo_ue` ecc. sono somme dei fatti
   per CF della rispettiva fonte, con i caveat di fonte descritti nei compose.
-- Join geografico su **comune + provincia** (`lower(comune)` + sigla
-  provincia): evita omonimie (SAMONE TO/TN, LIVO TN/CO, CASTRO BG/LE) che
-  duplicavano 42 CF. `codice_istat`/`regione` possono restare NULL per comuni
-  non presenti in `comuni_master` (2.938 righe nello snapshot di riferimento),
-  non per duplicati.
+- Join geografico su **comune + provincia** con nome normalizzato
+  (`strip_accents` + rimozione apici) e sigla provincia: evita omonimie
+  (SAMONE TO/TN, LIVO TN/CO, CASTRO BG/LE) che duplicavano 42 CF. Nel run
+  2026-12-22 restano 715 ETS (148 comuni) senza `codice_istat`/`regione`, per
+  nomi non identici a `comuni_master` (es. Reggio Calabria/Reggio di Calabria)
+  o provincia assente; `provincia` è valorizzata per tutti.
 - `ets_comuni` ha `ets_tot` = ETS del comune, `ets_matchabili` = classi
   alta/medio-alta/media, `ets_sconosciuti`; `importo_appalti_totale` somma gli
-  importi procedura degli ETS con appalti.
+  importi procedura degli ETS con appalti. Nel run 2026-12-22 la quadratura
+  con `ets_unified` è esatta: 155.979 ETS, 71.794 matchabili, 3.707 alta,
+  70.208 sconosciuta; 1.012 ETS con progetti di coesione.
+- Definizioni flag: `ha_5x1000` = importo 5x1000 **2025** > 0 (non “almeno un
+  anno”: `anni_5x1000` conta gli anni); `ha_finanziamenti_ue`/`ha_aiuti_stato`/
+  `ha_progetti_pnrr`/`ha_appalti_pubblici` = importo della fonte > 0; possono
+  differire dal conteggio righe per importi zero o NULL (es. 124 ETS hanno
+  `numero_appalti > 0` ma importo appalti 0/NULL).

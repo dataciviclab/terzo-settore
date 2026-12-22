@@ -4,7 +4,9 @@
 -- Output: schema allineato a runts_iscritti.parquet (driver-first TSI).
 --
 -- Fix noti:
---   - Provincia NULL: comuni della citta metropolitana di Napoli senza mappatura nel XLSX
+--   - Provincia NULL: comuni senza provincia nel XLSX (es. città metropolitana
+--     di Napoli) → lookup su comuni_master per nome normalizzato (accenti/apici
+--     rimossi), solo quando il nome mappa a una provincia univoca.
 --   - Sezione "-": reti associative senza sezione standard → trasformata in NULL
 --   - Denominazione: strip apici singoli/doppii allinizio/fine, normalizza tipografici
 
@@ -22,38 +24,31 @@ WITH raw AS (
         REPLACE(REPLACE(denominazione, chr(8216), chr(39)), chr(8217), chr(39)) AS _denom_raw
     FROM raw_input
     WHERE codice_fiscale IS NOT NULL AND TRIM(codice_fiscale) != ''
+),
+province_univoche AS (
+    SELECT
+        lower(replace(strip_accents(denominazione), '''', '')) AS comune_norm,
+        min(upper(sigla_provincia)) AS provincia
+    FROM read_parquet('{support.comuni_master.path}')
+    WHERE sigla_provincia IS NOT NULL AND trim(sigla_provincia) != ''
+    GROUP BY 1
+    HAVING count(DISTINCT upper(sigla_provincia)) = 1
 )
 SELECT
-    codice_fiscale,
-    repertorio,
-    TRIM(BOTH '"' FROM TRIM(BOTH chr(39) FROM _denom_raw)) AS denominazione,
-    CASE WHEN sezione = '-' THEN NULL ELSE sezione END AS sezione,
-    rappresentante,
-    rete,
-    comune,
+    r.codice_fiscale,
+    r.repertorio,
+    TRIM(BOTH '"' FROM TRIM(BOTH chr(39) FROM r._denom_raw)) AS denominazione,
+    CASE WHEN r.sezione = '-' THEN NULL ELSE r.sezione END AS sezione,
+    r.rappresentante,
+    r.rete,
+    r.comune,
     CASE
-        WHEN provincia IS NOT NULL THEN provincia
-        WHEN comune IN (
-            'NAPOLI','GIUGLIANO IN CAMPANIA','TORRE DEL GRECO','NOLA','ACERRA',
-            'POZZUOLI','PORTICI','CASTELLAMMARE DI STABIA','CASORIA',
-            'SAN GIORGIO A CREMANO','AFRAGOLA','POMIGLIANO D''ARCO',
-            'CASALNUOVO DI NAPOLI','TORRE ANNUNZIATA','SOMMA VESUVIANA',
-            'CRISPANO','BACOLI','SAN VITALIANO','CIMITILE','SAN GENNARO VESUVIANO',
-            'MARCIANISE','GRAGNANO','SANT''ANTONIO ABATE','VOLLA',
-            'MONTE DI PROCIDA','LACCO AMENO','FORIO','SERRARA FONTANA',
-            'CASAMICCIOLA TERME','BARANO D''ISCHIA','MARANO DI NAPOLI',
-            'QUARTO','CALVIZZANO','VILLARICCA','CHIAIANO',
-            'FRATTAMAGGIORE','FRATTAMINORE','GRUMO NEVANO','SANT''ARPINO',
-            'SANT''ANTIMO','CASAVATORE','MELITO DI NAPOLI',
-            'ERCOLANO','VICO EQUENSE','MARIGLIANO','ISCHIA','POMPEI',
-            'MUGNANO DI NAPOLI','SORRENTO','POGGIOMARINO','CERCOLA',
-            'SAN GIUSEPPE VESUVIANO','CARDITO','CICCIANO','BOSCOREALE',
-            'CAIVANO','PALMA CAMPANIA','OTTAVIANO','ARZANO','SAVIANO',
-            'POLLENA TROCCHIA','SANT''ANASTASIA','BRUSCIANO','TERZIGNO',
-            'MASSA DI SOMMA','SIANO'
-        ) THEN 'NA'
-        ELSE provincia
+        WHEN r.provincia IS NOT NULL THEN r.provincia
+        ELSE p.provincia
     END AS provincia,
-    flag_5x1000,
-    data_iscrizione
-FROM raw
+    r.flag_5x1000,
+    r.data_iscrizione
+FROM raw r
+LEFT JOIN province_univoche p
+    ON r.provincia IS NULL
+   AND lower(replace(strip_accents(r.comune), '''', '')) = p.comune_norm

@@ -15,10 +15,10 @@
   imprese/ETS.
 - `anac_subappalti` clean 2026 (snapshot): subappalti autorizzati.
 
-Le aggiudicazioni ETS precedenti al 2017 restano nel clean (lo snapshot
-`anac_aggiudicatari` è cumulativo) ma, non essendo coperte dal support bandi,
-hanno `importo`, attributi bando e `multi_lotto` NULL/assenti: il perimetro
-del valore economico è dichiarato 2017-2026.
+Il perimetro del compose è **2017-2026**: le aggiudicazioni ETS precedenti al
+2017 sono escluse in `ets_eventi` (snapshot `anac_aggiudicatari` cumulativo ma
+non coperto dai bandi); così conteggi e importi sono coerenti. `anac_partecipazione`
+e `anac_subappalto` restano gli snapshot ANAC correnti (dichiarati sotto).
 
 ## Clean — metodo
 
@@ -57,15 +57,18 @@ del valore economico è dichiarato 2017-2026.
 | `ets_anac_partecipazioni` | `codice_fiscale` | `gare_partecipate` = somma `n_gare` |
 | `ets_anac_subappalti` | `codice_fiscale` | `n_subappalti` = righe di autorizzazione |
 
-Snapshot locale 2026-12-22 (RUNTS 155.979): 233.324 righe clean (217.121
-aggiudicazioni-procedura, 15.749 partecipazioni, 454 subappalti); mart 33.071
-righe. I conteggi variano con gli snapshot ANAC/RUNTS.
+Snapshot locale 2026-12-22 (RUNTS 155.979): 189.146 righe clean (172.943
+aggiudicazioni-procedura 2017-2026, 15.749 partecipazioni, 454 subappalti);
+mart 31.808 righe (15.914 CF aggiudicazioni, 15.749 partecipazioni, 145
+subappalti). I conteggi variano con gli snapshot ANAC/RUNTS.
 
 ## Caveat
 
 - Non usare `importo_totale` come “importi vinti dagli ETS”: è il valore delle
   procedure con almeno un ETS vincitore (upper bound).
-- Le aggiudicazioni pre-2017 non hanno importo procedura né attributi bando.
+- Le aggiudicazioni pre-2017 sono fuori perimetro (escluse); il valore somma
+  solo procedure 2017-2026 (3.886 righe hanno `importo` NULL per bando assente
+  o importo sospetto).
 - `importo_aggiudicazione` può essere NULL se fuori range (>0 e <1 mld).
 - Il mart `ets_anac_aggiudicazioni` conta procedure (`n_appalti`) e somma
   importi di procedura; non somma nuovamente per CIG.

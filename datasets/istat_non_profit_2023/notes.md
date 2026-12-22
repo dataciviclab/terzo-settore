@@ -39,3 +39,16 @@
   anni; usare `anno` solo come filtro descrittivo.
 - `validation.fail_on_error: true`: eventuali regressioni di schema o chiave
   bloccano la pipeline.
+
+## Caveat di quadratura (fonte)
+
+Nello snapshot 2023 le tre tabelle non quadrano tra loro:
+- `nonprofit_by_regione` (forma giuridica) e `nonprofit_by_settore` sommano
+  entrambe **380.103** istituzioni;
+- `nonprofit_by_provincia` somma **368.367** istituzioni (−11.736, −3,1%);
+- dipendenti: 975.255 (regione/forma) vs 949.200 (province) vs 969.640
+  (settore).
+
+La causa non è ancora verificata (tavola 22 originale vs parser): prima di
+usare `nonprofit_by_provincia` in una scheda o in un totale nazionale va
+controllata la tavola 22 alla fonte. Non sommare province e regioni insieme.

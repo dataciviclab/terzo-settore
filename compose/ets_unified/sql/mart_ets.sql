@@ -31,11 +31,11 @@ fatti_pivot AS (
         COUNT(CASE WHEN fonte = 'anac_aggiudicazione' THEN 1 END) as numero_appalti,
         SUM(CASE WHEN fonte = 'anac_aggiudicazione' THEN importo END) as importo_appalti,
 
-        -- Partecipazioni a gare
-        SUM(CASE WHEN fonte = 'anac_partecipazione' THEN importo END) as gare_partecipate,
+        -- Partecipazioni a gare (fonte long: 'partecipazione')
+        SUM(CASE WHEN fonte = 'partecipazione' THEN importo END) as gare_partecipate,
 
-        -- Subappalti
-        COUNT(CASE WHEN fonte = 'anac_subappalto' THEN 1 END) as subappalti,
+        -- Subappalti (fonte long: 'subappalto')
+        COUNT(CASE WHEN fonte = 'subappalto' THEN 1 END) as subappalti,
 
         -- Patrimonio immobiliare pubblico
         COUNT(CASE WHEN fonte = 'patrimonio' THEN 1 END) as patrimonio_immobili,
@@ -46,8 +46,10 @@ fatti_pivot AS (
 ),
 
 geo AS (
-    SELECT lower(denominazione) as comune_norm, codice_istat, sigla_provincia,
-           provincia as nome_provincia, regione
+    -- Normalizza accenti/apici: RUNTS può avere FORLI' / CITTA' DI CASTELLO
+    -- mentre comuni_master ha Forlì / Città di Castello.
+    SELECT lower(replace(strip_accents(denominazione), '''', '')) as comune_norm,
+           codice_istat, sigla_provincia, provincia as nome_provincia, regione
     FROM '{support.comuni_master.path}'
 ),
 
@@ -133,6 +135,6 @@ LEFT JOIN coesione co ON a.codice_fiscale = co.codice_fiscale
 -- e CO, CASTRO in BG e LE. Senza la provincia lo stesso ETS finisce su due
 -- comuni e la grana (un ETS = una riga) si rompe (42 casi nel 2026).
 LEFT JOIN geo cm
-    ON lower(a.comune) = cm.comune_norm
+    ON lower(replace(strip_accents(a.comune), '''', '')) = cm.comune_norm
    AND upper(trim(a.provincia)) = upper(cm.sigla_provincia)
 ORDER BY cm.nome_provincia, a.comune, a.denominazione
