@@ -10,6 +10,7 @@ I test che leggono i parquet locali vengono skippati se `out/` non esiste.
 
 from pathlib import Path
 
+import duckdb
 import pandas as pd
 import pytest
 
@@ -23,7 +24,8 @@ SOGLIA = 1_000_000_000
 def _load(path: Path) -> pd.DataFrame:
     if not path.exists():
         pytest.skip(f"artifact assente: {path}")
-    return pd.read_parquet(path)
+    # DuckDB evita di richiedere pyarrow/fastparquet nel job pipeline.
+    return duckdb.connect().execute("SELECT * FROM read_parquet(?)", [str(path)]).df()
 
 
 def _usable(df: pd.DataFrame) -> pd.DataFrame:
