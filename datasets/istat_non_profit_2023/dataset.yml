@@ -23,8 +23,10 @@ clean:
   read:
     source: auto
     mode: latest
-  required_columns: [anno, regione, livello, categoria_tipo, categoria, istituzioni, dipendenti]
+  required_columns: [anno, regione, livello, categoria_tipo, categoria, istituzioni, dipendenti, codice_provincia]
   validate:
+    primary_key: [livello, regione, categoria_tipo, categoria]
+    not_null: [anno, regione, livello, categoria_tipo, categoria, istituzioni]
     min_rows: 100
 
 mart:
@@ -35,11 +37,27 @@ mart:
       sql: "sql/mart_by_provincia.sql"
     - name: "nonprofit_by_settore"
       sql: "sql/mart_by_settore.sql"
-  required_tables: [nonprofit_by_regione, nonprofit_by_provincia]
+  required_tables: [nonprofit_by_regione, nonprofit_by_provincia, nonprofit_by_settore]
   validate:
     table_rules:
       nonprofit_by_regione:
+        required_columns:
+          [regione, associazioni, cooperative, fondazioni, altra_forma,
+           istituzioni_totali, dipendenti_totali, media_dipendenti_per_istituzione]
+        primary_key: [regione]
+        not_null: [regione, istituzioni_totali]
         min_rows: 20
+      nonprofit_by_provincia:
+        required_columns:
+          [codice_provincia, provincia, istituzioni, dipendenti, media_dipendenti_per_istituzione]
+        primary_key: [codice_provincia]
+        not_null: [codice_provincia, provincia]
+        min_rows: 100
+      nonprofit_by_settore:
+        required_columns: [regione, settore, istituzioni, dipendenti]
+        primary_key: [regione, settore]
+        not_null: [regione, settore]
+        min_rows: 100
 
 validation:
-  fail_on_error: false
+  fail_on_error: true

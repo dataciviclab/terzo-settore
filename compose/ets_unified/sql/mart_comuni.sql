@@ -21,6 +21,10 @@ fatti_pivot AS (
         SUM(CASE WHEN fonte = 'anac_aggiudicazione' THEN importo END) as importo_appalti,
         CASE WHEN SUM(CASE WHEN fonte = 'grant_ue' THEN importo END) > 0 THEN TRUE ELSE FALSE END as ha_finanziamenti_ue,
         CASE WHEN SUM(CASE WHEN fonte = 'pnrr' THEN importo END) > 0 THEN TRUE ELSE FALSE END as ha_progetti_pnrr,
+        SUM(CASE WHEN fonte = 'aiuto_stato' THEN importo END) as importo_aiuti_stato,
+        SUM(CASE WHEN fonte = 'pnrr' THEN importo END) as importo_pnrr,
+        MAX(CASE WHEN fonte = '5x1000' AND anno = 2025 THEN importo END) as importo_5x1000_2025,
+        COUNT(CASE WHEN fonte = '5x1000' THEN 1 END) as anni_5x1000,
         CASE WHEN MAX(CASE WHEN fonte = '5x1000' AND anno = 2025 THEN importo END) > 0 THEN TRUE ELSE FALSE END as ha_5x1000
     FROM clean_input
     GROUP BY cf
@@ -39,14 +43,20 @@ unificato AS (
         COALESCE(f.ha_5x1000, FALSE) as ha_5x1000,
         COALESCE(c.ha_progetti_coesione, FALSE) as ha_progetti_coesione,
         COALESCE(c.n_progetti_coesione, 0) as n_progetti_coesione,
+        -- Stessa regola di ets_unified (mart_ets.sql): la classe di capacità
+        -- deve coincidere entro la stessa anagrafe.
         CASE
             WHEN COALESCE(f.ha_finanziamenti_ue, FALSE) THEN 'alta'
             WHEN COALESCE(f.numero_appalti, 0) >= 10 THEN 'alta'
-            WHEN COALESCE(f.numero_appalti, 0) >= 3 THEN 'medio-alta'
+            WHEN COALESCE(f.importo_aiuti_stato, 0) > 0 THEN 'medio-alta'
+            WHEN COALESCE(f.importo_pnrr, 0) > 0 THEN 'medio-alta'
             WHEN COALESCE(c.n_progetti_coesione, 0) >= 3 THEN 'medio-alta'
+            WHEN COALESCE(f.numero_appalti, 0) >= 3 THEN 'medio-alta'
+            WHEN COALESCE(f.importo_5x1000_2025, 0) > 10000 THEN 'media'
+            WHEN COALESCE(f.anni_5x1000, 0) >= 3 AND COALESCE(f.importo_5x1000_2025, 0) > 0 THEN 'media'
             WHEN COALESCE(f.numero_appalti, 0) >= 1 THEN 'media'
             WHEN COALESCE(c.n_progetti_coesione, 0) >= 1 THEN 'media'
-            WHEN COALESCE(f.ha_5x1000, FALSE) THEN 'base'
+            WHEN COALESCE(f.importo_5x1000_2025, 0) > 0 THEN 'base'
             WHEN a.sezione = 'IMPRESE SOCIALI' THEN 'base'
             ELSE 'sconosciuta'
         END as capacita_progettuale

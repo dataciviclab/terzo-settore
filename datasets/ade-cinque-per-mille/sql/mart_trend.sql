@@ -1,6 +1,7 @@
 -- mart_trend.sql — Trend annuale 5x1000
 -- Grain: anno
--- Output: enti totali, per flag, importi, variazione %, CAGR
+-- Output: enti totali, per flag, importi, variazioni % anno su anno
+-- (il primo anno ha variazioni NULL; non è un CAGR)
 
 WITH base AS (
     SELECT

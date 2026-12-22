@@ -85,15 +85,47 @@ mart:
             denominazione,
             sezione,
             comune,
+            codice_istat,
             provincia,
-            capacita_progettuale,
+            regione,
+            data_iscrizione,
+            ha_5x1000,
+            importo_5x1000_2025,
+            importo_5x1000_totale,
+            anni_5x1000,
+            ha_finanziamenti_ue,
+            progetti_ue,
+            importo_ue,
+            ha_aiuti_stato,
+            progetti_aiuti_stato,
+            importo_aiuti_stato,
+            ha_progetti_pnrr,
+            progetti_pnrr,
+            importo_pnrr,
+            ha_appalti_pubblici,
+            numero_appalti,
+            importo_appalti,
+            subappalti,
+            patrimonio_immobili,
+            canone_totale,
+            ha_partecipato_gare,
+            gare_partecipate,
+            ha_progetti_coesione,
             n_progetti_coesione,
+            n_temi_coesione,
+            max_progetto_coesione,
+            temi_coesione,
             fascia_coesione,
+            capacita_progettuale,
           ]
         min_rows: 100000
       ets_comuni:
-        required_columns: [comune, provincia, ets_tot, capacita_alta, con_coesione]
+        required_columns:
+          [comune, provincia, ets_tot, ets_matchabili, capacita_alta, odv, aps,
+           imprese_sociali, con_grant_ue, con_pnrr, con_coesione, con_appalti,
+           importo_appalti_totale, ets_sconosciuti]
         primary_key: [comune, provincia]
+        not_null: [comune, ets_tot]
         min_rows: 1000
 
 validation:

@@ -8,7 +8,7 @@ profilo unificato di ogni ente iscritto al Registro Unico Nazionale del Terzo
 Settore, e lo collega automaticamente ai bandi attivi.
 
 - **Stato:** beta
-- **Copertura:** 2026, Italia (150k ETS)
+- **Copertura:** 2026, Italia (~155k ETS nello snapshot RUNTS)
 - **Unità di analisi:** Ente (codice_fiscale)
 
 ## La domanda civica
@@ -26,7 +26,7 @@ Esempi:
 
 | Slug | Cosa contiene | Anni | Stato |
 |---|---|---|---|
-| `runts` | Anagrafe 150k ETS iscritti al RUNTS | 2026 | published |
+| `runts` | Anagrafe ETS iscritti al RUNTS (~155k nello snapshot) | 2026 | published |
 | `ade_cinque_per_mille` | Elenchi beneficiari 5x1000 ADE (download CSV) | 2022-2025 | beta |
 | `istat_non_profit_2023` | Censimento ISTAT non profit (regioni, province, settori) | 2023 | beta |
 | `open_cooperazione` | Trasparenza OSC cooperazione (Open Cooperazione) + CF | 2013-2025 | beta |
@@ -63,7 +63,7 @@ Pagine:
 
 ```
 datasets/
-  runts/                     Anagrafe 150k ETS (fetch XLSX da Ministero)
+  runts/                     Anagrafe ETS (fetch XLSX da Ministero)
   ade-cinque-per-mille/      Elenchi 5x1000 ADE (download CSV, 2022-2025)
   istat_non_profit_2023/     Censimento ISTAT (CSV locale)
   open-cooperazione/         OSC cooperazione: fetch+preprocess CSV + CF map
@@ -78,7 +78,7 @@ compose/
   ets_opencoesione/          RUNTS + OpenCoesione → clean + mart
   ets_unified/               Tutti i clean locali → UNION ALL → mart pivot
 
-dashboard/                   Streamlit (10 pagine)
+dashboard/                   Streamlit (12 pagine)
 bandi/                       Acquisizione bandi (infobandi, info-cooperazione)
 lib/                         Utility (parsing scadenze bandi)
 ```
@@ -99,16 +99,20 @@ I compose legge le fonti da GCS o dai dataset locali, le joina con RUNTS e produ
 
 ## Fonti
 
-| Fonte | Cosa da | ETS matchati |
+Valori di riferimento dallo snapshot GCS 2026-12-02 (i conteggi variano con
+gli snapshot delle fonti; per il metodo e i caveat vedi i `notes.md` di ogni
+dataset):
+
+| Fonte | Cosa da | ETS / enti |
 |---|---|---|
-| **RUNTS** | Anagrafe 150k ETS (sezione, comune, provincia) | 150.164 |
-| **ANAC** | Appalti pubblici vinti (importi, oggetto, stazione) | 16.417 |
-| **5x1000** | Importi erogati 2022-2025 | 95.977 |
-| **RNA** | Aiuti di stato (soggetto concedente, procedimento) | 28.893 |
-| **PNRR** | Progetti finanziati | 1.397 |
-| **FTS/UE** | Grant europei | 338 |
-| **MEF** | Immobili pubblici in uso | 3.326 |
-| **OpenCoesione** | Progetti fondi coesione | ~100k |
+| **RUNTS** | Anagrafe ETS (sezione, comune, provincia) | 155.232 |
+| **ANAC** | Procedure con almeno un ETS vincitore (valore procedura, upper bound), partecipazioni, subappalti | 17.156 CF con aggiudicazioni |
+| **5x1000** | Importi erogati 2022-2025 | 71.578 ETS con 5x1000 |
+| **RNA** | Aiuti di stato (soggetto concedente, procedimento) | 38.700 |
+| **PNRR** | Progetti finanziati | 1.408 |
+| **FTS/UE** | Grant europei | 342 |
+| **MEF** | Immobili pubblici in uso | 3.342 |
+| **OpenCoesione** | ETS beneficiari di progetti di coesione | 1.008 (su 155.232 anagrafe) |
 
 ## Setup
 

@@ -43,9 +43,11 @@ clean:
   required_columns:
     - codice_fiscale
     - fonte
+    - anno
     - importo
   validate:
-    not_null: [codice_fiscale, fonte]
+    primary_key: [codice_fiscale, anno]
+    not_null: [codice_fiscale, fonte, anno]
     min_rows: 50000
 
 mart:
@@ -57,6 +59,12 @@ mart:
   validate:
     table_rules:
       ets_5xmille:
+        required_columns:
+          [codice_fiscale, denominazione, sezione, comune, provincia, anni,
+           importo_totale, importo_2025, flag_asd, flag_ricerca_scientifica,
+           flag_ricerca_sanitaria, flag_comune, flag_beni_culturali, flag_area_protetta]
+        primary_key: [codice_fiscale]
+        not_null: [codice_fiscale, anni]
         min_rows: 50000
 
 validation:

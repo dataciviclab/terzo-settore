@@ -6,12 +6,15 @@ dataset:
   source_id: "ade"
   tags: [terzo-settore, ade, cinque, per, mille]
   category: terzo-settore
+  description: "Destinatari del 5x1000 dell'Agenzia delle Entrate: enti beneficiari, flag categoria e importi erogabili per anno (2022-2025)."
   years: [2022, 2023, 2024, 2025]
 
 raw:
   output_policy: overwrite
   sources:
     - type: script
+      purpose: split_parts_join
+      reason: "Scarica 6-7 CSV annuali dal portale ADE (pattern URL diversi per anno) e li concatena in un unico raw_input.csv"
       args:
         command: "python scripts/download_5x1000.py --year {year} --output raw_input.csv"
         output: "raw_input.csv"
@@ -36,6 +39,7 @@ clean:
     - importo_totale_erogabile
   validate:
     min_rows: 10000
+    primary_key: [anno, progressivo]
     not_null:
       - progressivo
       - codice_fiscale
@@ -82,3 +86,6 @@ mart:
         min_rows: 7
         required_columns: [anno, categoria, enti, importo]
         primary_key: [anno, categoria]
+
+validation:
+  fail_on_error: true

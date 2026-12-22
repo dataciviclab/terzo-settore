@@ -16,6 +16,8 @@ raw:
   sources:
     - name: "runts_xlsx"
       type: script
+      purpose: web_flow
+      reason: "Download XLSX dal portale RUNTS (WebForms ASP.NET in 3 step con VIEWSTATE/EVENTVALIDATION)"
       args:
         command: "python fetch_runts.py runts_iscritti.xlsx"
         output: "runts_iscritti.xlsx"
@@ -64,8 +66,9 @@ mart:
   validate:
     table_rules:
       runts_sezione:
-        required_columns: [sezione, enti]
+        required_columns: [sezione, enti, province, prima_iscrizione, ultima_iscrizione]
         primary_key: [sezione]
+        not_null: [enti]
         min_rows: 5
 
 validation:

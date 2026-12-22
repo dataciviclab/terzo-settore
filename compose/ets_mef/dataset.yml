@@ -30,6 +30,8 @@ clean:
   required_columns:
     - codice_fiscale
     - fonte
+    - anno
+    - importo
   validate:
     not_null: [codice_fiscale, fonte]
     min_rows: 1000
@@ -43,6 +45,9 @@ mart:
   validate:
     table_rules:
       ets_mef:
+        required_columns: [codice_fiscale, n_immobili, canone_totale]
+        primary_key: [codice_fiscale]
+        not_null: [codice_fiscale, n_immobili]
         min_rows: 1000
 
 validation:

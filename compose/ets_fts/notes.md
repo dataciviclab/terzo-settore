@@ -1,0 +1,30 @@
+# Note tecniche — compose ets_fts
+
+## Fonti
+
+- `runts` clean (dataset locale, 2026).
+- `fts_eu_grants` clean 2020-2025 (esterno GCS, 6 partizioni annuali): grant
+  europei ai beneficiari.
+
+## Clean
+
+- CF dal campo `beneficiario_partita_iva`: rimosso il prefisso `IT`, trim;
+  righe con `-` (partita IVA assente) scartate.
+- Join inner con RUNTS su CF; output `fonte='grant_ue'`, `anno`, `importo`
+  (`importo_contrattato`), `nome_programma`.
+- Grano: singolo grant per beneficiario/anno/programma; non c'è un id grant
+  nel clean e possono esistere righe identiche ripetute (snapshot 2026-12-02:
+  883 righe, 881 combinazioni distinte su CF/anno/programma/importo). Per
+  questo il clean non dichiara una primary_key unica.
+- Le due colonne flag (`flag_no_profit`, `flag_ong`) presenti in vecchi
+  snapshot non sono più selezionate: nessun consumer le usa.
+
+## Mart
+
+| Mart | Grano | Colonne |
+|---|---|---|
+| `ets_fts` | `codice_fiscale` | `n_grant` (conteggio righe), `importo_totale` (somma importi) |
+
+Caveat: un grant può essere ripetuto nella fonte; `n_grant` conta le righe del
+clean, non necessariamente progetti distinti. Il mart non distingue anni né
+programmi: per il dettaglio usare il clean (`anno`, `nome_programma`).

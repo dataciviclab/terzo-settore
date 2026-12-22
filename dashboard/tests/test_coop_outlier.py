@@ -1,11 +1,11 @@
 """Test contrattuali Open Cooperazione — qualità outlier e coerenza totali.
 
 Prova del fuoco: se rompiamo `_coop_usable` o il flag di clean, cosa si rompe?
-- KPI dashboard devono escludere gli outlier da TUTTI gli aggregati
+- il flag `is_bilancio_outlier` deve essere esattamente entrate > 1 mld €
+- `_usable` deve escludere gli outlier da tutti gli aggregati
 - lo score top-capacità non deve dare il bonus "scala" agli outlier
-- il clean deve esporre `is_bilancio_outlier` e usare macro toolkit
 
-I test leggono i parquet locali (make run / toolkit run) — se mancano, skip.
+I test che leggono i parquet locali vengono skippati se `out/` non esiste.
 """
 
 from pathlib import Path
@@ -17,6 +17,7 @@ REPO = Path(__file__).resolve().parents[2]
 CLEAN = REPO / "out" / "data" / "clean" / "open_cooperazione" / "2026" / "open_cooperazione_2026_clean.parquet"
 PROFILO = REPO / "out" / "data" / "mart" / "open_cooperazione" / "2026" / "open_cooperazione_profilo.parquet"
 CLEAN_SQL = REPO / "datasets" / "open-cooperazione" / "sql" / "clean.sql"
+SOGLIA = 1_000_000_000
 
 
 def _load(path: Path) -> pd.DataFrame:
@@ -36,35 +37,47 @@ def _usable(df: pd.DataFrame) -> pd.DataFrame:
 def test_clean_esporre_flag_outlier():
     df = _load(CLEAN)
     assert "is_bilancio_outlier" in df.columns
-    # almeno il caso noto S. Egidio 2025 deve essere marcato
-    seg = df[
+    expected = (df["bilancio_entrate"].fillna(0).astype(float) > SOGLIA)
+    actual = df["is_bilancio_outlier"].fillna(False).astype(bool)
+    assert actual.equals(expected), "il flag deve essere esattamente bilancio_entrate > 1 mld €"
+    # nello snapshot corrente il caso storico S. Egidio 2025 non è più outlier
+    egidio = df[
         df["nome_organizzazione"].astype(str).str.contains("EGIDIO", case=False, na=False)
         & (df["anno_dati"] == 2025)
     ]
-    assert len(seg) >= 1
-    assert bool(seg["is_bilancio_outlier"].fillna(False).iloc[0]) is True
+    if len(egidio) >= 1:
+        assert bool(egidio["is_bilancio_outlier"].fillna(False).iloc[0]) is False
+
+
+def test_usable_filtra_outlier_sintetico():
+    df = pd.DataFrame(
+        {
+            "nome_organizzazione": ["normale", "anomalo"],
+            "bilancio_entrate": [50_000_000.0, 3_400_000_000.0],
+            "is_bilancio_outlier": [False, True],
+        }
+    )
+    out = _usable(df)
+    assert out["nome_organizzazione"].tolist() == ["normale"]
 
 
 def test_kpi_aggregati_escludono_outlier():
-    """Progetti/beneficiari/HR: somma con e senza outlier deve differire se l'outlier ha valori."""
+    """Progetti/beneficiari/HR: somma con e senza outlier deve essere coerente."""
     p = _load(PROFILO)
     if "is_bilancio_outlier" not in p.columns:
         pytest.skip("colonna is_bilancio_outlier assente nel profilo")
     p_ok = _usable(p)
-    assert len(p_ok) < len(p)
+    bad = p["is_bilancio_outlier"].fillna(False).astype(bool)
+    assert len(p_ok) == len(p) - int(bad.sum())
 
     for col in ["bilancio_entrate", "progetti_diretti", "beneficiari", "dipendenti_estero"]:
         if col not in p.columns:
             continue
         tot_all = float(p[col].fillna(0).sum())
         tot_ok = float(p_ok[col].fillna(0).sum())
-        # se l'outlier ha un valore >0, la somma "tutti" deve essere maggiore o uguale
         assert tot_ok <= tot_all + 1e-6
-        # e non deve usare la somma "tutti" quando esiste la versione utile
-        # (coerenza con UI "no outlier")
-        if col == "bilancio_entrate":
-            # caso noto: outlier ha ~3.4 mld → differenza netta
-            assert tot_all - tot_ok > 1e8
+        if col == "bilancio_entrate" and bad.any():
+            assert tot_all - tot_ok > 0
 
 
 def test_top_capacita_no_bonus_scala_outlier():
@@ -79,13 +92,10 @@ def test_top_capacita_no_bonus_scala_outlier():
     bad = p["is_bilancio_outlier"].fillna(False).astype(bool)
     bil_ok = bil_ok.mask(bad, 0.0)
 
-    # replica dello score scala
     bonus_ok = (bil_ok > 1_000_000).astype(int)
     bonus_raw = (p["bilancio_entrate"].fillna(0) > 1_000_000).astype(int)
 
-    # per le righe outlier, bonus utile deve essere 0
     assert int(bonus_ok[bad].sum()) == 0
-    # se un outlier aveva entrate > 1M, il bonus raw avrebbe dato 1
     if bad.any() and (p.loc[bad, "bilancio_entrate"].fillna(0) > 1_000_000).any():
         assert int(bonus_raw[bad].sum()) >= 1
 
