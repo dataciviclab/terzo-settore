@@ -114,3 +114,40 @@ def test_mart_capacita_e_territorio(con: duckdb.DuckDBPyConnection) -> None:
         ("provincia", "Emilia-Romagna", "FC", 1, 1, 1),
         ("regione", "Emilia-Romagna", None, 1, 1, 1),
     ]
+
+
+def test_mart_ets_non_duplica_comuni_omonimi() -> None:
+    con = duckdb.connect(":memory:")
+    con.execute(
+        "CREATE TABLE runts(codice_fiscale VARCHAR, denominazione VARCHAR, sezione VARCHAR, "
+        "comune VARCHAR, provincia VARCHAR, data_iscrizione TIMESTAMP)"
+    )
+    con.execute(
+        "CREATE TABLE comuni_master(codice_istat VARCHAR, denominazione VARCHAR, "
+        "sigla_provincia VARCHAR, provincia VARCHAR, regione VARCHAR)"
+    )
+    con.execute(
+        "CREATE TABLE coesione(codice_fiscale VARCHAR, ha_progetti_coesione BOOLEAN, "
+        "n_progetti_coesione BIGINT, n_temi_coesione BIGINT, max_progetto_coesione DOUBLE, "
+        "temi_coesione VARCHAR, fascia_coesione VARCHAR)"
+    )
+    con.execute("CREATE TABLE clean_input(cf VARCHAR, fonte VARCHAR, anno INTEGER, importo DOUBLE)")
+    con.execute(
+        "INSERT INTO runts VALUES "
+        "('CF_TO', 'Ente TO', 'ASSOCIAZIONI DI PROMOZIONE SOCIALE', 'SAMONE', 'TO', TIMESTAMP '2022-01-01 00:00:00'), "
+        "('CF_TN', 'Ente TN', 'ASSOCIAZIONI DI PROMOZIONE SOCIALE', 'SAMONE', 'TN', TIMESTAMP '2022-01-01 00:00:00')"
+    )
+    con.execute(
+        "INSERT INTO comuni_master VALUES "
+        "('001', 'Samone', 'TO', 'Torino', 'Piemonte'), "
+        "('002', 'Samone', 'TN', 'Trento', 'Trentino-Alto Adige/Südtirol')"
+    )
+    rows = con.execute(
+        f"SELECT codice_fiscale, provincia, regione, codice_istat "
+        f"FROM ({_render(MART_ETS)}) ORDER BY codice_fiscale"
+    ).fetchall()
+    assert rows == [
+        ("CF_TN", "TN", "Trentino-Alto Adige/Südtirol", "002"),
+        ("CF_TO", "TO", "Piemonte", "001"),
+    ]
+    con.close()

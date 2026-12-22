@@ -20,10 +20,14 @@ WITH procedure AS (
     GROUP BY procedura_id
 ),
 ets_anno AS (
-    SELECT anno, COUNT(DISTINCT codice_fiscale) AS n_ets
-    FROM clean_input
-    WHERE fonte = 'anac_aggiudicazione'
-    GROUP BY anno
+    -- Stessa mappatura procedura -> anno di `procedure` (MAX anno): un ETS
+    -- con righe in anni diversi di una procedura multi-anno è contato
+    -- nell'anno assegnato alla procedura, non nell'anno grezzo della riga.
+    SELECT p.anno, COUNT(DISTINCT c.codice_fiscale) AS n_ets
+    FROM procedure p
+    JOIN clean_input c ON c.procedura_id = p.procedura_id
+    WHERE c.fonte = 'anac_aggiudicazione'
+    GROUP BY p.anno
 )
 SELECT
     p.anno,

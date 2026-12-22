@@ -48,3 +48,27 @@ def test_serie_e_stazioni_sommano_procedure_distinte(con: duckdb.DuckDBPyConnect
 
     stazioni = con.execute(f"SELECT * FROM ({(SQL_DIR / 'mart_stazioni.sql').read_text(encoding='utf-8')})").fetchall()
     assert stazioni == [("COMUNE X", 2, 2, 1500.0, 100.0)]
+
+
+def test_serie_usa_anno_procedura_per_procedure_multianno() -> None:
+    con = duckdb.connect(":memory:")
+    con.execute(
+        "CREATE TABLE clean_input(codice_fiscale VARCHAR, fonte VARCHAR, anno INTEGER, "
+        "importo DOUBLE, stazione_appaltante VARCHAR, appalto_riservato VARCHAR, "
+        "flag_pnrr BOOLEAN, n_part BIGINT, appalto_multiplo BOOLEAN, multi_lotto BOOLEAN, "
+        "procedura_id VARCHAR)"
+    )
+    con.execute(
+        "INSERT INTO clean_input VALUES "
+        "('CF1', 'anac_aggiudicazione', 2023, 1000.0, 'X', '', FALSE, 2, TRUE, FALSE, 'P1'), "
+        "('CF2', 'anac_aggiudicazione', 2023, 1000.0, 'X', '', FALSE, 2, TRUE, FALSE, 'P1'), "
+        "('CF2', 'anac_aggiudicazione', 2024, 1000.0, 'X', '', FALSE, 2, TRUE, FALSE, 'P1'), "
+        "('CF3', 'anac_aggiudicazione', 2023, 500.0, 'X', '', FALSE, 1, FALSE, FALSE, 'P2')"
+    )
+    rows = con.execute(
+        f"SELECT anno, n_procedure, n_ets FROM ({(SQL_DIR / 'mart_serie.sql').read_text(encoding='utf-8')}) "
+        "ORDER BY anno"
+    ).fetchall()
+    # P1 è multi-anno e viene assegnata al 2024 (MAX anno): nel 2023 resta solo P2.
+    assert rows == [(2023, 1, 1), (2024, 1, 2)]
+    con.close()

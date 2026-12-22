@@ -47,14 +47,14 @@
 
 | Mart | Grano | Note |
 |---|---|---|
-| `ade_cinque_per_mille` | anno × regione | include la riga con `regione` NULL; importi sommati ignorando i NULL |
+| `ade_cinque_per_mille` | anno × regione | tutte le regioni valorizzate nel run corrente (0 NULL); importi sommati ignorando i NULL |
 | `five_per_mille_trend` | anno | serie con `var_enti_pct` / `var_importo_pct` (LAG, primo anno NULL); nome storico `trend`, non è un CAGR |
 | `five_per_mille_per_provincia` | anno × regione × sigla_provincia × comune | nonostante il nome il grano reale è il comune |
 | `five_per_mille_top_enti` | anno × codice_fiscale | top 100 per anno con `RANK()`; CF unici nell'anno dopo il dedupe |
 | `five_per_mille_per_categoria` | anno × categoria | i flag non sono mutuamente esclusivi: la somma delle categorie non è il totale enti |
 
 Caveat per i consumer:
-- le mappe per regione devono escludere `regione IS NULL` o gestirla a parte;
+- eventuali nuove righe senza provincia non vengono mappate e restano `regione` NULL (nel run corrente 0);
 - non usare `regione` come chiave stabile tra anni senza normalizzare il
   Trentino;
 - gli importi NULL non vanno riempiti con 0 quando si calcolano medie o
@@ -66,4 +66,4 @@ Caveat per i consumer:
 - [x] Verificare 2025
 - [x] Dedupe duplicati 2022 e normalizzazione etichette regione anomale
 - [ ] Normalizzare i nomi regione Trentino (se serve una serie/mappa continua)
-- [ ] Mappare le righe con regione NULL quando la fonte espone provincia/comune
+- [x] Mappare le righe con regione NULL quando la fonte espone provincia/comune (fatto via `comuni_master`; run corrente 0 NULL)

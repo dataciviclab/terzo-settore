@@ -6,8 +6,10 @@
 - `comuni_master` clean 2026 (esterno GCS): codici ISTAT e provincia/regione.
 - Clean dei compose: `ets_5xmille`, `ets_anac`, `ets_fts`, `ets_mef`,
   `ets_pnrr`, `ets_rna` (fatti long).
-- `ets_opencoesione` **non** entra nel fatto long (non è un importo): i due
-  mart leggono direttamente `ets_opencoesione` mart `ets_coesione`.
+- `ets_opencoesione` **non** entra nel fatto long (non è un importo): i quattro
+  mart (`mart_ets.sql`, `mart_comuni.sql`, `mart_capacita.sql`,
+  `mart_territorio.sql`) leggono direttamente `ets_opencoesione` mart
+  `ets_coesione`.
 
 ## Clean
 
@@ -40,8 +42,9 @@
 - Nei due nuovi mart `con_*` indica la **presenza** di almeno una riga nella fonte (per il 5x1000: almeno un anno con righe), non importo > 0; `ets_unified` usa invece i flag `ha_*` descritti sotto.
 
 - `capacita_progettuale` è un'**euristica dichiarata** (alta / medio-alta /
-  media / base / sconosciuta), usata sia in `ets_unified` sia in
-  `ets_comuni` con la **stessa regola** (da mantenere allineata).
+  media / base / sconosciuta), usata in `ets_unified`, `ets_comuni`,
+  `ets_unified_capacita` e `ets_unified_territorio` con la **stessa regola**
+  (da mantenere allineata).
   Le regole usano: grant UE, numero appalti, aiuti di Stato, PNRR, progetti di
   coesione, importo 5x1000 2025, anni 5x1000, sezione imprese sociali.
   Non è un giudizio di merito né una previsione di successo.
@@ -49,7 +52,8 @@
   per CF della rispettiva fonte, con i caveat di fonte descritti nei compose.
   Attenzione ad ANAC: `importo_appalti` di un CF include l’intero valore della
   procedura (upper bound); sommarlo tra CF conta più volte le procedure con più
-  ETS vincitori (per totali usare il futuro mart a grano procedura).
+  ETS vincitori (per totali e composizioni usare `ets_anac_procedure` /
+  `ets_anac_serie`).
 - Join geografico su **comune + provincia** con nome normalizzato
   (`strip_accents` + rimozione apici) e sigla provincia: evita omonimie
   (SAMONE TO/TN, LIVO TN/CO, CASTRO BG/LE) che duplicavano 42 CF. Nel run
