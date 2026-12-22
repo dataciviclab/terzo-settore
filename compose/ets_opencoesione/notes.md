@@ -25,6 +25,8 @@
 | Mart | Grano | Note |
 |---|---|---|
 | `ets_coesione` | `codice_fiscale` | stesse colonne clean + `fascia_coesione`: `alto` ≥10 progetti, `medio` 3-9, `basso` 1-2, `nessuno` 0 |
+| `ets_coesione_territorio` | `livello` × `regione` × `provincia` | livelli `regione`/`provincia` separati (filtrare `livello`); `ets_tot`, `ets_con_progetti`, `n_progetti`, `n_temi`, fasce, `quota_progetti_pct` |
+| `ets_coesione_sezione` | `sezione` | `ets_tot`, `ets_con_progetti`, `n_progetti`, `n_temi`, fasce, `quota_progetti_pct`; `sezione` NULL → `Non specificata` |
 
 Run locale 2026-12-22 (RUNTS 155.979): 155.979 righe clean, 1.012 ETS con
 almeno un progetto (`fascia`: 776 basso, 182 medio, 54 alto).

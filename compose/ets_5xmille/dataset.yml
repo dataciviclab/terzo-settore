@@ -54,8 +54,14 @@ mart:
   tables:
     - name: "ets_5xmille"
       sql: "sql/mart.sql"
+    - name: "ets_5xmille_serie"
+      sql: "sql/mart_serie.sql"
+    - name: "ets_5xmille_sezione"
+      sql: "sql/mart_sezione.sql"
   required_tables:
     - ets_5xmille
+    - ets_5xmille_serie
+    - ets_5xmille_sezione
   validate:
     table_rules:
       ets_5xmille:
@@ -66,6 +72,18 @@ mart:
         primary_key: [codice_fiscale]
         not_null: [codice_fiscale, anni]
         min_rows: 50000
+      ets_5xmille_serie:
+        required_columns:
+          [anno, n_ets, n_ets_con_importo, importo_totale_eur,
+           importo_medio_eur, importo_mediano_eur, n_importi_null]
+        primary_key: [anno]
+        not_null: [anno, n_ets]
+        min_rows: 4
+      ets_5xmille_sezione:
+        required_columns: [anno, sezione, n_ets, importo_totale_eur, quota_pct]
+        primary_key: [anno, sezione]
+        not_null: [anno, sezione, n_ets]
+        min_rows: 20
 
 validation:
   fail_on_error: true

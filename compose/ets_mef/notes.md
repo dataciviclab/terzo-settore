@@ -24,10 +24,12 @@
 
 | Mart | Grano | Colonne |
 |---|---|---|
-| `ets_mef` | `codice_fiscale` | `n_immobili` (conteggio righe di detenzione), `canone_totale` (somma canoni annuali) |
+| `ets_mef` | `codice_fiscale` | `denominazione`, `sezione`, `provincia`, `n_immobili` (conteggio righe di detenzione), `canone_totale` (somma canoni annuali) |
+| `ets_mef_tipologia` | `anno` × `tipologia_bene` | `n_detenzioni`, `n_ets`, `n_canone_null`, `canone_totale_eur`, `canone_medio_eur` (solo detenzioni con canone valorizzato) |
 
 Caveat: `canone_annuale` mancante resta NULL nel clean (non è zero reale); nel
 mart `canone_totale` ignora i NULL e mette 0 solo se per un ETS tutti i canoni
 sono NULL. Il dato è lo snapshot MEF 2023 (vintage diverso dall'anno di
 pipeline 2026). I conteggi non rappresentano necessariamente immobili distinti
-se la fonte ripete righe.
+se la fonte ripete righe. Per i totali usare `ets_mef_tipologia` con anno
+filtrato, non sommare `canone_totale` tra CF.

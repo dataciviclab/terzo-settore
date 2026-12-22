@@ -78,9 +78,21 @@ mart:
       sql: "sql/mart.sql"
     - name: "open_cooperazione_profilo"
       sql: "sql/mart_profilo.sql"
+    - name: "open_cooperazione_serie"
+      sql: "sql/mart_serie.sql"
+    - name: "open_cooperazione_provincia"
+      sql: "sql/mart_provincia.sql"
+    - name: "open_cooperazione_forma"
+      sql: "sql/mart_forma.sql"
+    - name: "open_cooperazione_fondi"
+      sql: "sql/mart_fondi.sql"
   required_tables:
     - open_cooperazione
     - open_cooperazione_profilo
+    - open_cooperazione_serie
+    - open_cooperazione_provincia
+    - open_cooperazione_forma
+    - open_cooperazione_fondi
   validate:
     table_rules:
       open_cooperazione:
@@ -97,6 +109,29 @@ mart:
            bilancio_entrate, is_bilancio_outlier]
         primary_key: [ente_key]
         not_null: [ente_key, nome_organizzazione]
+      open_cooperazione_serie:
+        min_rows: 10
+        required_columns:
+          [anno, n_org, n_con_cf, n_org_outlier, entrate_tot_eur, uscite_tot_eur,
+           entrate_mediane_eur, dipendenti_tot, volontari_tot, progetti_diretti_tot,
+           progetti_indiretti_tot, beneficiari_tot]
+        primary_key: [anno]
+        not_null: [anno, n_org]
+      open_cooperazione_provincia:
+        min_rows: 200
+        required_columns: [anno, provincia, n_org, entrate_tot_eur, n_org_outlier]
+        primary_key: [anno, provincia]
+        not_null: [anno, provincia, n_org]
+      open_cooperazione_forma:
+        min_rows: 20
+        required_columns: [anno, forma_giuridica, n_org, entrate_tot_eur, quota_pct]
+        primary_key: [anno, forma_giuridica]
+        not_null: [anno, forma_giuridica, n_org]
+      open_cooperazione_fondi:
+        min_rows: 20
+        required_columns: [anno, fonte, importo_totale_eur, quota_pct]
+        primary_key: [anno, fonte]
+        not_null: [anno, fonte]
 
 validation:
   fail_on_error: true

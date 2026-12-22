@@ -27,6 +27,10 @@
 |---|---|---|
 | `ets_5xmille` | `codice_fiscale` | `anni` = numero di anni con almeno una riga; `importo_totale` = somma importi (NULL ignorati) |
 | | | `importo_2025` = importo dell'anno 2025 (NULL se non presente); flag = `MAX` booleano sugli anni (TRUE se almeno un anno) |
+| `ets_5xmille_serie` | `anno` | `n_ets`, `n_ets_con_importo`, `importo_totale_eur`, `importo_medio_eur`, `importo_mediano_eur`, `n_importi_null` |
+| `ets_5xmille_sezione` | `anno` × `sezione` | `n_ets`, `importo_totale_eur`, `quota_pct` (quota importo dell'anno); `sezione` NULL → `Non specificata` |
 
-Snapshot GCS 2026-12-02: 227.719 righe clean, 71.578 ETS nel mart (i conteggi
-cambiano con lo snapshot RUNTS/ADE). Il mart è ordinato per `importo_totale`.
+Run locale 2026-12-22: 227.571 righe clean, 71.522 ETS nel mart (i conteggi
+cambiano con lo snapshot RUNTS/ADE). Il mart per CF è ordinato per
+`importo_totale`; per serie e composizioni usare `ets_5xmille_serie` e
+`ets_5xmille_sezione`.

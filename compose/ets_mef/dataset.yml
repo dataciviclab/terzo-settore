@@ -40,15 +40,26 @@ mart:
   tables:
     - name: "ets_mef"
       sql: "sql/mart.sql"
+    - name: "ets_mef_tipologia"
+      sql: "sql/mart_tipologia.sql"
   required_tables:
     - ets_mef
+    - ets_mef_tipologia
   validate:
     table_rules:
       ets_mef:
-        required_columns: [codice_fiscale, n_immobili, canone_totale]
+        required_columns:
+          [codice_fiscale, denominazione, sezione, provincia, n_immobili, canone_totale]
         primary_key: [codice_fiscale]
         not_null: [codice_fiscale, n_immobili]
         min_rows: 1000
+      ets_mef_tipologia:
+        required_columns:
+          [anno, tipologia_bene, n_detenzioni, n_ets, n_canone_null,
+           canone_totale_eur, canone_medio_eur]
+        primary_key: [anno, tipologia_bene]
+        not_null: [anno, tipologia_bene, n_detenzioni]
+        min_rows: 20
 
 validation:
   fail_on_error: true

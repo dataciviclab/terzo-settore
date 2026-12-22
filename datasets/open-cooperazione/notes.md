@@ -23,6 +23,15 @@ in `clean.read`.
   chiave `(nome_organizzazione, anno_dati)` verificata unica.
 - `mart_profilo.sql`: ultimi dati per ente (chiave `ente_key` = CF oppure
   `NOME:`+nome se CF mancante).
+- Mart aggregati card-ready (esclusi gli outlier bilancio nelle somme):
+  - `open_cooperazione_serie` (anno): numero organizzazioni, entrate/uscite,
+    mediana entrate, dipendenti, volontari, progetti, beneficiari, n_outlier;
+  - `open_cooperazione_provincia` (anno × provincia): n_org, entrate_tot_eur,
+    n_org_outlier; provincia NULL → `ND`;
+  - `open_cooperazione_forma` (anno × forma_giuridica): n_org, entrate, quota;
+  - `open_cooperazione_fondi` (anno × fonte): fondi istituzionali, privati,
+    aziende, fondazioni, chiese, 5x1000; quote sull'anno.
+- Le somme dei mart aggregati escludono le righe `is_bilancio_outlier = true`.
 - Snapshot GCS 2026-12-22: 1.722 righe, 216 CF distinti, 89 righe con
   `codice_fiscale` NULL (organizzazioni senza scheda scrapata), 250 enti nel
   profilo (`ente_key` univoci).

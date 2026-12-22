@@ -41,15 +41,32 @@ mart:
   tables:
     - name: "ets_fts"
       sql: "sql/mart.sql"
+    - name: "ets_fts_serie"
+      sql: "sql/mart_serie.sql"
+    - name: "ets_fts_programma"
+      sql: "sql/mart_programma.sql"
   required_tables:
     - ets_fts
+    - ets_fts_serie
+    - ets_fts_programma
   validate:
     table_rules:
       ets_fts:
-        required_columns: [codice_fiscale, n_grant, importo_totale]
+        required_columns:
+          [codice_fiscale, denominazione, sezione, provincia, n_grant, importo_totale]
         primary_key: [codice_fiscale]
         not_null: [codice_fiscale, n_grant]
         min_rows: 100
+      ets_fts_serie:
+        required_columns: [anno, n_grant, n_ets, importo_totale_eur, n_grant_zero]
+        primary_key: [anno]
+        not_null: [anno, n_grant, n_ets]
+        min_rows: 4
+      ets_fts_programma:
+        required_columns: [anno, nome_programma, n_grant, n_ets, importo_totale_eur, quota_pct]
+        primary_key: [anno, nome_programma]
+        not_null: [anno, nome_programma, n_grant]
+        min_rows: 20
 
 validation:
   fail_on_error: true

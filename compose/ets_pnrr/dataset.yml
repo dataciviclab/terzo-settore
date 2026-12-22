@@ -41,15 +41,26 @@ mart:
   tables:
     - name: "ets_pnrr"
       sql: "sql/mart.sql"
+    - name: "ets_pnrr_missione"
+      sql: "sql/mart_missione.sql"
   required_tables:
     - ets_pnrr
+    - ets_pnrr_missione
   validate:
     table_rules:
       ets_pnrr:
-        required_columns: [codice_fiscale, n_progetti, importo_totale]
+        required_columns:
+          [codice_fiscale, denominazione, sezione, provincia, n_progetti, importo_totale]
         primary_key: [codice_fiscale]
         not_null: [codice_fiscale, n_progetti]
         min_rows: 500
+      ets_pnrr_missione:
+        required_columns:
+          [anno, missione, descrizione_missione, programma, n_progetti,
+           n_ets, importo_totale_eur, quota_pct]
+        primary_key: [anno, missione, programma]
+        not_null: [anno, missione, n_progetti]
+        min_rows: 3
 
 validation:
   fail_on_error: true

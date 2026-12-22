@@ -25,8 +25,13 @@
 
 | Mart | Grano | Colonne |
 |---|---|---|
-| `ets_rna` | `codice_fiscale` | `n_concessioni` (conteggio righe), `importo_totale` (somma `importo_nominale`) |
+| `ets_rna` | `codice_fiscale` | `denominazione`, `sezione`, `provincia`, `n_concessioni` (conteggio righe), `importo_totale` (somma `importo_nominale`) |
+| `ets_rna_serie` | `anno` | `n_concessioni`, `n_ets`, `importo_totale_eur`, `importo_medio_eur`, `n_concessioni_zero` |
+| `ets_rna_concedenti` | `anno` × `soggetto_concedente` | `n_concessioni`, `n_ets`, `importo_totale_eur`, `quota_pct` (quota importo dell'anno) |
+| `ets_rna_procedimenti` | `anno` × `procedimento` | `n_concessioni`, `n_ets`, `importo_totale_eur`, `quota_pct` (quota importo dell'anno) |
 
 Caveat: `n_concessioni` conta righe del clean (possibili duplicati identici
-della fonte); il dettaglio per anno/concedente/procedimento resta nel clean.
-Il dataset RNA copre 2017-2026.
+della fonte: 11.323 righe extra su 290.708 nel run 2026-12-22); 4.190 righe
+hanno importo 0 reale. Il dataset RNA copre 2017-2026. Per i totali per anno
+usare `ets_rna_serie` (non sommare i mart concedenti/procedimenti tra anni o
+sommare `importo_totale` tra CF).

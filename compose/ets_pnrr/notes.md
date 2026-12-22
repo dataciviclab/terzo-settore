@@ -21,8 +21,10 @@
 
 | Mart | Grano | Colonne |
 |---|---|---|
-| `ets_pnrr` | `codice_fiscale` | `n_progetti` (conteggio righe), `importo_totale` (somma `fin_totale`) |
+| `ets_pnrr` | `codice_fiscale` | `denominazione`, `sezione`, `provincia`, `n_progetti` (conteggio righe), `importo_totale` |
+| `ets_pnrr_missione` | `anno` × `missione` × `programma` | `descrizione_missione`, `n_progetti`, `n_ets`, `importo_totale_eur`, `quota_pct` |
 
 Caveat: `anno` è costante 2026 (anno di snapshot, non anno di progetto);
 `n_progetti` conta righe del clean e può includere duplicati identici della
-fonte. Per il dettaglio per programma/missione usare il clean.
+fonte. Non esiste una serie storica PNRR. Per i totali usare
+`ets_pnrr_missione`, non sommare `importo_totale` tra CF.

@@ -23,8 +23,11 @@
 
 | Mart | Grano | Colonne |
 |---|---|---|
-| `ets_fts` | `codice_fiscale` | `n_grant` (conteggio righe), `importo_totale` (somma importi) |
+| `ets_fts` | `codice_fiscale` | `denominazione`, `sezione`, `provincia`, `n_grant` (conteggio righe), `importo_totale` |
+| `ets_fts_serie` | `anno` | `n_grant`, `n_ets`, `importo_totale_eur`, `n_grant_zero` |
+| `ets_fts_programma` | `anno` × `nome_programma` | `n_grant`, `n_ets`, `importo_totale_eur`, `quota_pct` |
 
 Caveat: un grant può essere ripetuto nella fonte; `n_grant` conta le righe del
-clean, non necessariamente progetti distinti. Il mart non distingue anni né
-programmi: per il dettaglio usare il clean (`anno`, `nome_programma`).
+clean, non necessariamente progetti distinti. 16 grant hanno importo 0 reale
+nella fonte (47.393 righe FTS totali ne hanno 4.427). Per i totali usare
+`ets_fts_serie`, non sommare `importo_totale` tra CF.
