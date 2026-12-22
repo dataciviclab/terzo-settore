@@ -99,20 +99,20 @@ I compose legge le fonti da GCS o dai dataset locali, le joina con RUNTS e produ
 
 ## Fonti
 
-Valori di riferimento dallo snapshot GCS 2026-12-02 (i conteggi variano con
+Valori di riferimento dalla run locale 2026-12-22 (i conteggi variano con
 gli snapshot delle fonti; per il metodo e i caveat vedi i `notes.md` di ogni
 dataset):
 
 | Fonte | Cosa da | ETS / enti |
 |---|---|---|
-| **RUNTS** | Anagrafe ETS (sezione, comune, provincia) | 155.232 |
-| **ANAC** | Procedure con almeno un ETS vincitore (valore procedura, upper bound), partecipazioni, subappalti | 17.156 CF con aggiudicazioni |
-| **5x1000** | Importi erogati 2022-2025 | 71.578 ETS con 5x1000 |
-| **RNA** | Aiuti di stato (soggetto concedente, procedimento) | 38.700 |
-| **PNRR** | Progetti finanziati | 1.408 |
-| **FTS/UE** | Grant europei | 342 |
-| **MEF** | Immobili pubblici in uso | 3.342 |
-| **OpenCoesione** | ETS beneficiari di progetti di coesione | 1.008 (su 155.232 anagrafe) |
+| **RUNTS** | Anagrafe ETS (sezione, comune, provincia) | 155.979 |
+| **ANAC** | Procedure con almeno un ETS vincitore (valore procedura, upper bound, 2017-2026), partecipazioni, subappalti | 15.914 CF con aggiudicazioni |
+| **5x1000** | Importi erogati 2022-2025 | 71.522 ETS con 5x1000 |
+| **RNA** | Aiuti di stato (soggetto concedente, procedimento) | 38.758 |
+| **PNRR** | Progetti finanziati | 1.411 |
+| **FTS/UE** | Grant europei | 343 |
+| **MEF** | Immobili pubblici in uso | 3.347 |
+| **OpenCoesione** | ETS beneficiari di progetti di coesione | 1.012 (su 155.979 anagrafe) |
 
 ## Setup
 
