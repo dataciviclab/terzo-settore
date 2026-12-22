@@ -7,28 +7,32 @@
   concatena in `raw_input.csv` (gitignorato, non versionato).
 - Gli URL seguono pattern diversi per anno (guest/Liferay per il 2025, URL
   misti per il 2022); dettagli in `scripts/download_5x1000.py`.
-- `ignore_errors: true` per gestire righe di nota legale nei CSV originali.
+- Il downloader riscrive le righe con `csv.writer` (`_csv_line`): campi con
+  `;`, virgolette o a-capo vengono quotati. Prima alcune denominazioni con
+  `;` non quotato producevano righe con 19 colonne, scartate in lettura.
+- Il raw è leggibile in modalità strict (nessun `ignore_errors` in config).
 
 ## Clean
 
 - Copertura effettiva: **2022-2025** (4 partizioni annuali).
-- Conteggi ante-dedupe nello snapshot GCS 2026-12-02: 2022 71.521,
-  2023 80.597, 2024 90.611, 2025 95.977 (totale 338.706).
+- Conteggi run locale 2026-12-22 dopo dedupe: 2022 71.520, 2023 80.601,
+  2024 90.615, 2025 95.980 (totale **338.716**).
 - 19 colonne; flag categoria decodificati in booleani; importi italiani
   convertiti con `normalize_italian_number`; `read_mode: strict`.
 - **Duplicati**: 2 gruppi di righe identiche in 2022 (stesso CF, stessi
   importi e flag, cambia solo `progressivo`: 55.080/55.081 e 27.540/27.541).
   `clean.sql` fa dedupe su tutte le colonne tranne `progressivo` e tiene il
-  progressivo minore → righe attese 71.519 nel 2022, 338.704 in totale.
+  progressivo minore: raw 71.522 → clean 71.520.
 - **Importi nulli**: 60.510 righe (17,9%) hanno `importo_totale_erogabile`
   NULL (2022 9.603, 2023 13.751, 2024 17.816, 2025 19.340). La fonte lascia
   vuoto il campo: non è zero. I NULL restano nel clean e i `SUM`/`AVG` li
   ignorano (i conteggi righe li includono).
 - **Regione**: 323 righe del 2024 hanno `regione` NULL (53 con importo NULL);
-  altre 3 righe hanno etichette non geografiche (`CULTURA, MEMORIA,
-  TERRITORIO` 1 riga nel 2022; `IN SIGLA: ARCOBALENO MULTISERVICE S.C.` 1 nel
-  2022 e 1 nel 2025), normalizzate a NULL nel clean. Non viene inferita la
-  regione da provincia/comune.
+  non viene inferita la regione da provincia/comune. Le etichette anomale
+  viste in un vecchio snapshot (`CULTURA, MEMORIA, TERRITORIO`, `IN SIGLA:
+  ARCOBALENO MULTISERVICE S.C.`) erano righe con `;` nella denominazione mal
+  parsate: con il downloader corretto non compaiono più; il `CASE` difensivo
+  in `clean.sql` le mappa comunque a NULL.
 - **Nomi regione non stabili tra anni**: il Trentino è diviso in
   `TRENTINO ALTO ADIGE (BOLZANO)` / `TRENTINO ALTO ADIGE (TRENTO)` nel
   2022-2024 e unito in `TRENTINO-ALTO ADIGE/SUEDTIROL` nel 2025. Una serie o

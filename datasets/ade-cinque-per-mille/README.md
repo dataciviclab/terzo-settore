@@ -7,10 +7,9 @@ importi erogabili, per anno.
 
 - **Fonte**: Agenzia delle Entrate — 6-7 file CSV per anno (partizioni)
 - **Copertura**: 2022–2025 (4 anni)
-- **Record (ante-dedupe, snapshot 2026-12-02)**: 71.521 (2022), 80.597 (2023),
-  90.611 (2024), 95.977 (2025); dopo il dedupe dei 2 duplicati identici del 2022:
-  71.519 / 80.597 / 90.611 / 95.977
-- **Importo totale 2025**: ~601 M€ (somma `importo_totale_erogabile`)
+- **Record (run 2026-12-22, dopo dedupe)**: 71.520 (2022), 80.601 (2023),
+  90.615 (2024), 95.980 (2025) — 338.716 totali
+- **Importo totale 2025**: ~602 M€ (somma `importo_totale_erogabile`)
 - **Colonne clean**: 19 (anno, progressivo, codice fiscale, denominazione,
   regione, provincia, comune, 7 flag categoria, numero scelte, 4 importi)
 - **Licenza**: CC-BY 4.0
