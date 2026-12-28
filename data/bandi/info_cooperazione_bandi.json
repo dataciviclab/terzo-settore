@@ -1,8 +1,55 @@
 {
   "fonte": "info-cooperazione.it",
-  "scraped_at": "2026-12-21T17:47:34.586244",
-  "totale": 24,
+  "scraped_at": "2026-12-28T18:52:00.803290",
+  "totale": 26,
   "bandi": [
+    {
+      "titolo": "Etiopia, 25 milioni dall'UE per società civile e pace",
+      "url": "https://www.info-cooperazione.it/2026/12/etiopia-25-milioni-dallue-per-societa-civile-e-pace",
+      "descrizione": "La Commissione europea ha pubblicato un bando ristretto per sostenere la società civile in Etiopia. Lo stanziamento è di 25,28 milioni di euro, divisi in cinque lotti: costruzione della pace, giustizia di transizione (due lotti, uno per la società civile e uno per le istituzioni), uguaglianza di genere ed empowerment femminile, leadership politica inclusiva. \r\nIl contesto\r\nL'Etiopia",
+      "scadenza": "15 febbraio 2027",
+      "scaduto": false,
+      "donatore": "Commissione Europea",
+      "img": "https://www.info-cooperazione.it/public/Immagini/2026/12/eu_etiopia_flag-120x120.png",
+      "territorio": [
+        "nazionale",
+        "regionale",
+        "Europa"
+      ],
+      "tags": [
+        "disabilità",
+        "giovani",
+        "donne",
+        "salute",
+        "lavoro",
+        "ricerca",
+        "inclusione"
+      ]
+    },
+    {
+      "titolo": "Donne e giovani per la pace nel Sahel",
+      "url": "https://www.info-cooperazione.it/2026/12/donne-e-giovani-per-la-pace-nel-sahel",
+      "descrizione": "Il Programma danese per la pace e la stabilizzazione in Africa occidentale (PSP WA), in collaborazione con la rete WANEP, apre un bando per organizzazioni della società civile e università. Finanzia progetti guidati da donne e giovani per prevenire i conflitti e l'estremismo violento nelle zone di confine tra il Sahel e gli Stati costieri.",
+      "scadenza": "12 gennaio 2027",
+      "scaduto": false,
+      "donatore": "PSP WA",
+      "img": "https://www.info-cooperazione.it/public/Immagini/2026/12/donne_sahel-120x120.jpg",
+      "territorio": [
+        "nazionale",
+        "regionale",
+        "locale",
+        "Europa"
+      ],
+      "tags": [
+        "disabilità",
+        "giovani",
+        "donne",
+        "salute",
+        "lavoro",
+        "digitale",
+        "inclusione"
+      ]
+    },
     {
       "titolo": "41 milioni da AICS per imprese innovative nei Paesi partner",
       "url": "https://www.info-cooperazione.it/2026/12/41-milioni-da-aics-per-imprese-innovative-nei-paesi-partner",
@@ -18,12 +65,15 @@
       ],
       "tags": [
         "sport",
-        "cultura",
         "ambiente",
+        "giovani",
+        "donne",
+        "migranti",
         "salute",
         "lavoro",
         "digitale",
-        "ricerca"
+        "ricerca",
+        "inclusione"
       ]
     },
     {
@@ -66,12 +116,9 @@
       ],
       "tags": [
         "cultura",
-        "donne",
-        "migranti",
         "salute",
         "lavoro",
-        "digitale",
-        "inclusione"
+        "digitale"
       ]
     },
     {
@@ -88,12 +135,8 @@
       ],
       "tags": [
         "ambiente",
-        "giovani",
-        "donne",
-        "migranti",
         "salute",
         "lavoro",
-        "educazione",
         "ricerca"
       ]
     },
@@ -119,7 +162,7 @@
         "migranti",
         "salute",
         "lavoro",
-        "volontariato",
+        "educazione",
         "inclusione"
       ]
     },
@@ -247,7 +290,8 @@
       ],
       "tags": [
         "ambiente",
-        "giovani",
+        "donne",
+        "migranti",
         "salute",
         "lavoro",
         "inclusione"
@@ -267,8 +311,7 @@
       ],
       "tags": [
         "cultura",
-        "minori",
-        "migranti",
+        "giovani",
         "salute",
         "lavoro",
         "ricerca"
@@ -307,7 +350,6 @@
       ],
       "tags": [
         "disabilità",
-        "cultura",
         "donne",
         "salute",
         "lavoro"
@@ -326,12 +368,12 @@
         "Europa"
       ],
       "tags": [
-        "giovani",
         "donne",
+        "migranti",
         "salute",
         "lavoro",
-        "educazione",
-        "digitale"
+        "digitale",
+        "ricerca"
       ]
     },
     {
@@ -350,9 +392,7 @@
         "sport",
         "migranti",
         "salute",
-        "lavoro",
-        "educazione",
-        "ricerca"
+        "lavoro"
       ]
     },
     {
@@ -371,6 +411,7 @@
       "tags": [
         "disabilità",
         "cultura",
+        "giovani",
         "donne",
         "salute",
         "lavoro",
@@ -393,8 +434,10 @@
       "tags": [
         "cultura",
         "ambiente",
+        "donne",
         "salute",
         "lavoro",
+        "educazione",
         "digitale",
         "ricerca",
         "inclusione"
@@ -436,11 +479,10 @@
         "Europa"
       ],
       "tags": [
-        "migranti",
+        "cultura",
         "salute",
         "lavoro",
         "digitale",
-        "ricerca",
         "inclusione"
       ]
     },
@@ -477,11 +519,10 @@
         "Europa"
       ],
       "tags": [
+        "cultura",
         "minori",
-        "migranti",
         "salute",
-        "lavoro",
-        "volontariato"
+        "lavoro"
       ]
     },
     {
@@ -518,10 +559,9 @@
         "Europa"
       ],
       "tags": [
-        "cultura",
-        "minori",
         "salute",
-        "lavoro"
+        "lavoro",
+        "ricerca"
       ]
     }
   ]
