@@ -3,7 +3,11 @@
 ## Fonte e raw
 
 - Fonte: tavole ISTAT 2023 sulle istituzioni non profit (regioni per forma
-  giuridica e settore, province).
+  giuridica e settore, province), fogli 1, 2, 22 di
+  `Tavole_nonprofit_2023.xlsx` pubblicato sul comunicato Istat
+  «Struttura e profili del settore non profit – Anno 2023»:
+  https://www.istat.it/wp-content/uploads/2025/10/Tavole_nonprofit_2023.xlsx
+  (pagina: https://www.istat.it/comunicato-stampa/struttura-e-profili-del-settore-non-profit-anno-2023/).
 - `data/istat_non_profit_2023.csv` è il CSV long versionato nel repo, prodotto
   da `scripts/parse_excel.py` a partire dall'Excel ISTAT (tabelle `1`, `2`, `22`).
 - Il raw è già tipizzato in long: `anno, regione, livello, categoria_tipo,
