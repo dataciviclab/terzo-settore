@@ -47,13 +47,19 @@ mart:
       sql: "sql/mart_serie.sql"
     - name: "ets_rna_concedenti"
       sql: "sql/mart_concedenti.sql"
+    - name: "ets_rna_concedenti_totale"
+      sql: "sql/mart_concedenti_totale.sql"
     - name: "ets_rna_procedimenti"
       sql: "sql/mart_procedimenti.sql"
+    - name: "ets_rna_procedimenti_totale"
+      sql: "sql/mart_procedimenti_totale.sql"
   required_tables:
     - ets_rna
     - ets_rna_serie
     - ets_rna_concedenti
+    - ets_rna_concedenti_totale
     - ets_rna_procedimenti
+    - ets_rna_procedimenti_totale
   validate:
     table_rules:
       ets_rna:
@@ -74,12 +80,24 @@ mart:
         primary_key: [anno, soggetto_concedente]
         not_null: [anno, soggetto_concedente, n_concessioni]
         min_rows: 100
+      ets_rna_concedenti_totale:
+        required_columns:
+          [soggetto_concedente, n_beneficiari, n_concessioni, importo_totale]
+        primary_key: [soggetto_concedente]
+        not_null: [soggetto_concedente, n_concessioni]
+        min_rows: 100
       ets_rna_procedimenti:
         required_columns:
           [anno, procedimento, n_concessioni, n_ets, importo_totale_eur, quota_pct]
         primary_key: [anno, procedimento]
         not_null: [anno, procedimento, n_concessioni]
         min_rows: 10
+      ets_rna_procedimenti_totale:
+        required_columns:
+          [procedimento, n_beneficiari, n_concessioni, importo_totale]
+        primary_key: [procedimento]
+        not_null: [procedimento, n_concessioni]
+        min_rows: 2
 
 validation:
   fail_on_error: true

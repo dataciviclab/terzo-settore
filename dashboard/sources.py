@@ -65,14 +65,8 @@ def fondi_per_fonte():
             if label == "ANAC":
                 # importo_totale è per ETS: sommarlo tra CF conta più volte le
                 # procedure con più vincitori ETS. Il valore va dedupato per procedura.
-                proc = query(
-                    "SELECT ROUND(SUM(importo), 0) AS importo FROM ("
-                    "SELECT procedura_id, MAX(importo) AS importo FROM clean_input "
-                    "WHERE fonte = 'anac_aggiudicazione' GROUP BY procedura_id)",
-                    years=[2026],
-                    slug="ets_anac",
-                )
-                importo = float(proc["importo"].iloc[0] or 0) if not proc.empty else 0.0
+                proc = load_mart("ets_anac_procedure", year=2026, slug="ets_anac")
+                importo = round(float(proc["importo_procedura_eur"].sum() or 0), 0)
             else:
                 importo = float(df["importo_totale"].sum() or 0)
             rows.append({"fonte": label, "enti": len(df), "importo": importo})
@@ -106,9 +100,17 @@ def elenco_sezioni():
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def anagrafe_join(comune=None, prov=None, sezione=None, search=None, limit=200):
-    df_r = query("SELECT codice_fiscale, denominazione, sezione, comune, provincia, data_iscrizione FROM clean_input", years=[2026], slug="runts")
-    df_e = load_mart("ets_unified", year=2026)[["codice_fiscale", "capacita_progettuale"]]
-    df = df_r.merge(df_e, on="codice_fiscale", how="left")
+    df = load_mart("ets_unified", year=2026)[
+        [
+            "codice_fiscale",
+            "denominazione",
+            "sezione",
+            "comune",
+            "provincia",
+            "data_iscrizione",
+            "capacita_progettuale",
+        ]
+    ]
     if comune:
         df = df[df["comune"].str.lower() == comune.lower()]
     if prov:
@@ -132,8 +134,17 @@ def cerca_ente(q: str):
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def cinque_per_anno():
-    df = query("SELECT anno, COUNT(DISTINCT cf) as n_ets, ROUND(SUM(importo), 0) as importo_totale, ROUND(AVG(importo), 0) as importo_medio FROM clean_input WHERE fonte = '5x1000' GROUP BY anno ORDER BY anno", years=[2026])
-    return df
+    df = load_mart("ets_5xmille_serie", year=2026, slug="ets_5xmille")
+    return (
+        df.rename(
+            columns={
+                "importo_totale_eur": "importo_totale",
+                "importo_medio_eur": "importo_medio",
+            }
+        )[["anno", "n_ets", "importo_totale", "importo_medio"]]
+        .sort_values("anno")
+        .reset_index(drop=True)
+    )
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def cinque_per_tipologia():
@@ -158,63 +169,63 @@ def top_ets_5x1000():
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def top_soggetti_concedenti(top_n=20):
-    df = query("SELECT soggetto_concedente, COUNT(DISTINCT codice_fiscale) as n_beneficiari, COUNT(*) as n_concessioni, ROUND(SUM(importo), 0) as importo_totale FROM clean_input WHERE soggetto_concedente IS NOT NULL AND soggetto_concedente != '' GROUP BY soggetto_concedente ORDER BY importo_totale DESC", years=[2026], slug="ets_rna")
+    df = load_mart("ets_rna_concedenti_totale", year=2026, slug="ets_rna")
     return df.head(top_n)
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def rna_per_procedimento():
-    return query("SELECT COALESCE(procedimento, 'Non specificato') as procedimento, COUNT(DISTINCT codice_fiscale) as n_beneficiari, ROUND(SUM(importo), 0) as importo_totale FROM clean_input GROUP BY procedimento ORDER BY importo_totale DESC", years=[2026], slug="ets_rna")
+    return load_mart("ets_rna_procedimenti_totale", year=2026, slug="ets_rna")
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def top_stazioni_appaltanti(top_n=20):
-    # Una procedura può avere più ETS vincitori: il valore si conta una volta
-    # per procedura, non una volta per riga CF-procedura.
-    sql = """
-    WITH procedure AS (
-        SELECT procedura_id,
-               MAX(stazione_appaltante) AS stazione_appaltante,
-               MAX(importo) AS importo
-        FROM clean_input
-        WHERE fonte = 'anac_aggiudicazione'
-          AND stazione_appaltante IS NOT NULL
-          AND stazione_appaltante != ''
-        GROUP BY procedura_id
-    ),
-    ets AS (
-        SELECT DISTINCT procedura_id, codice_fiscale
-        FROM clean_input
-        WHERE fonte = 'anac_aggiudicazione'
-    ),
-    station_ets AS (
-        SELECT p.stazione_appaltante, COUNT(DISTINCT e.codice_fiscale) AS n_ets
-        FROM procedure p
-        JOIN ets e USING (procedura_id)
-        GROUP BY 1
-    ),
-    station_agg AS (
-        SELECT stazione_appaltante,
-               COUNT(*) AS n_appalti,
-               ROUND(SUM(importo), 0) AS importo_totale
-        FROM procedure
-        GROUP BY 1
+    # n_ets viene dal mart stazioni; importo dalla somma delle procedure distinte
+    # (il mart stazioni arrotonda per procedura, questo replica il totale di fonte).
+    proc = load_mart("ets_anac_procedure", year=2026, slug="ets_anac")
+    staz = load_mart("ets_anac_stazioni", year=2026, slug="ets_anac")
+    proc = proc[
+        proc["stazione_appaltante"].notna()
+        & (proc["stazione_appaltante"] != "")
+    ]
+    agg = proc.groupby("stazione_appaltante", as_index=False).agg(
+        n_appalti=("procedura_id", "nunique"),
+        importo_totale=("importo_procedura_eur", lambda s: round(s.sum(), 0)),
     )
-    SELECT s.stazione_appaltante, e.n_ets, s.n_appalti, s.importo_totale
-    FROM station_agg s
-    JOIN station_ets e USING (stazione_appaltante)
-    ORDER BY s.importo_totale DESC
-    """
-    return query(sql, years=[2026], slug="ets_anac").head(top_n)
+    return (
+        staz[["stazione_appaltante", "n_ets"]]
+        .merge(agg, on="stazione_appaltante", how="inner")
+        .sort_values("importo_totale", ascending=False)
+        .head(top_n)[["stazione_appaltante", "n_ets", "n_appalti", "importo_totale"]]
+        .reset_index(drop=True)
+    )
 
 
 # -- Programmi ----------------------------------------------------------
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def pnrr_per_programma():
-    return query("SELECT programma, descrizione_missione, COUNT(DISTINCT codice_fiscale) as n_ets, ROUND(SUM(importo), 0) as fin_totale FROM clean_input GROUP BY programma, descrizione_missione ORDER BY fin_totale DESC", years=[2026], slug="ets_pnrr")
+    df = load_mart("ets_pnrr_missione", year=2026, slug="ets_pnrr")
+    return (
+        df.rename(columns={"importo_totale_eur": "fin_totale"})[
+            ["programma", "descrizione_missione", "n_ets", "fin_totale"]
+        ]
+        .sort_values("fin_totale", ascending=False)
+        .reset_index(drop=True)
+    )
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def fts_per_programma():
-    return query("SELECT nome_programma as programma_ue, COUNT(DISTINCT codice_fiscale) as n_ets, COUNT(*) as n_grant, ROUND(SUM(importo), 0) as importo_totale FROM clean_input WHERE nome_programma IS NOT NULL AND nome_programma != '' GROUP BY nome_programma ORDER BY importo_totale DESC", years=[2026], slug="ets_fts").head(20)
+    df = load_mart("ets_fts_programma_totale", year=2026, slug="ets_fts")
+    return (
+        df.rename(
+            columns={
+                "nome_programma": "programma_ue",
+                "importo_totale_eur": "importo_totale",
+            }
+        )[["programma_ue", "n_ets", "n_grant", "importo_totale"]]
+        .sort_values("importo_totale", ascending=False)
+        .head(20)
+        .reset_index(drop=True)
+    )
 
 
 # -- Scheda ETS ---------------------------------------------------------
@@ -658,13 +669,9 @@ def coop_cross_fonti() -> pd.DataFrame:
         note = f"{label} ⚠️ non disponibile"
         rows.append({"fonte": note, "enti": 0, "pct": 0.0})
 
-    # RUNTS: il mart runts_sezione e' aggregato → serve il clean con CF
+    # RUNTS: runts_sezione è aggregato; ets_unified espone un CF per riga
     try:
-        runts = query(
-            "SELECT DISTINCT codice_fiscale FROM clean_input WHERE codice_fiscale IS NOT NULL",
-            years=[2026],
-            slug="runts",
-        )
+        runts = load_mart("ets_unified", year=2026)
         _add(
             "RUNTS (anagrafe ETS)",
             set(runts["codice_fiscale"].dropna().astype(str).str.upper().str.strip()),
@@ -688,22 +695,6 @@ def coop_cross_fonti() -> pd.DataFrame:
     _overlap("ets_5xmille", "ets_5xmille", "5×1000 ADE (ufficiale)")
     _overlap("ets_anac", "ets_anac_aggiudicazioni", "ANAC (appalti)")
     _overlap("ets_rna", "ets_rna", "RNA (aiuti di stato)")
-
-    # fallback 5x1000 via clean se il mart non espone CF
-    if not any(r["fonte"].startswith("5×1000") for r in rows if "⚠️" not in r["fonte"]):
-        try:
-            ade = query(
-                "SELECT DISTINCT codice_fiscale FROM clean_input",
-                years=[2026],
-                slug="ets_5xmille",
-            )
-            _add(
-                "5×1000 ADE (ufficiale)",
-                set(ade["codice_fiscale"].dropna().astype(str).str.upper().str.strip()),
-            )
-        except Exception as e:  # noqa: BLE001
-            if not any("5×1000" in r["fonte"] for r in rows):
-                _fail("5×1000 ADE (ufficiale)", e)
 
     # se mancano fonti, segnala in UI (non solo nel CSV)
     if missing:
